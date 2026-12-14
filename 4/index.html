@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>When the Ground Gives Way | Capability Aware</title>
+  <meta name="description" content="A quadruped plans where to step, withdraws a foot when support fails, and continues toward the same goal. Explore six MuJoCo runs and five close-ups.">
+  <link rel="stylesheet" href="../assets/site.css?v=paper-layout-v1">
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="../assets/site.js?v=autoplay-v1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav" aria-label="Main navigation">
+  <a class="home" href="../" aria-label="Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3L12 3z"/></svg></a>
+  <details class="project-menu"><summary>Research Projects <span aria-hidden="true">⌄</span></summary>
+    <div class="menu"><a href="../beyond-fixed-visual-history/">Beyond Fixed Visual History</a></div>
+  </details>
+</nav>
+<main id="main" class="research-page">
+  <header class="hero paper-hero">
+    <p class="paper-kicker">Capability Aware <span>·</span> Paper 4</p>
+    <h1 class="research-title">When the Ground Gives Way<span class="research-subtitle">Closed-loop Foothold Planning with Predicted Foot Placement and Contact-Guided Recovery</span></h1>
+    <nav class="buttons" aria-label="Project resources">
+      <a class="button" href="demo/" hreflang="zh-CN"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.8v12.4L14 8z"/></svg>Open demo showcase</a>
+      <a class="button" href="#abstract">Abstract</a>
+      <a class="button" href="#method">Method</a>
+      <a class="button" href="#results">Results</a>
+    </nav>
+  </header>
+  <figure class="wide">
+    <a href="../assets/papers/paper4/terrain_challenges.png" aria-label="Open full-resolution course overview">
+      <img src="../assets/papers/paper4/terrain_challenges.png" width="3744" height="2169" alt="Routes from S and B2 converge on G across irregular posts, yielding footholds, beams and uneven stairs.">
+    </a>
+    <figcaption>Two starting points, one goal. The blue and orange lines illustrate the routes. The planner receives neither the routes nor the locations of the yielding supports H0–H2.</figcaption>
+  </figure>
+  <section class="spotlight wide" aria-labelledby="recovery">
+    <div>
+      <p class="paper-kicker">MuJoCo <span>·</span> H0</p>
+      <h2 id="recovery">When a foothold sinks</h2>
+      <p>The post looks stable until the right front foot takes weight. Watch the foot pull back as the surface drops. The inset replays the contact at one-tenth speed.</p>
+      <a href="demo/#nav2">Watch the full route from S →</a>
+    </div>
+    <video aria-label="H0 yielding under the right front foot" controls playsinline preload="none" width="1280" height="660" poster="../assets/videos/paper4/nav2-s-h0.jpg" src="../assets/videos/paper4/nav2-s-h0.mp4"></video>
+  </section>
+  <section class="paper-section" id="abstract">
+    <h2>Abstract</h2>
+    <p>Foothold planning and control enable legged robots to place their feet accurately on geometrically complex terrain. Yet a foothold that appears traversable may sink or slide only when the robot transfers weight onto it. How can the robot withdraw the affected foot while maintaining balance and continue toward its original goal?</p>
+    <p>We present a closed-loop planner that uses predicted foot placement and body motion to choose which leg moves next and where, considering whether the other legs can follow. For each candidate command, the models use terrain geometry from depth images, current body state, and recent motion and contact history. They also predict whether the foot will bear weight. A foothold-tracking controller with fixed parameters executes the selected commands. If contact feedback reveals sinking or loss of support, the planner interrupts the step and evaluates withdrawal to positions where that foot previously bore weight. After withdrawal, it confirms that the foot supports the robot again and plans subsequent steps toward the original goal.</p>
+    <p>We evaluate two navigation tasks in simulation on a randomized mixed-terrain layout that was not used to train the controller or the outcome predictors. The first tests route and foothold selection across irregular supports, beam transitions, and nonuniform stairs; the second tests recovery and continued navigation after a foothold gives way. The robot reached the same goal in both tasks. Planned comparisons will test whether body-motion prediction improves subsequent stepping, past loading information improves recovery beyond contact positions alone, and earlier replanning triggered by prediction errors improves navigation.</p>
+  </section>
+  <section class="method" id="method">
+    <div class="paper-section">
+      <h2>Method Overview</h2>
+      <p>The planner predicts where each foot will land and how the body will move. It checks whether the other legs can follow, then sends only the first command to a fixed controller.</p>
+      <p>Each foot has a record of where it previously supported the robot. When a foothold gives way, the planner can interrupt the step and choose a return site from that record. It resumes planning toward the goal once the foot bears weight again.</p>
+    </div>
+    <figure class="wide">
+      <a href="../assets/papers/paper4/method_framework.png" aria-label="Open full-resolution method diagram">
+        <img loading="lazy" src="../assets/papers/paper4/method_framework.png" width="2400" height="1400" alt="Online planning loop, previewed stance over beams, and a three-command recovery sequence.">
+      </a>
+      <figcaption>In panel (c), the right forefoot probes the surface (#31) and withdraws (#32). After 0.20 s of confirmed loading, the left forefoot advances (#33).</figcaption>
+    </figure>
+  </section>
+  <section class="wide results" id="results">
+    <h2>Simulation Results</h2>
+    <p class="summary">Both runs on the randomized course reached platform G. The showcase also includes the original course and two independent traversals of a 7 m course in opposite directions.</p>
+    <div class="runs">
+      <article>
+        <video aria-label="Complete route from S to G on randomized terrain" controls playsinline preload="none" width="1280" height="660" poster="../assets/videos/paper4/nav2-s.jpg" src="../assets/videos/paper4/nav2-s.mp4"></video>
+        <h3>Randomized terrain</h3>
+        <p>Follow the robot from S through the posts, across the beams and down the stairs to G.</p>
+        <a href="demo/#nav2">Compare both starts and three contact events →</a>
+      </article>
+      <article>
+        <video aria-label="Forward simulation on the 7 m course" controls playsinline preload="none" width="1280" height="660" poster="../assets/videos/paper4/forward.jpg" src="../assets/videos/paper4/forward.mp4"></video>
+        <h3>Bidirectional traversal</h3>
+        <p>On the 7 m course, the robot crossed stepping stones, staggered stairs and variable-spaced beams in both directions.</p>
+        <a href="demo/compare.html">Compare forward and reverse runs →</a>
+      </article>
+    </div>
+    <a class="button" href="demo/">Explore all six routes →</a>
+  </section>
+  <nav class="paper-back"><a href="../">← All research projects</a></nav>
+</main>
+<footer><a href="https://github.com/Capability-Aware/Capability-Aware.github.io">Website source</a> · <a href="../CREDITS.md">Demo media credits</a></footer>
+<script>
+  const videos = document.querySelectorAll('video');
+  for (const video of videos) {
+    video.addEventListener('play', () => {
+      for (const other of videos) if (video !== other) other.pause();
+    });
+  }
+</script>
+</body>
+</html>

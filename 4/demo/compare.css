@@ -1,0 +1,20 @@
+:root{--ink:#142c41;--muted:#506578;--blue:#09599b;--orange:#a74713;--line:#cfdee6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7f9;font:15px/1.54 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:0 auto;padding:28px 0;width:min(1460px,94%)}
+header,section h2,.top,footer,.metrics,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:0 0 20px}h1,h2,p{margin:0}h1{font-size:clamp(22px,2.2vw,35px);letter-spacing:.03em;line-height:1.35}header p{margin-top:6px;color:var(--muted)}
+header>div+div{font:600 17px Georgia,serif;color:var(--muted)}
+a,button{color:var(--blue);font-size:14px}a{ text-decoration:none}a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}button{padding:4px 8px;border-radius:4px;border:1px solid var(--line);background:#f9fbfd;font-family:inherit;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}section,article{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}section{--c:var(--blue)}section+section{--c:var(--orange)}
+h2{font-size:19px}section h2{padding:12px 17px;color:var(--c);border-top:4px solid var(--c)}
+h2 a{font-weight:400;color:var(--c)}video{width:100%;background:#172027;display:block;aspect-ratio:1280/660}
+.metrics,nav{font-size:14px;margin:13px 16px}nav{justify-content:flex-start;gap:7px}nav b{font-weight:400;color:var(--muted);margin-right:6px}nav button{color:var(--c)}
+.metrics b{font:700 21px Georgia,serif;color:var(--c)}.metrics span{white-space:nowrap}
+article{margin-top:20px;padding:16px 18px}.top{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.top a+a{padding-left:14px;border-left:1px solid var(--line);margin-left:14px}
+img{display:block;width:100%;max-width:1210px;margin:6px auto 0}
+footer{padding:14px 2px 0;color:var(--muted);font-size:14px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.metrics{gap:6px}article{padding:12px}}@media(max-width:540px){.metrics{display:grid;grid-template-columns:1fr 1fr}h2{font-size:17px}header>div+div{font-size:15px}}
+
+.back{display:inline-block;margin-bottom:20px}
+main{width:min(1580px,94%)}.grid{gap:26px}article{margin-top:30px}.metrics,nav{row-gap:12px;margin-block:18px}section h2{padding-block:18px}nav button[aria-current]{background:var(--c);color:white}button{padding:6px 10px}

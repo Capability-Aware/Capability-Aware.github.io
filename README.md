@@ -8,7 +8,7 @@ A minimal academic showcase: Research Projects dropdown, centered title and auth
 
 - `featured-video.json`: main homepage video (currently TempoLoco).
 - `links.json`: homepage black buttons. Fill the empty YouTube/Bilibili `url` values to activate them.
-- `papers.json`: research page titles, paths, status, and content. The first paper has a standalone page at `/beyond-fixed-visual-history/`; `/paper1/` redirects there. Paper 2 lives at `/2/` with its demo showcase at `/2/demo/`; its paper is in preparation. Paper 3 lives at `/3/` and remains a placeholder. The old `/paper2/` and `/paper3/` roots redirect to the shorter paths.
+- `papers.json`: research page titles, paths, status, and content. The first paper has a standalone page at `/beyond-fixed-visual-history/`; `/paper1/` redirects there. Paper 2 lives at `/2/` with its demo showcase at `/2/demo/`; its paper is in preparation. Paper 3 lives at `/3/` and remains a placeholder. The old numbered paths have been removed.
 - `scripts/build_site.py`: homepage text, link buttons, teaser, and project page content.
 - `assets/site.css` and `assets/site.js`: shared layout and dropdown/carousel behavior.
 - `projects.json`: archived Nerfies and HyperNeRF demonstration content. These are not Capability Aware publications.
@@ -39,3 +39,9 @@ Project pages currently live in subdirectories of this repository. They are not 
 The archived demos remain at `/demo-nerfies/` and `/demo-hypernerf/`. They can still be exported with `python3 scripts/export_project.py demo-nerfies` (or `demo-hypernerf`). Exports are written to the ignored `_export/` folder.
 
 See [CREDITS.md](CREDITS.md) for demo media attribution. The simplified layout follows the academic showcase structure of [Project Instinct](https://project-instinct.github.io/), with original site code and placeholder content.
+
+## Paper 4 · When the Ground Gives Way
+
+Edit the static paper page in `4/index.html`, the Chinese route browser in `4/demo/index.html`, and the 7 m comparison in `4/demo/compare.html`. These pages are intentionally outside the generated homepage and project menus. The URLs are public; noindex is not access control.
+
+The figures and downloadable trajectory maps live in `assets/papers/paper4/`. MP4s and posters are shared from `assets/videos/paper4/`. All runs are simulations. Route times refer to goal acceptance in the 500 Hz logs, not MP4 duration. Run `python3 scripts/check_site.py` after editing.
