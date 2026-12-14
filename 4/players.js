@@ -40,3 +40,26 @@ if (views) {
     });
   }
 }
+
+const resolution = document.querySelector('#resolution');
+if (resolution) {
+  const runs = document.querySelectorAll('video[data-full]');
+  for (const video of runs) video.dataset.compact = video.getAttribute('src');
+
+  function setResolution() {
+    for (const video of runs) {
+      const next = video.dataset[resolution.value];
+      if (video.getAttribute('src') === next) continue;
+      const playing = !video.paused;
+      const position = video.ended ? 0 : video.currentTime;
+      const rate = video.playbackRate;
+      video.src = next;
+      if (position > 0) video.currentTime = position;
+      video.playbackRate = rate;
+      if (playing) video.play().catch(() => {});
+    }
+  }
+  resolution.parentElement.hidden = false;
+  resolution.addEventListener('change', setResolution);
+  setResolution();
+}

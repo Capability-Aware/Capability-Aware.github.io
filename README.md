@@ -65,3 +65,5 @@ ffmpeg -i input.mp4 -map 0:v:0 -an -c:v libx264 -threads 5 -preset slow -crf 25 
 ```
 
 For 50 fps runs use `-g 100 -maxrate 1380k -bufsize 2760k`. For the eight-second close-ups use `-crf 23 -g 40 -maxrate 1700k -bufsize 3400k`. Update the video URL version across the three pages together. Network speed and device decoding capacity still affect concurrent playback.
+
+The Results player defaults to a compact encode for multi-video comparisons. Six compact copies total 36.25 MB. Use the quality selector to restore 1280 × 660 at the current playhead. The Chinese route browser, 7 m comparison and close-ups still use the 1280 × 660 files. Encode compact copies directly from the masters with the same frame rates and keyframe intervals, adding `-vf scale=768:396:flags=lanczos -crf 26` and using maxrate/bufsize 415k/830k at 20 fps or 560k/1120k at 50 fps.

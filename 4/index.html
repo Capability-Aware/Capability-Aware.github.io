@@ -7,9 +7,9 @@
   <title>When the Ground Gives Way | Capability Aware</title>
   <meta name="description" content="A quadruped plans where to step, withdraws a foot when support fails, and continues toward the same goal. Explore six MuJoCo runs and five close-ups.">
   <link rel="stylesheet" href="../assets/site.css?v=paper-layout-v1">
-  <link rel="stylesheet" href="paper.css?v=terrain-grid">
+  <link rel="stylesheet" href="paper.css?v=terrain-grid2">
   <script defer src="../assets/site.js?v=autoplay-v1"></script>
-  <script defer src="players.js?v=1"></script>
+  <script defer src="players.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -72,6 +72,12 @@
         <button type="button" data-view="svg" aria-pressed="true">Oblique</button>
         <button type="button" data-view="png" aria-pressed="false">Top view</button>
       </div>
+      <label class="quality" hidden>Video quality
+        <select id="resolution">
+          <option value="compact">Compact · 768 × 396</option>
+          <option value="full">Full · 1280 × 660</option>
+        </select>
+      </label>
       <button class="pair" type="button" data-group="results" data-play="Play all six" data-pause="Pause all six" hidden>Play all six</button>
     </div>
     <section class="course" id="course-nav-row" aria-labelledby="course-nav">
@@ -88,12 +94,14 @@
         </figure>
         <figure class="route">
           <video aria-label="nav: S → A → B1 → C1 → D1 → G" controls muted playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/nav-s.jpg" src="../assets/videos/paper4/nav-s.mp4?v=web1"></video>
+                 poster="../assets/videos/paper4/nav-s.jpg" src="../assets/videos/paper4/compact/nav-s.mp4?v=web1"
+                 data-full="../assets/videos/paper4/nav-s.mp4?v=web1"></video>
           <figcaption><span>S → A → B1 → C1 → D1 → G</span><span class="duration">3:08</span></figcaption>
         </figure>
         <figure class="route">
           <video aria-label="nav: B2 → C2 → D2 → G" controls muted playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/nav-b2.jpg" src="../assets/videos/paper4/nav-b2.mp4?v=web1"></video>
+                 poster="../assets/videos/paper4/nav-b2.jpg" src="../assets/videos/paper4/compact/nav-b2.mp4?v=web1"
+                 data-full="../assets/videos/paper4/nav-b2.mp4?v=web1"></video>
           <figcaption><span>B2 → C2 → D2 → G</span><span class="duration">1:56</span></figcaption>
         </figure>
       </div>
@@ -112,12 +120,14 @@
         </figure>
         <figure class="route">
           <video aria-label="nav2: S → A → B1 → C1 → D1 → G" controls muted playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/nav2-s.jpg" src="../assets/videos/paper4/nav2-s.mp4?v=web1"></video>
+                 poster="../assets/videos/paper4/nav2-s.jpg" src="../assets/videos/paper4/compact/nav2-s.mp4?v=web1"
+                 data-full="../assets/videos/paper4/nav2-s.mp4?v=web1"></video>
           <figcaption><span>S → A → B1 → C1 → D1 → G</span><span class="duration">3:14</span></figcaption>
         </figure>
         <figure class="route">
           <video aria-label="nav2: B2 → C2 → D2 → G" controls muted playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/nav2-b2.jpg" src="../assets/videos/paper4/nav2-b2.mp4?v=web1"></video>
+                 poster="../assets/videos/paper4/nav2-b2.jpg" src="../assets/videos/paper4/compact/nav2-b2.mp4?v=web1"
+                 data-full="../assets/videos/paper4/nav2-b2.mp4?v=web1"></video>
           <figcaption><span>B2 → C2 → D2 → G</span><span class="duration">1:39</span></figcaption>
         </figure>
       </div>
@@ -136,12 +146,14 @@
         </figure>
         <figure class="route">
           <video aria-label="7 m course: Forward · Stepping stones → Stairs → Beams" controls muted playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/forward.jpg" src="../assets/videos/paper4/forward.mp4?v=web1"></video>
+                 poster="../assets/videos/paper4/forward.jpg" src="../assets/videos/paper4/compact/forward.mp4?v=web1"
+                 data-full="../assets/videos/paper4/forward.mp4?v=web1"></video>
           <figcaption><span>Forward · Stones → Stairs → Beams</span><span class="duration">1:27</span></figcaption>
         </figure>
         <figure class="route">
           <video aria-label="7 m course: Reverse · Beams → Stairs → Stepping stones" controls muted playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/reverse.jpg" src="../assets/videos/paper4/reverse.mp4?v=web1"></video>
+                 poster="../assets/videos/paper4/reverse.jpg" src="../assets/videos/paper4/compact/reverse.mp4?v=web1"
+                 data-full="../assets/videos/paper4/reverse.mp4?v=web1"></video>
           <figcaption><span>Reverse · Beams → Stairs → Stones</span><span class="duration">1:14</span></figcaption>
         </figure>
       </div>

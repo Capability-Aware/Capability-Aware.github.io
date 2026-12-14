@@ -22,7 +22,13 @@ figcaption { margin: 16px auto 0; max-width: 740px; color: var(--muted); font-si
 .results { width: min(1780px,95%); text-align: center; }
 .summary { margin: 0 auto 26px; }
 .tools, .course header, .actions, .runs figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; }
-.tools { margin-bottom: 20px; }
+.tools { margin-bottom: 20px; justify-content: flex-start; }
+.tools > .pair { margin-left: auto; }
+.quality { color: var(--muted); font-size: 14px; }
+.quality select { margin-left: 6px; background: #fff; color: #175483; border: 1px solid #cedce6; padding: 7px 9px; border-radius: 7px; font: inherit; }
+@media (max-width: 700px) {
+  .quality { order: 1; width: 100%; font-size: 13px; text-align: left; }
+}
 .views, .pair { padding: 3px; font-size: 14px; font-weight: 500; background: #f4f8fb; border-radius: 8px; border: 1px solid #cedce6; }
 .views button, .pair { color: #175483; padding: 6px 13px; line-height: 1.45; }
 .views button { background: transparent; border: none; border-radius: 5px; }
