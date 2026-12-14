@@ -2,6 +2,7 @@
 import json
 from html import escape
 from pathlib import Path
+from string import Template
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = json.loads((ROOT / 'projects.json').read_text())
 PAPERS = json.loads((ROOT / 'papers.json').read_text())
@@ -126,29 +127,15 @@ def build_demo_landing(p):
             content = f'<div class="p2-clip-grid{grid_class}">{"".join(cards)}</div>'
         return f'<section class="p2-result-panel" id="panel-{key}" role="tabpanel" aria-labelledby="tab-{key}"{hidden}><h3>{e(title)}</h3><p>{e(description)}</p>{content}</section>'
     result_panels = ''.join(result_panel(i, group) for i,group in enumerate(result_groups))
-    body = f'''<main id="main" class="research-page paper2-page">
-<header class="hero paper-hero p2-hero"><p class="paper-kicker">Capability Aware · Interactive Research Preview</p>
-<h1 class="research-title"><span>Paper 2</span><span class="research-subtitle">Research title in preparation</span></h1>
-<p class="authors"><a href="https://haozhangrobotics.github.io/">Hao Zhang</a></p>
-<p class="affiliations">Westlake University</p>
-<p class="publication-status">Manuscript in preparation · Demonstrations available</p>
-<p class="p2-intro">The paper is in preparation. Selected simulation demonstrations are available below.</p>
-<div class="buttons"><a class="button" href="{e(p['demo'])}">Open the demo showcase</a><a class="button" href="#results">Browse results</a><a class="button" href="../">← Capability Aware</a></div></header>
-<section class="p2-coming" aria-label="Upcoming real robot demonstration"><div class="empty-video p2-empty" role="img" aria-label="Real robot video coming soon"><span aria-hidden="true">▷</span><p>Video coming soon</p><small>Real-robot demonstration</small></div></section>
-<nav class="section-nav p2-section-nav" aria-label="Paper sections"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a></nav>
-<section class="paper-section p2-abstract" id="abstract"><h2>Abstract</h2><p class="pending-copy">Abstract in preparation.</p></section>
-<section class="paper-section section-tinted p2-method" id="method"><div class="section-inner"><h2>Method Overview</h2><div class="p2-method-placeholder"><span aria-hidden="true">◇</span><strong>Method diagram coming soon</strong><small>Framework overview in preparation</small></div></div></section>
-<section class="p2-results" id="results"><h2>Results</h2><p class="p2-results-intro">按任务类别浏览仿真演示。点击下方标签切换视频组。</p><div class="p2-tabs" role="tablist" aria-label="Result categories">{result_tabs}</div>{result_panels}</section>
-<section class="p2-footer-cta"><p>The full collection includes the current experiment pages and supporting details.</p><a class="button" href="{e(p['demo'])}">Open the demo showcase</a></section>
-<nav class="paper-back" aria-label="Back to project collection"><a href="../">← All research projects</a></nav>
-<script>
-(()=>{{document.querySelectorAll('#panel-terrain video[data-playback-rate]').forEach(video=>{{const rate=Number(video.dataset.playbackRate);video.defaultPlaybackRate=rate;video.playbackRate=rate;video.addEventListener('loadedmetadata',()=>{{video.playbackRate=rate}},{{once:true}})}});const tabs=[...document.querySelectorAll('.p2-tab')],panels=[...document.querySelectorAll('.p2-result-panel')];
-const activate=tab=>{{tabs.forEach(t=>{{const active=t===tab;t.classList.toggle('is-active',active);t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1}});panels.forEach(p=>p.hidden=p.id!==tab.getAttribute('aria-controls'))}};
-tabs.forEach((tab,index)=>{{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{{let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();tabs[next].focus();activate(tabs[next])}})}});}})();
-</script>
-</main>'''
-    page = shell(p['name']+' | Capability Aware', body, '../', 'Interactive research preview and robot demonstrations from Capability Aware.', noindex=not p.get('discoverable', True))
+    template = Template((ROOT/'templates/paper2.html').read_text())
+    body = template.substitute(title=e(p['preview_title']), subtitle=e(p['preview_subtitle']),
+                               demo=e(p['demo']), tabs=result_tabs, panels=result_panels)
+    page = shell(p['preview_title'] + ' | Capability Aware', body, '../',
+                 'How a quadruped tracks individual footholds and an independent body pose as it transfers weight.',
+                 noindex=not p.get('discoverable', True))
     page = page.replace('site.css?v=paper-layout-v1', 'site.css?v=paper2-showcase-v8')
+    page = page.replace('</head>', '<link rel="stylesheet" href="paper.css?v=transfer-1">'
+                        '<script defer src="paper.js?v=transfer-1"></script></head>')
     (folder/'index.html').write_text(page)
 
 def build_placeholder_paper(p):

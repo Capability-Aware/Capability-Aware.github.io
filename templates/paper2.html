@@ -1,0 +1,102 @@
+<main id="main" class="research-page paper2-page">
+<header class="hero paper-hero">
+  <p class="paper-kicker">Capability Aware <span>·</span> Paper 2 <span>·</span> Manuscript in preparation</p>
+  <h1 class="research-title">$title<span class="research-subtitle">$subtitle</span></h1>
+  <p class="byline"><a href="https://haozhangrobotics.github.io/">Hao Zhang</a><span>Westlake University</span></p>
+  <nav class="buttons" aria-label="Paper sections">
+    <a class="button" href="#abstract">Abstract</a>
+    <a class="button" href="#method">Method overview</a>
+    <a class="button" href="#results">Results</a>
+    <a class="button" href="$demo" hreflang="zh-CN">Demo archive ↗</a>
+  </nav>
+</header>
+
+<section id="project-video" class="wide film" aria-label="Simulation film">
+  <div class="screen">
+    <video id="film" width="1600" height="900" controls playsinline muted preload="metadata"
+      poster="../assets/videos/paper2/footholds-and-pose.jpg"
+      aria-label="Simulation of quadruped foot placement and body pose tracking, with Chinese labels and optional English captions">
+      <source src="../assets/videos/paper2/footholds-and-pose.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="film.en.vtt">
+      <a href="../assets/videos/paper2/footholds-and-pose.mp4">Open the film</a>
+    </video>
+    <button type="button" class="cover-play" hidden aria-label="Play the simulation film">
+      <span class="play-symbol" aria-hidden="true"></span>Play film
+    </button>
+  </div>
+  <div class="chapters">
+    <div class="film-info"><h2>Simulation</h2><a href="../assets/videos/paper2/footholds-and-pose.mp4" aria-label="Open the full film in a separate tab" target="_blank" rel="noopener">1:44 ↗</a></div>
+    <ol aria-label="Jump to a chapter">
+      <li><button type="button" data-seek="0" aria-current="true"><time datetime="PT0S">0:00</time><span>Two experts</span></button></li>
+      <li><button type="button" data-seek="30.4"><time datetime="PT30.4S">0:30</time><span>Learning the correction</span></button></li>
+      <li><button type="button" data-seek="37.4"><time datetime="PT37.4S">0:37</time><span>Slow-motion transfer</span></button></li>
+      <li><button type="button" data-seek="47.8"><time datetime="PT47.8S">0:48</time><span>Single tasks</span></button></li>
+      <li><button type="button" data-seek="63.8"><time datetime="PT63.8S">1:04</time><span>Changing pose while walking</span></button></li>
+    </ol>
+    <div class="replay-tools">
+      <button type="button" id="slow" aria-pressed="false">Replay method at 0.5×</button>
+      <button type="button" id="captions" aria-pressed="false">EN captions</button>
+    </div>
+  </div>
+  <p id="film-note">The blue overlay previews the teacher’s next pose. The film follows two experts, a teacher and the students that learn from them.</p>
+</section>
+
+<section class="reading" id="abstract">
+  <h2>Abstract</h2>
+  <p>A quadruped can place both feet of a diagonal pair on target and still rise out of a commanded crouch as the new feet take its weight. We study how to preserve independently specified footholds and body pose through this transfer, so the robot can take the next step.</p>
+  <p>Two experts demonstrate precise stepping and stationary pose control. A whole-body teacher generates joint targets for simultaneous commands. We train a base policy on these demonstrations, then replay alternative actions from the same simulated state to teach a correction for weight transfer. At run time the student uses the commands, onboard observations and its own history. We evaluate where the feet first land, whether they bear weight and how closely the body follows the command once they do.</p>
+</section>
+
+<section id="method" class="method-area">
+  <div class="wide">
+    <h2>Method Overview</h2>
+    <p class="lead">We compare the base action with alternatives during training. The student keeps the base policy and learns how much to change its action at each transfer.</p>
+    <figure>
+      <a class="figure-link" href="../assets/papers/paper2/method.svg" target="_blank" rel="noopener" aria-label="Open the full-resolution method diagram">
+        <img loading="lazy" width="2240" height="1426" src="../assets/papers/paper2/method.svg" alt="Expert demonstrations train a base policy. It provides actions for comparison and is copied into the student. A learned correction and the frozen base are added to command twelve joints.">
+      </a>
+      <figcaption>The middle panel compares two actions from one starting state. The right panel shows a separate student stride under a −18° pitch command. <a href="../assets/papers/paper2/method.svg" target="_blank" rel="noopener">Enlarge diagram ↗</a></figcaption>
+    </figure>
+    <div class="paths">
+      <div class="base-path">
+        <h3>Keep the base policy</h3>
+        <p>The foothold and posture experts supply separate demonstrations. For combined commands, the teacher uses inverse kinematics and allocates forces across supporting legs. The student retains the resulting base policy, including its gait-phase reference.</p>
+      </div>
+      <div class="correction-path">
+        <h3>Learn what to change</h3>
+        <p>In one 100 ms trial, the load on the left front foot fell below 12 N for 42 ms with the base action and 4 ms with the selected action. The comparison also checks placement, slip and pose. The difference between the selected and base actions supplies the training target.</p>
+      </div>
+    </div>
+    <p class="execution"><strong>During execution,</strong> the student scales the predicted correction by the command and gait phase and adds it to the base action. The controller clips and filters the sum to obtain 12 joint targets for position PD control. The student never queries the teacher.</p>
+  </div>
+</section>
+
+<section class="wide evaluation" id="results">
+  <h2>Results</h2>
+  <h3>One continuous walk</h3>
+  <p class="lead">In the <a href="#project-video" id="watch-walk">last 40 seconds of the film</a>, a single student walks 1.91 m, lowers its body, tilts in both directions and stops. The teacher and student receive the same commands in separate simulations. This student was fitted on the route shown. The sustained-pitch example in the method diagram uses a different student.</p>
+  <dl class="measures" aria-label="Student results for the filmed development route">
+    <div><dt>First landings within 25 mm</dt><dd>64<span> / 64</span></dd></div>
+    <div><dt>Transfers with pose tracking after loading</dt><dd>32<span> / 32</span></dd></div>
+    <div><dt>Pose windows within tolerance</dt><dd>9<span> / 9</span></dd></div>
+  </dl>
+  <p class="metric-note">For this walk, we measured pose for 200 ms after both new feet took load. The root mean square error limits were 1 cm in height and 2° each in roll and pitch.</p>
+  <h3>From expert skills to hardware trials</h3>
+  <figure>
+    <a class="figure-link" href="../assets/papers/paper2/overview.png" target="_blank" rel="noopener" aria-label="Open the six robot examples at full resolution">
+      <img loading="lazy" width="4000" height="1860" src="../assets/papers/paper2/overview.png" alt="The foothold expert walks on stones and a beam, the posture expert crouches and rolls, and separate hardware log replays show walking with a height or pitch command.">
+    </a>
+    <figcaption>The first two columns show simulated expert behaviors. The last column reconstructs two hardware trials from robot logs. Different students executed the height and pitch commands. <a href="../assets/papers/paper2/overview.png" target="_blank" rel="noopener">Enlarge figure ↗</a></figcaption>
+  </figure>
+</section>
+
+<section class="p2-results" id="archive">
+  <h2>Earlier demonstrations</h2>
+  <p class="p2-results-intro">These archived simulations use earlier controllers and task settings. The scores above apply only to the filmed walk.</p>
+  <div lang="zh-CN">
+    <div class="p2-tabs" role="tablist" aria-label="演示类别">$tabs</div>
+    $panels
+  </div>
+</section>
+<nav class="paper-back" aria-label="Project links"><a href="../">← Capability Aware</a><a href="$demo" hreflang="zh-CN">Full demo archive ↗</a></nav>
+</main>

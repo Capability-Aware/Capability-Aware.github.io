@@ -40,6 +40,12 @@ The archived demos remain at `/demo-nerfies/` and `/demo-hypernerf/`. They can s
 
 See [CREDITS.md](CREDITS.md) for demo media attribution. The simplified layout follows the academic showcase structure of [Project Instinct](https://project-instinct.github.io/), with original site code and placeholder content.
 
+## Paper 2 · Footholds and body pose
+
+`/2/` is a direct-link research preview. Keep `discoverable` false in `papers.json` and retain the robots directives. The site and repository are public. The homepage still uses the generic Paper 2 label.
+
+Edit `templates/paper2.html`, `2/paper.css`, `2/paper.js` and `2/film.en.vtt`. The project title lives in the two preview fields of `papers.json`. Run `python3 scripts/build_site.py` and commit the generated `2/index.html`. Check chapter timings and captions if the video changes. `/2/#learning` replays the method at half speed and `/2/#walk` starts the 40-second comparison. The former gallery and `/2/demo/` cover earlier experiments.
+
 ## Paper 4 · When the Ground Gives Way
 
 Edit the static paper page in `4/index.html`, the Chinese route browser in `4/demo/index.html`, and the 7 m comparison in `4/demo/compare.html`. These pages are intentionally outside the generated homepage and project menus. The URLs are public; noindex is not access control.

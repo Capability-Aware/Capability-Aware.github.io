@@ -70,6 +70,8 @@
     "slug": "2",
     "name": "Paper 2",
     "title": "Paper 2",
+    "preview_title": "Learning to Track Footholds and Body Pose",
+    "preview_subtitle": "Through Support Transitions in Quadruped Locomotion",
     "status": "Interactive demo available · paper in preparation",
     "demo": "demo/",
     "discoverable": false
