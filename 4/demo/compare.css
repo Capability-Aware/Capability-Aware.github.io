@@ -18,3 +18,5 @@ footer{padding:14px 2px 0;color:var(--muted);font-size:14px}
 
 .back{display:inline-block;margin-bottom:20px}
 main{width:min(1580px,94%)}.grid{gap:26px}article{margin-top:30px}.metrics,nav{row-gap:12px;margin-block:18px}section h2{padding-block:18px}nav button[aria-current]{background:var(--c);color:white}button{padding:6px 10px}
+.pair-controls{text-align:right;margin-bottom:14px}
+.pair-controls button{padding:6px 14px;color:white;background:#155c91;border:0;border-radius:6px}

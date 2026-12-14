@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>7 m 场地 · 双向仿真对照</title>
     <meta name="robots" content="noindex,nofollow">
-    <link rel="stylesheet" href="compare.css">
+    <link rel="stylesheet" href="compare.css?v=multi1">
   </head>
   <body>
     <main>
@@ -17,11 +17,14 @@
         </div>
         <div>1×　 /　 50 fps</div>
       </header>
-      <div class="grid">
+      <div class="pair-controls">
+        <button type="button" data-group="pair" data-play="同时播放" data-pause="同时暂停" hidden>同时播放</button>
+      </div>
+      <div id="pair" class="grid">
         <section>
-          <h2>正向　梅花桩 → 变距梁<a href="../../assets/videos/paper4/forward.mp4">打开 MP4 ↗</a>
+          <h2>正向　梅花桩 → 变距梁<a href="../../assets/videos/paper4/forward.mp4?v=web1">打开 MP4 ↗</a>
           </h2>
-          <video controls playsinline preload="none" src="../../assets/videos/paper4/forward.mp4" aria-label="正向　梅花桩 → 变距梁" poster="../../assets/videos/paper4/forward.jpg"></video>
+          <video controls muted playsinline preload="none" src="../../assets/videos/paper4/forward.mp4?v=web1" aria-label="正向　梅花桩 → 变距梁" poster="../../assets/videos/paper4/forward.jpg"></video>
           <div class="metrics">
             <span>
               <b>87.50</b> s</span>
@@ -40,9 +43,9 @@
           </nav>
         </section>
         <section>
-          <h2>反向　变距梁 → 梅花桩<a href="../../assets/videos/paper4/reverse.mp4">打开 MP4 ↗</a>
+          <h2>反向　变距梁 → 梅花桩<a href="../../assets/videos/paper4/reverse.mp4?v=web1">打开 MP4 ↗</a>
           </h2>
-          <video controls playsinline preload="none" src="../../assets/videos/paper4/reverse.mp4" aria-label="反向　变距梁 → 梅花桩" poster="../../assets/videos/paper4/reverse.jpg"></video>
+          <video controls muted playsinline preload="none" src="../../assets/videos/paper4/reverse.mp4?v=web1" aria-label="反向　变距梁 → 梅花桩" poster="../../assets/videos/paper4/reverse.jpg"></video>
           <div class="metrics">
             <span>
               <b>74.80</b> s</span>
@@ -78,6 +81,7 @@
         <a href="./">多地形 nav 与 nav2 展示</a>
       </footer>
     </main>
-    <script src="compare.js"></script>
+    <script src="../players.js?v=1"></script>
+    <script src="compare.js?v=multi1"></script>
   </body>
 </html>

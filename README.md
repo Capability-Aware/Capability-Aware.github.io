@@ -51,3 +51,17 @@ Edit `templates/paper2.html`, `2/paper.css`, `2/paper.js` and `2/film.en.vtt`. T
 Edit the static paper page in `4/index.html`, the Chinese route browser in `4/demo/index.html`, and the 7 m comparison in `4/demo/compare.html`. These pages are intentionally outside the generated homepage and project menus. The URLs are public; noindex is not access control.
 
 The figures and downloadable trajectory maps live in `assets/papers/paper4/`. MP4s and posters are shared from `assets/videos/paper4/`. All runs are simulations. Route times refer to goal acceptance in the 500 Hz logs, not MP4 duration. Run `python3 scripts/check_site.py` after editing.
+
+### Paper 4 results and playback
+
+The results at `/4/#results` use four terrain rows. Each row pairs an oblique SVG or top-view PNG with up to two independent players. The nav3 row has landmarks and two reserved slots. Add only verified runs there. Keep the figures and the video sources for each route tied to the same run.
+
+`4/players.js` handles explicit group controls on the results and 7 m pages. The Chinese browser opens one inline player per selection. Check simultaneous playback of two routes, two close-ups, and all six runs after changes. Closing or seeking one should leave the rest playing.
+
+The 11 web copies were encoded from the archived masters. Their combined size fell from 207.5 to 109.9 MB with the original dimensions, frame counts, frame rates and durations. They use H.264, yuv420p, fast start and up to two seconds between keyframes. Keep the masters separate and encode replacements from those original recordings. For a 20 fps complete run use the following command.
+
+```sh
+ffmpeg -i input.mp4 -map 0:v:0 -an -c:v libx264 -threads 5 -preset slow -crf 25 -maxrate 1100k -bufsize 2200k -g 40 -pix_fmt yuv420p -movflags +faststart output.mp4
+```
+
+For 50 fps runs use `-g 100 -maxrate 1380k -bufsize 2760k`. For the eight-second close-ups use `-crf 23 -g 40 -maxrate 1700k -bufsize 3400k`. Update the video URL version across the three pages together. Network speed and device decoding capacity still affect concurrent playback.

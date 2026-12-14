@@ -7,8 +7,9 @@
   <title>When the Ground Gives Way | Capability Aware</title>
   <meta name="description" content="A quadruped plans where to step, withdraws a foot when support fails, and continues toward the same goal. Explore six MuJoCo runs and five close-ups.">
   <link rel="stylesheet" href="../assets/site.css?v=paper-layout-v1">
-  <link rel="stylesheet" href="paper.css?v=six-runs">
+  <link rel="stylesheet" href="paper.css?v=terrain-grid">
   <script defer src="../assets/site.js?v=autoplay-v1"></script>
+  <script defer src="players.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +43,7 @@
       <p>The post looks stable until the right front foot takes weight. Watch the foot pull back as the surface drops. The inset replays the contact at one-tenth speed.</p>
       <a href="demo/#nav2">Watch the full route from S →</a>
     </div>
-    <video aria-label="H0 yielding under the right front foot" controls playsinline preload="none" width="1280" height="660" poster="../assets/videos/paper4/nav2-s-h0.jpg" src="../assets/videos/paper4/nav2-s-h0.mp4"></video>
+    <video aria-label="H0 yielding under the right front foot" controls muted playsinline preload="none" width="1280" height="660" poster="../assets/videos/paper4/nav2-s-h0.jpg" src="../assets/videos/paper4/nav2-s-h0.mp4?v=web1"></video>
   </section>
   <section class="paper-section" id="abstract">
     <h2>Abstract</h2>
@@ -63,60 +64,106 @@
       <figcaption>In panel (c), the right forefoot probes the surface (#31) and withdraws (#32). After 0.20 s of confirmed loading, the left forefoot advances (#33).</figcaption>
     </figure>
   </section>
-  <section class="wide results" id="results">
-    <h2>Simulation Results</h2>
-    <p class="summary">Six continuous MuJoCo runs, shown at real speed from start to finish.</p>
-    <section class="course" aria-labelledby="course-nav">
+  <section class="wide results" id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Simulation Results</h2>
+    <p class="summary">Six continuous MuJoCo runs at 1× speed. Play any combination side by side.</p>
+    <div class="tools">
+      <div class="views" role="group" aria-label="Map view" hidden>
+        <button type="button" data-view="svg" aria-pressed="true">Oblique</button>
+        <button type="button" data-view="png" aria-pressed="false">Top view</button>
+      </div>
+      <button class="pair" type="button" data-group="results" data-play="Play all six" data-pause="Pause all six" hidden>Play all six</button>
+    </div>
+    <section class="course" id="course-nav-row" aria-labelledby="course-nav">
       <header>
         <h3 id="course-nav">nav <span>Original mixed terrain</span></h3>
-        <a href="demo/#nav">Trajectory map and close-ups →</a>
+        <div class="actions"><a href="demo/#nav">Map and close-ups →</a><button type="button" class="pair" data-group="course-nav-row" data-play="Play both" data-pause="Pause both" hidden>Play both</button></div>
       </header>
       <div class="runs">
-        <figure>
-          <video aria-label="nav: S → A → B1 → C1 → D1 → G" controls playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/nav-s.jpg" src="../assets/videos/paper4/nav-s.mp4"></video>
+        <figure class="map">
+          <a href="../assets/papers/paper4/nav.svg" data-map="../assets/papers/paper4/nav" target="_blank" rel="noopener">
+            <img src="../assets/papers/paper4/nav.svg" width="1600" height="900" alt="Measured body paths on nav" loading="lazy">
+          </a>
+          <figcaption><span>Measured body paths</span><a href="../assets/papers/paper4/nav.svg" data-map="../assets/papers/paper4/nav" target="_blank" rel="noopener">Enlarge ↗</a></figcaption>
+        </figure>
+        <figure class="route">
+          <video aria-label="nav: S → A → B1 → C1 → D1 → G" controls muted playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav-s.jpg" src="../assets/videos/paper4/nav-s.mp4?v=web1"></video>
           <figcaption><span>S → A → B1 → C1 → D1 → G</span><span class="duration">3:08</span></figcaption>
         </figure>
-        <figure>
-          <video aria-label="nav: B2 → C2 → D2 → G" controls playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/nav-b2.jpg" src="../assets/videos/paper4/nav-b2.mp4"></video>
+        <figure class="route">
+          <video aria-label="nav: B2 → C2 → D2 → G" controls muted playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav-b2.jpg" src="../assets/videos/paper4/nav-b2.mp4?v=web1"></video>
           <figcaption><span>B2 → C2 → D2 → G</span><span class="duration">1:56</span></figcaption>
         </figure>
       </div>
     </section>
-    <section class="course" aria-labelledby="course-nav2">
+    <section class="course" id="course-nav2-row" aria-labelledby="course-nav2">
       <header>
         <h3 id="course-nav2">nav2 <span>Randomized mixed terrain · Seed 42</span></h3>
-        <a href="demo/#nav2">Trajectory map and close-ups →</a>
+        <div class="actions"><a href="demo/#nav2">Map and close-ups →</a><button type="button" class="pair" data-group="course-nav2-row" data-play="Play both" data-pause="Pause both" hidden>Play both</button></div>
       </header>
       <div class="runs">
-        <figure>
-          <video aria-label="nav2: S → A → B1 → C1 → D1 → G" controls playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/nav2-s.jpg" src="../assets/videos/paper4/nav2-s.mp4"></video>
+        <figure class="map">
+          <a href="../assets/papers/paper4/nav2.svg" data-map="../assets/papers/paper4/nav2" target="_blank" rel="noopener">
+            <img src="../assets/papers/paper4/nav2.svg" width="1600" height="900" alt="Measured body paths on nav2" loading="lazy">
+          </a>
+          <figcaption><span>Measured body paths</span><a href="../assets/papers/paper4/nav2.svg" data-map="../assets/papers/paper4/nav2" target="_blank" rel="noopener">Enlarge ↗</a></figcaption>
+        </figure>
+        <figure class="route">
+          <video aria-label="nav2: S → A → B1 → C1 → D1 → G" controls muted playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav2-s.jpg" src="../assets/videos/paper4/nav2-s.mp4?v=web1"></video>
           <figcaption><span>S → A → B1 → C1 → D1 → G</span><span class="duration">3:14</span></figcaption>
         </figure>
-        <figure>
-          <video aria-label="nav2: B2 → C2 → D2 → G" controls playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/nav2-b2.jpg" src="../assets/videos/paper4/nav2-b2.mp4"></video>
+        <figure class="route">
+          <video aria-label="nav2: B2 → C2 → D2 → G" controls muted playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav2-b2.jpg" src="../assets/videos/paper4/nav2-b2.mp4?v=web1"></video>
           <figcaption><span>B2 → C2 → D2 → G</span><span class="duration">1:39</span></figcaption>
         </figure>
       </div>
     </section>
-    <section class="course" aria-labelledby="course-course">
+    <section class="course" id="course-course-row" aria-labelledby="course-course">
       <header>
         <h3 id="course-course">7 m course <span>Bidirectional simulation of the physical course</span></h3>
-        <a href="demo/compare.html">Compare terrain segments →</a>
+        <div class="actions"><a href="demo/compare.html">Compare segments →</a><button type="button" class="pair" data-group="course-course-row" data-play="Play both" data-pause="Pause both" hidden>Play both</button></div>
       </header>
       <div class="runs">
-        <figure>
-          <video aria-label="7 m course: Forward · Stepping stones → Stairs → Beams" controls playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/forward.jpg" src="../assets/videos/paper4/forward.mp4"></video>
-          <figcaption><span>Forward · Stepping stones → Stairs → Beams</span><span class="duration">1:27</span></figcaption>
+        <figure class="map">
+          <a href="../assets/papers/paper4/board.svg" data-map="../assets/papers/paper4/board" target="_blank" rel="noopener">
+            <img src="../assets/papers/paper4/board.svg" width="1600" height="900" alt="Measured body paths on 7 m course" loading="lazy">
+          </a>
+          <figcaption><span>Measured body paths</span><a href="../assets/papers/paper4/board.svg" data-map="../assets/papers/paper4/board" target="_blank" rel="noopener">Enlarge ↗</a></figcaption>
         </figure>
-        <figure>
-          <video aria-label="7 m course: Reverse · Beams → Stairs → Stepping stones" controls playsinline preload="none" width="1280" height="660"
-                 poster="../assets/videos/paper4/reverse.jpg" src="../assets/videos/paper4/reverse.mp4"></video>
-          <figcaption><span>Reverse · Beams → Stairs → Stepping stones</span><span class="duration">1:14</span></figcaption>
+        <figure class="route">
+          <video aria-label="7 m course: Forward · Stepping stones → Stairs → Beams" controls muted playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/forward.jpg" src="../assets/videos/paper4/forward.mp4?v=web1"></video>
+          <figcaption><span>Forward · Stones → Stairs → Beams</span><span class="duration">1:27</span></figcaption>
+        </figure>
+        <figure class="route">
+          <video aria-label="7 m course: Reverse · Beams → Stairs → Stepping stones" controls muted playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/reverse.jpg" src="../assets/videos/paper4/reverse.mp4?v=web1"></video>
+          <figcaption><span>Reverse · Beams → Stairs → Stones</span><span class="duration">1:14</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="course" id="course-nav3-row" aria-labelledby="course-nav3">
+      <header>
+        <h3 id="course-nav3">nav3 <span>Rotated stepping stones · Seed 42</span></h3>
+      </header>
+      <div class="runs">
+        <figure class="map">
+          <a href="../assets/papers/paper4/nav3.svg" data-map="../assets/papers/paper4/nav3" target="_blank" rel="noopener">
+            <img src="../assets/papers/paper4/nav3.svg" width="1600" height="900" alt="nav3 terrain and landmarks" loading="lazy">
+          </a>
+          <figcaption><span>Terrain landmarks</span><a href="../assets/papers/paper4/nav3.svg" data-map="../assets/papers/paper4/nav3" target="_blank" rel="noopener">Enlarge ↗</a></figcaption>
+        </figure>
+        <figure class="pending">
+          <div>Video pending</div>
+          <figcaption>From S</figcaption>
+        </figure>
+        <figure class="pending">
+          <div>Video pending</div>
+          <figcaption>From B2</figcaption>
         </figure>
       </div>
     </section>
@@ -125,13 +172,5 @@
   <nav class="paper-back"><a href="../">← All research projects</a></nav>
 </main>
 <footer><a href="https://github.com/Capability-Aware/Capability-Aware.github.io">Website source</a> · <a href="../CREDITS.md">Demo media credits</a></footer>
-<script>
-  const videos = document.querySelectorAll('video');
-  for (const video of videos) {
-    video.addEventListener('play', () => {
-      for (const other of videos) if (video !== other) other.pause();
-    });
-  }
-</script>
 </body>
 </html>
