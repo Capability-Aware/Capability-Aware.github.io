@@ -7,7 +7,7 @@
   <title>When the Ground Gives Way | Capability Aware</title>
   <meta name="description" content="A quadruped plans where to step, withdraws a foot when support fails, and continues toward the same goal. Explore six MuJoCo runs and five close-ups.">
   <link rel="stylesheet" href="../assets/site.css?v=paper-layout-v1">
-  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="paper.css?v=six-runs">
   <script defer src="../assets/site.js?v=autoplay-v1"></script>
 </head>
 <body>
@@ -65,22 +65,62 @@
   </section>
   <section class="wide results" id="results">
     <h2>Simulation Results</h2>
-    <p class="summary">Both runs on the randomized course reached platform G. The showcase also includes the original course and two independent traversals of a 7 m course in opposite directions.</p>
-    <div class="runs">
-      <article>
-        <video aria-label="Complete route from S to G on randomized terrain" controls playsinline preload="none" width="1280" height="660" poster="../assets/videos/paper4/nav2-s.jpg" src="../assets/videos/paper4/nav2-s.mp4"></video>
-        <h3>Randomized terrain</h3>
-        <p>Follow the robot from S through the posts, across the beams and down the stairs to G.</p>
-        <a href="demo/#nav2">Compare both starts and three contact events →</a>
-      </article>
-      <article>
-        <video aria-label="Forward simulation on the 7 m course" controls playsinline preload="none" width="1280" height="660" poster="../assets/videos/paper4/forward.jpg" src="../assets/videos/paper4/forward.mp4"></video>
-        <h3>Bidirectional traversal</h3>
-        <p>On the 7 m course, the robot crossed stepping stones, staggered stairs and variable-spaced beams in both directions.</p>
-        <a href="demo/compare.html">Compare forward and reverse runs →</a>
-      </article>
-    </div>
-    <a class="button" href="demo/">Explore all six routes →</a>
+    <p class="summary">Six continuous MuJoCo runs, shown at real speed from start to finish.</p>
+    <section class="course" aria-labelledby="course-nav">
+      <header>
+        <h3 id="course-nav">nav <span>Original mixed terrain</span></h3>
+        <a href="demo/#nav">Trajectory map and close-ups →</a>
+      </header>
+      <div class="runs">
+        <figure>
+          <video aria-label="nav: S → A → B1 → C1 → D1 → G" controls playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav-s.jpg" src="../assets/videos/paper4/nav-s.mp4"></video>
+          <figcaption><span>S → A → B1 → C1 → D1 → G</span><span class="duration">3:08</span></figcaption>
+        </figure>
+        <figure>
+          <video aria-label="nav: B2 → C2 → D2 → G" controls playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav-b2.jpg" src="../assets/videos/paper4/nav-b2.mp4"></video>
+          <figcaption><span>B2 → C2 → D2 → G</span><span class="duration">1:56</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="course" aria-labelledby="course-nav2">
+      <header>
+        <h3 id="course-nav2">nav2 <span>Randomized mixed terrain · Seed 42</span></h3>
+        <a href="demo/#nav2">Trajectory map and close-ups →</a>
+      </header>
+      <div class="runs">
+        <figure>
+          <video aria-label="nav2: S → A → B1 → C1 → D1 → G" controls playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav2-s.jpg" src="../assets/videos/paper4/nav2-s.mp4"></video>
+          <figcaption><span>S → A → B1 → C1 → D1 → G</span><span class="duration">3:14</span></figcaption>
+        </figure>
+        <figure>
+          <video aria-label="nav2: B2 → C2 → D2 → G" controls playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav2-b2.jpg" src="../assets/videos/paper4/nav2-b2.mp4"></video>
+          <figcaption><span>B2 → C2 → D2 → G</span><span class="duration">1:39</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="course" aria-labelledby="course-course">
+      <header>
+        <h3 id="course-course">7 m course <span>Bidirectional simulation of the physical course</span></h3>
+        <a href="demo/compare.html">Compare terrain segments →</a>
+      </header>
+      <div class="runs">
+        <figure>
+          <video aria-label="7 m course: Forward · Stepping stones → Stairs → Beams" controls playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/forward.jpg" src="../assets/videos/paper4/forward.mp4"></video>
+          <figcaption><span>Forward · Stepping stones → Stairs → Beams</span><span class="duration">1:27</span></figcaption>
+        </figure>
+        <figure>
+          <video aria-label="7 m course: Reverse · Beams → Stairs → Stepping stones" controls playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/reverse.jpg" src="../assets/videos/paper4/reverse.mp4"></video>
+          <figcaption><span>Reverse · Beams → Stairs → Stepping stones</span><span class="duration">1:14</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <a class="button" href="demo/">Explore maps and contact close-ups →</a>
   </section>
   <nav class="paper-back"><a href="../">← All research projects</a></nav>
 </main>
