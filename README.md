@@ -54,11 +54,11 @@ The figures and downloadable trajectory maps live in `assets/papers/paper4/`. MP
 
 ### Paper 4 results and playback
 
-The results at `/4/#results` use four terrain rows. Each row pairs an oblique SVG or top-view PNG with up to two independent players. The nav3 row has landmarks and two reserved slots. Add only verified runs there. Keep the figures and the video sources for each route tied to the same run.
+The results at `/4/#results` use four rows in order, nav, nav2, nav3, and the 7 m course. Each row pairs an oblique SVG or top-view PNG with two independent players. Keep the figures and the video sources for each route tied to the same run.
 
-`4/players.js` handles explicit group controls on the results and 7 m pages. The Chinese browser opens one inline player per selection. Check simultaneous playback of two routes, two close-ups, and all six runs after changes. Closing or seeking one should leave the rest playing.
+`4/players.js` handles explicit group controls on the results and 7 m pages. The Chinese browser opens one inline player per selection. Check simultaneous playback of two routes, two close-ups, and all eight runs after changes. Closing or seeking one should leave the rest playing.
 
-The 11 web copies were encoded from the archived masters. Their combined size fell from 207.5 to 109.9 MB with the original dimensions, frame counts, frame rates and durations. They use H.264, yuv420p, fast start and up to two seconds between keyframes. Keep the masters separate and encode replacements from those original recordings. For a 20 fps complete run use the following command.
+The eight full runs and eight close-ups total 151.84 MB. The complete runs preserve the frame counts, dimensions, frame rates and durations of the archived masters. They use H.264, yuv420p, fast start and up to two seconds between keyframes. Keep the masters separate and encode replacements from those original recordings. For a 20 fps complete run use the following command.
 
 ```sh
 ffmpeg -i input.mp4 -map 0:v:0 -an -c:v libx264 -threads 5 -preset slow -crf 25 -maxrate 1100k -bufsize 2200k -g 40 -pix_fmt yuv420p -movflags +faststart output.mp4
@@ -66,4 +66,4 @@ ffmpeg -i input.mp4 -map 0:v:0 -an -c:v libx264 -threads 5 -preset slow -crf 25 
 
 For 50 fps runs use `-g 100 -maxrate 1380k -bufsize 2760k`. For the eight-second close-ups use `-crf 23 -g 40 -maxrate 1700k -bufsize 3400k`. Update the video URL version across the three pages together. Network speed and device decoding capacity still affect concurrent playback.
 
-The Results player defaults to a compact encode for multi-video comparisons. Six compact copies total 36.25 MB. Use the quality selector to restore 1280 × 660 at the current playhead. The Chinese route browser, 7 m comparison and close-ups still use the 1280 × 660 files. Encode compact copies directly from the masters with the same frame rates and keyframe intervals, adding `-vf scale=768:396:flags=lanczos -crf 26` and using maxrate/bufsize 415k/830k at 20 fps or 560k/1120k at 50 fps.
+The Results player defaults to a compact encode for multi-video comparisons. Eight compact copies total 49.39 MB. Use the quality selector to restore 1280 × 660 at the current playhead. The Chinese route browser, 7 m comparison and close-ups still use the 1280 × 660 files. Encode compact copies directly from the masters with the same frame rates and keyframe intervals, adding `-vf scale=768:396:flags=lanczos -crf 26` and using maxrate/bufsize 415k/830k at 20 fps or 560k/1120k at 50 fps.

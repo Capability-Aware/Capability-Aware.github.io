@@ -13,7 +13,7 @@
       <header>
         <div>
           <h1>多地形导航</h1>
-          <p>3 套地形 · 6 条完整路线　｜　MuJoCo 仿真 · 在线规划与逐脚记忆 · 冻结 11235 控制器</p>
+          <p>4 套地形 · 8 条完整路线　｜　MuJoCo 仿真 · 在线规划与逐脚记忆 · 冻结 11235 控制器</p>
         </div>
         <div class="links">
           <a href="../../assets/papers/paper4/combined.png" target="_blank" rel="noopener">nav 与 nav2 四线总览</a>
@@ -23,6 +23,7 @@
       <nav class="quick" aria-label="地形索引">
         <a href="#nav">原始地形</a>
         <a href="#nav2">随机地形</a>
+        <a href="#nav3">旋转踏石</a>
         <a href="#board">7 m 场地</a>
         <a href="compare.html">双向对照 ↗</a>
         <a href="../#results">三栏对照 ↗</a>
@@ -85,6 +86,35 @@
             </div>
           </div>
         </section>
+        <section id="nav3">
+          <div class="bar">
+            <div class="cap">
+              <h2>nav3</h2>
+              <span class="tag">旋转踏石 · Seed 42</span>
+            </div>
+            <div class="links">
+              <a href="../../assets/papers/paper4/nav3.png?v=paths1" target="_blank" rel="noopener">高清 PNG</a>
+              <a href="../../assets/papers/paper4/nav3.pdf" target="_blank" rel="noopener">矢量 PDF</a>
+            </div>
+          </div>
+          <a class="map" href="../../assets/papers/paper4/nav3.png?v=paths1" target="_blank" rel="noopener">
+            <img src="../../assets/papers/paper4/nav3.png?v=paths1" alt="nav3 两条机身实测轨迹，点击放大">
+          </a>
+          <div class="routes">
+            <a href="../../assets/videos/paper4/nav3-s.mp4?v=web1" class="item s" data-title="nav3　S → A → B1 → C1 → D1 → G">
+              <i></i>S → A → B1 → C1 → D1 → G<small>192.238 s</small>
+            </a>
+            <a href="../../assets/videos/paper4/nav3-b2.mp4?v=web1" class="item b" data-title="nav3　B2 → C2 → D2 → G">
+              <i></i>B2 → C2 → D2 → G<small>93.782 s</small>
+            </a>
+            <div class="clips">
+              <span>沉陷特写</span>
+              <a title="nav3　S 出发 · H0　首次承重 21.420 s" data-title="nav3　S 出发 · H0　首次承重 21.420 s" href="../../assets/videos/paper4/nav3-s-h0.mp4?v=web1">H0 · S 出发</a>
+              <a title="nav3　B2 出发 · H1　首次承重 8.826 s" data-title="nav3　B2 出发 · H1　首次承重 8.826 s" href="../../assets/videos/paper4/nav3-b2-h1.mp4?v=web1">H1 · B2 出发</a>
+              <a title="nav3　B2 出发 · H2　首次承重 20.634 s" data-title="nav3　B2 出发 · H2　首次承重 20.634 s" href="../../assets/videos/paper4/nav3-b2-h2.mp4?v=web1">H2 · B2 出发</a>
+            </div>
+          </div>
+        </section>
         <section class="board" id="board">
           <div class="bar">
             <div class="cap">
@@ -125,7 +155,7 @@
           <strong>完整路线</strong>　点击路线可同时播放多段视频。所列秒数为 500 Hz 物理记录中首次达到终点标准的时刻。<br>
           <strong>沉陷特写</strong>　每段 8 秒，主画面 1 倍速，左上角小窗 0.1 倍速。</div>
         <div>
-          <strong>7 m 场地</strong>　两段均为仿真回放，播放时可按地形跳转。<br>nav 的 B2 路线经过 D2 后，左前脚和左后脚也踩过 D1 末级。</div>
+          <strong>7 m 场地</strong>　两段均为仿真回放，播放时可按地形跳转。<br>nav 和 nav3 的 B2 路线在 D2 附近都借用了 D1 末级。nav3 的右后脚也踩过 D3 坡缘。</div>
       </footer>
     </main>
     <template id="replay">

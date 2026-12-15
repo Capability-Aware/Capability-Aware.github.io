@@ -33,7 +33,7 @@ if (views) {
         other.setAttribute('aria-pressed', String(other === button));
       }
       for (const link of document.querySelectorAll('a[data-map]')) {
-        link.href = link.dataset.map + '.' + button.dataset.view;
+        link.href = link.dataset.map + '.' + button.dataset.view + link.search;
         const image = link.querySelector('img');
         if (image) image.src = link.href;
       }
@@ -53,6 +53,8 @@ if (resolution) {
       const playing = !video.paused;
       const position = video.ended ? 0 : video.currentTime;
       const rate = video.playbackRate;
+      // A paused run needs its new frame. Keep untouched runs unloaded.
+      video.preload = !playing && position > 0 ? 'metadata' : 'none';
       video.src = next;
       if (position > 0) video.currentTime = position;
       video.playbackRate = rate;

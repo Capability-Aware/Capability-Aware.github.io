@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>When the Ground Gives Way | Capability Aware</title>
-  <meta name="description" content="A quadruped plans where to step, withdraws a foot when support fails, and continues toward the same goal. Explore six MuJoCo runs and five close-ups.">
+  <meta name="description" content="A quadruped plans where to step, withdraws a foot when support fails, and continues toward the same goal. Explore eight MuJoCo runs and eight close-ups.">
   <link rel="stylesheet" href="../assets/site.css?v=paper-layout-v1">
-  <link rel="stylesheet" href="paper.css?v=terrain-grid2">
+  <link rel="stylesheet" href="paper.css?v=terrain-grid3">
   <script defer src="../assets/site.js?v=autoplay-v1"></script>
-  <script defer src="players.js?v=2"></script>
+  <script defer src="players.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
   </section>
   <section class="wide results" id="results" aria-labelledby="results-title">
     <h2 id="results-title">Simulation Results</h2>
-    <p class="summary">Six continuous MuJoCo runs at 1× speed. Play any combination side by side.</p>
+    <p class="summary">Eight continuous MuJoCo runs at 1× speed. Play any combination side by side.</p>
     <div class="tools">
       <div class="views" role="group" aria-label="Map view" hidden>
         <button type="button" data-view="svg" aria-pressed="true">Oblique</button>
@@ -78,7 +78,7 @@
           <option value="full">Full · 1280 × 660</option>
         </select>
       </label>
-      <button class="pair" type="button" data-group="results" data-play="Play all six" data-pause="Pause all six" hidden>Play all six</button>
+      <button class="pair" type="button" data-group="results" data-play="Play all eight" data-pause="Pause all eight" hidden>Play all eight</button>
     </div>
     <section class="course" id="course-nav-row" aria-labelledby="course-nav">
       <header>
@@ -132,6 +132,32 @@
         </figure>
       </div>
     </section>
+    <section class="course" id="course-nav3-row" aria-labelledby="course-nav3">
+      <header>
+        <h3 id="course-nav3">nav3 <span>Rotated stepping stones · Seed 42</span></h3>
+        <div class="actions"><a href="demo/#nav3">Map and close-ups →</a><button type="button" class="pair" data-group="course-nav3-row" data-play="Play both" data-pause="Pause both" hidden>Play both</button></div>
+      </header>
+      <div class="runs">
+        <figure class="map">
+          <a href="../assets/papers/paper4/nav3.svg?v=paths1" data-map="../assets/papers/paper4/nav3" target="_blank" rel="noopener">
+            <img src="../assets/papers/paper4/nav3.svg?v=paths1" width="1600" height="900" alt="Measured body paths on nav3" loading="lazy">
+          </a>
+          <figcaption><span>Measured body paths</span><a href="../assets/papers/paper4/nav3.svg?v=paths1" data-map="../assets/papers/paper4/nav3" target="_blank" rel="noopener">Enlarge ↗</a></figcaption>
+        </figure>
+        <figure class="route">
+          <video aria-label="nav3: S → A → B1 → C1 → D1 → G" controls muted playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav3-s.jpg" src="../assets/videos/paper4/compact/nav3-s.mp4?v=web1"
+                 data-full="../assets/videos/paper4/nav3-s.mp4?v=web1"></video>
+          <figcaption><span>S → A → B1 → C1 → D1 → G</span><span class="duration">3:12</span></figcaption>
+        </figure>
+        <figure class="route">
+          <video aria-label="nav3: B2 → C2 → D2 → G" controls muted playsinline preload="none" width="1280" height="660"
+                 poster="../assets/videos/paper4/nav3-b2.jpg" src="../assets/videos/paper4/compact/nav3-b2.mp4?v=web1"
+                 data-full="../assets/videos/paper4/nav3-b2.mp4?v=web1"></video>
+          <figcaption><span>B2 → C2 → D2 → G</span><span class="duration">1:33</span></figcaption>
+        </figure>
+      </div>
+    </section>
     <section class="course" id="course-course-row" aria-labelledby="course-course">
       <header>
         <h3 id="course-course">7 m course <span>Bidirectional simulation of the physical course</span></h3>
@@ -155,27 +181,6 @@
                  poster="../assets/videos/paper4/reverse.jpg" src="../assets/videos/paper4/compact/reverse.mp4?v=web1"
                  data-full="../assets/videos/paper4/reverse.mp4?v=web1"></video>
           <figcaption><span>Reverse · Beams → Stairs → Stones</span><span class="duration">1:14</span></figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="course" id="course-nav3-row" aria-labelledby="course-nav3">
-      <header>
-        <h3 id="course-nav3">nav3 <span>Rotated stepping stones · Seed 42</span></h3>
-      </header>
-      <div class="runs">
-        <figure class="map">
-          <a href="../assets/papers/paper4/nav3.svg" data-map="../assets/papers/paper4/nav3" target="_blank" rel="noopener">
-            <img src="../assets/papers/paper4/nav3.svg" width="1600" height="900" alt="nav3 terrain and landmarks" loading="lazy">
-          </a>
-          <figcaption><span>Terrain landmarks</span><a href="../assets/papers/paper4/nav3.svg" data-map="../assets/papers/paper4/nav3" target="_blank" rel="noopener">Enlarge ↗</a></figcaption>
-        </figure>
-        <figure class="pending">
-          <div>Video pending</div>
-          <figcaption>From S</figcaption>
-        </figure>
-        <figure class="pending">
-          <div>Video pending</div>
-          <figcaption>From B2</figcaption>
         </figure>
       </div>
     </section>
