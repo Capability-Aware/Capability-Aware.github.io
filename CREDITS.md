@@ -45,3 +45,5 @@ The TempoLoco compilation is also used on its standalone project page. Its publi
 The simulation film `assets/videos/paper2/footholds-and-pose.mp4` and the two research figures in `assets/papers/paper2/` come from Hao Zhang’s foothold and body-pose project. The film runs at 1600 × 900 and 25 fps. The cover is a frame from the teacher replay. The method diagram uses colored arrows for the frozen policy and the correction target. The rightmost column of the overview figure reconstructs poses from two hardware logs.
 
 The older gallery videos are separate web encodes of the supplied demo recordings at 1080p and 50 fps. The source recordings remain unchanged outside the website.
+
+The ten clips in `assets/videos/paper2/applications/` illustrate potential applications using prescribed B2RM motions. They were rendered from project simulation scenes. The tray example includes two free-ball simulations. Floor and wood textures are [Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02) and [Wood Table 001](https://polyhaven.com/a/wood_table_001) from Poly Haven, released under [CC0](https://polyhaven.com/license).

@@ -143,3 +143,29 @@
   .measures dd { margin: 0; font-size: 26px; flex: none; width: 89px; }
   .measures dd span { font-size: 17px; }
 }
+/* Applications */
+/* Kinematic task gallery */
+#applications { padding-top: 36px; margin-top: 52px; border-top: 1px solid var(--border); }
+#applications h3 { margin-top: 0; font-size: clamp(25px, 2.6vw, 32px); }
+#applications .lead { max-width: 850px; }
+:is(#applications, .task-local) .task-pair {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 22px; margin-top: 26px;
+}
+:is(#applications, .task-local) .task-clip { min-width: 0; text-align: left; scroll-margin-top: 22px; }
+:is(#applications, .task-local) .task-clip video {
+  display: block; width: 100%; aspect-ratio: 16/9; height: auto; border-radius: 9px; background: #152934;
+}
+:is(#applications, .task-local) .task-copy h4 {
+  margin: 14px 0 5px; font-size: 19px; font-weight: 650; line-height: 1.35; letter-spacing: -.012em;
+}
+:is(#applications, .task-local) .task-copy p {
+  margin: 0; font-size: 15px; line-height: 1.6; text-wrap: pretty; color: var(--muted, #c7d7e7);
+}
+.task-local details { margin-top: 23px; border-top: 1px solid #34475e; padding-top: 14px; }
+.task-local summary { cursor: pointer; font-weight: 600; color: #91dfca; }
+.task-local summary:hover { text-decoration: underline; }
+@media (max-width: 740px) {
+  :is(#applications, .task-local) .task-pair { grid-template-columns: 1fr; gap: 23px; }
+  :is(#applications, .task-local) .task-copy h4 { font-size: 18px; margin-top: 10px; }
+}
+/* End applications */

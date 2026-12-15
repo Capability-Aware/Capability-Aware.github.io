@@ -7,6 +7,7 @@
     <a class="button" href="#abstract">Abstract</a>
     <a class="button" href="#method">Method overview</a>
     <a class="button" href="#results">Results</a>
+    <a class="button" href="#applications">Applications</a>
     <a class="button" href="$demo" hreflang="zh-CN">Demo archive ↗</a>
   </nav>
 </header>
@@ -88,6 +89,122 @@
     </a>
     <figcaption>The first two columns show simulated expert behaviors. The last column reconstructs two hardware trials from robot logs. Different students executed the height and pitch commands. <a href="../assets/papers/paper2/overview.png" target="_blank" rel="noopener">Enlarge figure ↗</a></figcaption>
   </figure>
+  <section id="applications" aria-labelledby="application-title">
+    <h3 id="application-title">Application scenarios</h3>
+    <p class="lead">A narrow walkway limits where the robot can step. Changing its posture can bring a gauge into view or help a long load clear a doorway. These ten simulations use prescribed motions. The learned policy has yet to be tested on these tasks.</p>
+    <div class="task-pair">
+      <article class="task-clip" id="application-carrier">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/carrier.jpg" aria-labelledby="task-carrier" aria-describedby="task-carrier-desc">
+          <source src="../assets/videos/paper2/applications/carrier.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/carrier.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-carrier">Carrying a beam through a doorway</h4>
+          <p id="task-carrier-desc">A 20° roll brings one end of the beam below the hose reel and lifts the other above the boxes.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-pipe">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/pipe.jpg" aria-labelledby="task-pipe" aria-describedby="task-pipe-desc">
+          <source src="../assets/videos/paper2/applications/pipe.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/pipe.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-pipe">Crossing a trench under a pipe</h4>
+          <p id="task-pipe-desc">The feet follow staggered planks while the body lowers from 60 to 40 cm, then rises past the pipe.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-conveyor">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/conveyor.jpg" aria-labelledby="task-conveyor" aria-describedby="task-conveyor-desc">
+          <source src="../assets/videos/paper2/applications/conveyor.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/conveyor.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-conveyor">Inspecting a conveyor splice</h4>
+          <p id="task-conveyor-desc">The robot pitches forward to aim its camera at the underside of a stopped belt, scans the splice and backs out.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-meter">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/meter.jpg" aria-labelledby="task-meter" aria-describedby="task-meter-desc">
+          <source src="../assets/videos/paper2/applications/meter.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/meter.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-meter">Viewing a recessed gauge</h4>
+          <p id="task-meter-desc">The feet stay on the walkway. A sideways lean aligns the camera with the gauge through a small opening.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-scan">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/scan.jpg" aria-labelledby="task-scan" aria-describedby="task-scan-desc">
+          <source src="../assets/videos/paper2/applications/scan.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/scan.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-scan">Following a sloped weld</h4>
+          <p id="task-scan-desc">As the robot moves 2.24 m along the pipe, its body lowers and rolls from one side to the other to keep the weld in view.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-level">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/level.jpg" aria-labelledby="task-level" aria-describedby="task-level-desc">
+          <source src="../assets/videos/paper2/applications/level.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/level.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-level">Keeping a tray level on uneven posts</h4>
+          <p id="task-level-desc">With the same footholds, the two fixed trays differ by 16°. The split screen shows 0.6 s of free ball motion in slow motion.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-reach">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/reach.jpg" aria-labelledby="task-reach" aria-describedby="task-reach-desc">
+          <source src="../assets/videos/paper2/applications/reach.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/reach.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-reach">Reaching into a deep shelf</h4>
+          <p id="task-reach-desc">With all four feet planted, a 20° lean brings the gripper around the filter. The filter stays on the shelf.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-transfer">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/transfer.jpg" aria-labelledby="task-transfer" aria-describedby="task-transfer-desc">
+          <source src="../assets/videos/paper2/applications/transfer.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/transfer.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-transfer">Reaching two shelf heights</h4>
+          <p id="task-transfer-desc">The body rises and changes pitch so the empty gripper can reach fixtures at 26 and 139 cm without moving the feet.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-button">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/button.jpg" aria-labelledby="task-button" aria-describedby="task-button-desc">
+          <source src="../assets/videos/paper2/applications/button.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/button.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-button">Reaching two recessed buttons</h4>
+          <p id="task-button-desc">Changing height, roll and pitch brings the gripper to each button in turn. The close-ups show 12 mm of travel.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-service">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/service.jpg" aria-labelledby="task-service" aria-describedby="task-service-desc">
+          <source src="../assets/videos/paper2/applications/service.mp4" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/service.mp4">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-service">Accessing a cabinet from a narrow ledge</h4>
+          <p id="task-service-desc">From a narrow ledge, the gripper follows a drawer out and back. The body then lowers to reach the handle on the closed lower door.</p>
+        </div>
+      </article>
+    </div>
+  </section>
 </section>
 
 <section class="p2-results" id="archive">

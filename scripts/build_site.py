@@ -134,7 +134,7 @@ def build_demo_landing(p):
                  'How a quadruped tracks individual footholds and an independent body pose as it transfers weight.',
                  noindex=not p.get('discoverable', True))
     page = page.replace('site.css?v=paper-layout-v1', 'site.css?v=paper2-showcase-v8')
-    page = page.replace('</head>', '<link rel="stylesheet" href="paper.css?v=transfer-1">'
+    page = page.replace('</head>', '<link rel="stylesheet" href="paper.css?v=applications-1">'
                         '<script defer src="paper.js?v=transfer-1"></script></head>')
     (folder/'index.html').write_text(page)
 
