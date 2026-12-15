@@ -98,37 +98,4 @@
   if (film.readyState) fromLink();
   else film.addEventListener('loadedmetadata', fromLink, {once: true});
   window.addEventListener('hashchange', fromLink);
-
-  // Retain the original playback rate and keyboard navigation in the archive.
-  for (const video of document.querySelectorAll('#panel-terrain video[data-playback-rate]')) {
-    video.defaultPlaybackRate = video.playbackRate = Number(video.dataset.playbackRate);
-    video.addEventListener('loadedmetadata', () => {
-      video.playbackRate = video.defaultPlaybackRate;
-    }, {once: true});
-  }
-  const tabs = [...document.querySelectorAll('.p2-tab')];
-  const panels = [...document.querySelectorAll('.p2-result-panel')];
-  function activate(tab) {
-    tabs.forEach(item => {
-      const active = tab === item;
-      item.classList.toggle('is-active', active);
-      item.setAttribute('aria-selected', String(active));
-      item.tabIndex = active ? 0 : -1;
-    });
-    panels.forEach(panel => { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
-  }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activate(tab));
-    tab.addEventListener('keydown', event => {
-      const next = {
-        ArrowRight: (index + 1) % tabs.length,
-        ArrowLeft: (index + tabs.length - 1) % tabs.length,
-        Home: 0, End: tabs.length - 1
-      }[event.key];
-      if (!Number.isInteger(next)) return;
-      event.preventDefault();
-      tabs[next].focus();
-      activate(tabs[next]);
-    });
-  });
 })();

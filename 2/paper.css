@@ -27,7 +27,7 @@
 .buttons { gap: 9px; margin-top: 20px; }
 .buttons .button { background: #233847; padding: 8px 18px; }
 .buttons .button:hover { background: #165e73; }
-.wide, .paper2-page .p2-results { width: min(1152px, 92%); margin: 0 auto; }
+.wide { width: min(1152px, 92%); margin: 0 auto; }
 .paper2-page section[id] { scroll-margin-top: 24px; }
 .film { display: grid; grid-template-columns: minmax(0, 2.75fr) minmax(280px, 1fr); gap: 16px 32px; }
 .screen { position: relative; border-radius: 10px; overflow: hidden; background: #111f2b; align-self: center; }
@@ -75,7 +75,7 @@
 .replay-tools button[aria-pressed="true"] { color: var(--green); }
 #film-note { grid-column: 1 / -1; min-height: 3.2em; font-size: 15px; color: var(--muted); max-width: 860px; text-align: center; margin: 0 auto; text-wrap: balance; }
 .reading { width: min(820px, 89%); margin: 0 auto; padding: 46px 0 62px; }
-.paper2-page :is(.reading,.method-area,.evaluation) h2, .paper2-page .p2-results>h2 {
+.paper2-page :is(.reading,.method-area,.evaluation) h2 {
   font-size: clamp(28px, 3.3vw, 38px); text-align: center; line-height: 1.18;
   margin: 0 auto 22px; letter-spacing: -.035em;
 }
@@ -103,9 +103,7 @@
 .measures dt { color: var(--muted); font-size: 15px; line-height: 1.4; }
 .measures dd { font-size: 34px; font-weight: 600; color: var(--green); line-height: 1.25; margin: 0 0 7px; font-variant-numeric: tabular-nums; }
 .measures dd span { font-size: 23px; font-weight: 400; color: #4c6877; }
-.metric-note, .paper2-page .p2-results-intro { font-size: 15px; color: var(--muted); }
-.paper2-page .p2-results { padding: 48px 0 24px; border-top: 1px solid var(--border); }
-.paper2-page .p2-results-intro { margin: 0 auto 26px; text-align: center; }
+.metric-note { font-size: 15px; color: var(--muted); }
 .paper-back { display: flex; flex-wrap: wrap; width: min(1152px,92%); justify-content: space-between; gap: 16px; margin: 20px auto; }
 @media(max-width:1000px) {
   .film { gap: 14px 20px; grid-template-columns: minmax(0, 1fr) 260px; }
@@ -124,7 +122,7 @@
   .chapters time { font-size: 13px; }
   .replay-tools button { font-size: 14px; }
   .paths { grid-template-columns: 1fr; gap: 22px; margin-top: 24px; }
-  .reading, .method-area, .evaluation, .paper2-page .p2-results { padding-block: 36px; }
+  .reading, .method-area, .evaluation { padding-block: 36px; }
   .reading p,.lead,.metric-note,.wide figcaption,#film-note { text-align: left; text-wrap: pretty; }
 }
 @media(max-width:570px) {
@@ -153,7 +151,7 @@
 }
 :is(#applications, .task-local) .task-clip { min-width: 0; text-align: left; scroll-margin-top: 22px; }
 :is(#applications, .task-local) .task-clip video {
-  display: block; width: 100%; aspect-ratio: 16/9; height: auto; border-radius: 9px; background: #152934;
+  display: block; width: 100%; aspect-ratio: 16/9; height: auto; border-radius: 9px; background: #e9f2f7;
 }
 :is(#applications, .task-local) .task-copy h4 {
   margin: 14px 0 5px; font-size: 19px; font-weight: 650; line-height: 1.35; letter-spacing: -.012em;
@@ -168,4 +166,18 @@
   :is(#applications, .task-local) .task-pair { grid-template-columns: 1fr; gap: 23px; }
   :is(#applications, .task-local) .task-copy h4 { font-size: 18px; margin-top: 10px; }
 }
-/* End applications */
+.cb-poster { position: relative; width: 100%; }
+.cb-poster > button {
+  position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; background: transparent;
+  border: 0; padding: 0; border-radius: 9px; margin: 0;
+}
+.cb-poster > button::before, .cb-poster > button::after { content: ""; position: absolute; }
+.cb-poster > button::before {
+  width: 38px; height: 38px; border-radius: 50%; left: 12px; bottom: 12px;
+  background: rgba(15, 48, 66, .83); box-shadow: inset 0 0 0 1px #ffffffbf, 0 1px 6px #203a4b24;
+}
+.cb-poster > button::after {
+  left: 27px; bottom: 23px; border: 8px solid transparent; border-left: 12px solid white;
+}
+.cb-poster > button:hover::before, .cb-poster > button:focus-visible::before { background: #006866; }
+.cb-poster > button:focus-visible { outline: 3px solid #2577ad; outline-offset: 2px; }

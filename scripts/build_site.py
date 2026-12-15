@@ -69,73 +69,16 @@ def build_placeholder(p):
 def build_demo_landing(p):
     folder = ROOT / p['slug']
     folder.mkdir(exist_ok=True)
-    videos = [
-        ('低矮通道｜俯身穿越', 'media_stage/low_ceiling_success35_v16.mp4', 'result_low_clearance.jpg', 'terrain', '降低身体姿态，通过受限净空区域。'),
-        ('稀疏梅花桩', 'media_stage/pillars_60mm_trot.mp4', 'result_pillars.jpg', 'terrain', '稀疏离散落脚点上的连续通过。'),
-        ('中空不规则楼梯', 'media_stage/random_height_width_stairs_L0.mp4', 'result_stairs.jpg', 'terrain', '踏面尺寸与台阶高度变化的楼梯。'),
-        ('窄梁行走', 'media_stage/beam_30cm_trot.mp4', 'result_beam.jpg', 'terrain', '沿窄梁保持连续步态并通过路线。'),
-        ('0.5 m/s', 'media_stage/speed05_goals.mp4', 'result_speed05.jpg', 'motion', '低速目标下的四足落脚目标演示。'),
-        ('1 m/s', 'media_stage/speed1_goals.mp4', 'result_speed1.jpg', 'motion', '1 m/s 目标速度演示。'),
-        ('3 m/s', 'media_stage/speed3_goals.mp4', 'result_speed3.jpg', 'motion', '3 m/s 目标速度演示。'),
-        ('5 m/s', 'media_stage/speed5_goals.mp4', 'result_speed5.jpg', 'motion', '5 m/s 目标速度与实际落脚演示。'),
-        ('行走中切换步态', 'media_stage/combined_gait_transition_REVIEW_reference55_v8.mp4', 'result_gait_transition.jpg', 'motion', '在行走过程中依次请求不同步态。'),
-        ('身体高度｜连续 20–68 cm', 'media_body_frontier_v1/body_height_main_trim_v1.mp4', 'result_body_height.jpg', 'body', '单画面展示连续高度变化：20–68 cm。'),
-        ('身体俯仰｜连续 ±28°', 'media_body_frontier_v1/body_pitch_main_trim_v1.mp4', 'result_body_pitch.jpg', 'body', '单画面展示连续俯仰变化：±28°。'),
-        ('左右侧倾｜连续 ±40°', 'media_body_frontier_v1/body_roll_CB.mp4', 'result_body_roll.jpg', 'body', '单画面展示左右侧倾变化：±40°。'),
-        ('高度＋roll＋pitch 联合姿态', 'media_stage/body_combined.mp4', 'result_body_combined.jpg', 'body', '40 cm 高度，roll +5°、pitch −5°联合静态姿态。'),
-    ]
-    arm_tasks = [
-        ('升高身体触达', 'arm_height', '高度变化时四足与机械臂协同触达；同屏对比固定 Body 与调用 Body。'),
-        ('侧倾身体触达', 'arm_roll', '侧倾姿态下协同触达；同屏对比固定 Body 与调用 Body。'),
-        ('俯仰身体触达', 'arm_pitch', '俯仰姿态下协同触达；同屏对比固定 Body 与调用 Body。'),
-        ('组合姿态触达', 'arm_combined', '高度、roll 与 pitch 组合变化下协同触达；同屏对比两种 Body 配置。'),
-        ('行走中触达', 'arm_moving_reach', '移动过程中完成四足行走与机械臂触达；同屏对比两种 Body 配置。'),
-    ]
-    videos.extend((title, f'media_arm_tasks/{slug}.mp4', f'result_{slug}.jpg', 'coordination', caption) for title,slug,caption in arm_tasks)
-    ablation_titles = {
-        'body': ('纯 Body（无臂）', '固定身体控制、不含机械臂的对照任务'),
-        'contact': ('Contact 路线', '离散接触与落脚路线任务'),
-        'joint': ('Body＋Contact 联合', '身体姿态与接触路线同时变化的任务'),
-    }
-    for suite,(suite_title,suite_caption) in ablation_titles.items():
-        for variant,label in [('CB','完整 C+B'),('C_only','mask B｜C-only'),('B_only','mask C｜B-only')]:
-            videos.append((f'{suite_title}｜{label}', f'media_stage_ablation/native_three_v2/{variant}_{suite}.mp4', f'result_ablation_{suite}_{variant}.jpg', 'ablation', f'{suite_caption}；当前展示已有阶段素材。'))
-    def video_card(video):
-        title,src,poster,category,caption = video
-        speed_attr = ' data-playback-rate="1.5"' if category == 'terrain' else ''
-        return f'''<article class="p2-demo-card"><video controls playsinline muted preload="none"{speed_attr} poster="../assets/videos/paper2/posters/{e(poster)}" aria-label="{e(title)}"><source src="../assets/videos/paper2/{e(src)}" type="video/mp4">Your browser does not support this video.</video><div class="p2-demo-copy"><h4>{e(title)}</h4><p>{e(caption)}</p></div></article>'''
-    result_groups = [
-        ('terrain', '挑战地形', '俯身穿越、稀疏梅花桩、不规则楼梯与窄梁；视频默认以 1.5× 播放。', 'terrain'),
-        ('motion', '运动与步态', '0.5、1、3、5 m/s 速度目标，以及行走中的步态切换。', 'motion'),
-        ('body', '身体姿态', '连续高度、俯仰、侧倾变化与多轴联合姿态。', 'body'),
-        ('coordination', 'B+C 协同', '每段视频保留左右对照；放大查看四足与机械臂协同任务。', 'coordination'),
-        ('ablation', '自我消融', '按 Body、Contact、Body＋Contact 三类任务查看已有 C+B、C-only 与 B-only 阶段素材。', 'ablation'),
-    ]
-    result_tabs = ''.join(f'<button class="p2-tab{" is-active" if i == 0 else ""}" id="tab-{key}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="panel-{key}" tabindex="{0 if i == 0 else -1}">{e(title)}</button>' for i,(key,title,_,_) in enumerate(result_groups))
-    def result_panel(i, group):
-        key,title,description,match = group
-        hidden = ' hidden' if i else ''
-        if key == 'ablation':
-            groups = []
-            for suite,(suite_title,_) in ablation_titles.items():
-                cards = [video_card(video) for video in videos if video[3] == match and video[0].startswith(suite_title + '｜')]
-                groups.append(f'<div class="p2-ablation-group"><h4>{e(suite_title)}</h4><div class="p2-clip-grid">{"".join(cards)}</div></div>')
-            content = '<p class="p2-ablation-note">以下为当前已有的阶段对照视频；完整实验范围与指标请见 demo showcase。</p>' + ''.join(groups)
-        else:
-            cards = [video_card(video) for video in videos if video[3] == match]
-            grid_class = ' p2-grid-4' if len(cards) == 4 else ''
-            content = f'<div class="p2-clip-grid{grid_class}">{"".join(cards)}</div>'
-        return f'<section class="p2-result-panel" id="panel-{key}" role="tabpanel" aria-labelledby="tab-{key}"{hidden}><h3>{e(title)}</h3><p>{e(description)}</p>{content}</section>'
-    result_panels = ''.join(result_panel(i, group) for i,group in enumerate(result_groups))
     template = Template((ROOT/'templates/paper2.html').read_text())
-    body = template.substitute(title=e(p['preview_title']), subtitle=e(p['preview_subtitle']),
-                               demo=e(p['demo']), tabs=result_tabs, panels=result_panels)
+    body = template.substitute(title=e(p['preview_title']), subtitle=e(p['preview_subtitle']))
     page = shell(p['preview_title'] + ' | Capability Aware', body, '../',
                  'How a quadruped tracks individual footholds and an independent body pose as it transfers weight.',
                  noindex=not p.get('discoverable', True))
     page = page.replace('site.css?v=paper-layout-v1', 'site.css?v=paper2-showcase-v8')
-    page = page.replace('</head>', '<link rel="stylesheet" href="paper.css?v=applications-1">'
-                        '<script defer src="paper.js?v=transfer-1"></script></head>')
+    page = page.replace('</head>', '<link rel="stylesheet" href="paper.css?v=light-6">'
+                        '<link rel="stylesheet" href="experiments.css?v=light-6">'
+                        '<script defer src="paper.js?v=light-6"></script>'
+                        '<script defer src="experiments.js?v=light-6"></script></head>')
     (folder/'index.html').write_text(page)
 
 def build_placeholder_paper(p):

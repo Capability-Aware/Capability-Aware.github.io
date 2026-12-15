@@ -1,0 +1,62 @@
+/* Simulation results. The same styles also serve the portable review copy. */
+#capabilities, #commands {
+  --x-ink: #152f45; --x-sea: #056b68; --x-slate: #455f73; --x-rule: #d7e3eb;
+  color: var(--x-ink); text-align: left; border-top: 1px solid var(--x-rule);
+  margin: 54px auto 0; padding-top: 38px; scroll-margin-top: 12px;
+}
+:is(#capabilities,#commands) h3 { font: inherit; font-size:clamp(25px,2.65vw,32px); font-weight:700; line-height:1.2; letter-spacing:-.03em; margin:0 0 13px; text-align:center }
+:is(#capabilities,#commands) h4 { margin:0; font-size:20px; line-height:1.3; letter-spacing:-.02em; text-wrap:balance; color:var(--x-ink) }
+:is(#capabilities,#commands) p { font-size:16px; color:var(--x-slate); line-height:1.57; margin:8px 0 0; text-wrap:pretty }
+:is(#capabilities,#commands) .x-intro { font-size:17px; text-align:center; max-width:810px; margin:0 auto 24px }
+.x-nav { display:flex; gap:4px; margin:0 auto; width:max-content; max-width:100%; background:#eaf2f6; border-radius:13px; padding:5px }
+.x-nav a { color:#305065; text-decoration:none; font-weight:600; font-size:16px; padding:10px 24px; line-height:1.45; border-radius:9px; text-align:center }
+.x-nav a:hover { background:#d7e7ed }
+.x-nav a[aria-selected=true] { background:#16566d; color:white; box-shadow:0 2px 4px #14354d1c }
+.x-panel { margin-top:23px; scroll-margin-top:102px }
+#capabilities .x-summary { margin:0 auto 20px; text-align:center; max-width:930px; font-size:16px }
+.x-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 22px }
+.x-demo, .x-watch { min-width:0; margin:0 }
+.x-demo video, .x-watch video { display:block; height:auto; width:100%; aspect-ratio:16/9; background:#eaf1f6; border:1px solid #dbe6eb; box-sizing:border-box; border-radius:11px }
+.x-topline { display:flex; justify-content:space-between; align-items:baseline; gap:8px 16px; margin:14px 0 0; flex-wrap:wrap }
+.x-measure { color:var(--x-sea); font-size:15px; font-weight:650; font-variant-numeric:tabular-nums }
+#capabilities .x-demo p { font-size:15px; margin:5px 0 0 }
+.x-aside { color:#455f73; background:#f3f8fa; border-left:3px solid #72adbc; padding:14px 18px; font-size:15px; line-height:1.6; margin-top:22px }
+.x-compare { display:grid; grid-template-columns:minmax(0,1.94fr) minmax(280px,1fr); align-items:center; gap:clamp(22px,2.3vw,40px); margin-top:32px; scroll-margin-top:24px }
+.x-compare+.x-compare { padding-top:36px; border-top:1px solid var(--x-rule) }
+#commands .x-compare h4 { font-size:clamp(21px,2vw,26px) }
+.x-cues { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:10px 0 0 }
+.x-cues button { cursor:pointer; font:inherit; font-size:14px; color:#245e79; font-weight:550; background:#eef6f9; border-radius:7px; border:1px solid #d8e7ee; padding:6px 10px; line-height:1.4 }
+.x-cues button:hover { color:#14384d; border-color:#8fb8c8 }
+.x-cues button[aria-pressed=true] { background:#16566d; color:#fff; border-color:#16566d }
+.x-cues[hidden],.x-panel[hidden] { display:none }
+.x-table { font-size:15px; border-spacing:0; border-collapse:collapse; line-height:1.4; width:100%; margin:15px 0 10px; font-variant-numeric:tabular-nums }
+.x-table th,.x-table td { text-align:right; padding:8px 6px; border-bottom:1px solid #d8e5eb }
+.x-table thead th { font-size:13px; font-weight:600; color:#3f5b70; background:#edf5f8 }
+.x-table :is(td,th):first-child { text-align:left; padding-left:9px }
+.x-table tbody th { font-weight:500 }
+.x-table .x-em { font-weight:700; color:var(--x-sea) }
+#commands .x-small { font-size:14px; line-height:1.5; color:#455f73 }
+.x-more { border-top:1px solid var(--x-rule); padding-top:12px; margin-top:20px }
+.x-more summary { color:var(--x-sea); cursor:pointer; font-weight:600; text-align:left }
+#capabilities .x-more p { font-size:15px }
+#capabilities .x-more .x-table { max-width:730px; margin:12px auto }
+@media(max-width:930px) {
+  .x-nav a { padding:10px 14px }
+  .x-compare { grid-template-columns:1fr; gap:15px }
+  .x-table { max-width:610px }
+}
+@media(max-width:740px) {
+  .x-grid { grid-template-columns:1fr; gap:23px }
+  .x-nav { display:grid; grid-template-columns:1fr 1fr; width:auto }
+  .x-nav a { font-size:14px; padding:9px 5px }
+  :is(#capabilities,#commands) :is(h3,.x-intro),#capabilities .x-summary { text-align:left }
+  .x-compare { grid-template-columns:minmax(0,1fr) }
+  .x-panel { scroll-margin-top:130px }
+  #capabilities,#commands { margin-top:36px; padding-top:28px }
+  .x-topline { gap:3px 12px }
+  .x-measure,.x-table { font-size:14px }
+  .x-cues { gap:5px }
+  .x-cues button { font-size:13px; padding:6px 8px }
+  .x-aside { padding:12px 14px }
+}
+@media print { .x-panel[hidden] { display:block } .x-nav,.x-cues { display:none } }
