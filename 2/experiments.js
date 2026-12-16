@@ -104,7 +104,7 @@
   const source = ui('case'), phase = ui('phase'), basis = ui('basis'), frame = ui('frame');
   const labels = [L('Foot expert','足印专家'),L('Pose expert','姿态专家'),L('Joint RL','直接联合训练'),
     L('Student','蒸馏学生'),L('Pitch student','俯仰学生')];
-  const colors = ['#00867a','#d87518','#52647a','#4241d8','#b73386'];
+  const colors = ['#008173','#d7710d','#415873','#4037dc','#ab2779'];
   const routeLabels = Object.fromEntries([...source.options].map(o => [o.value, o.text]));
   const median = a => {
     a.sort((x,y)=>x-y);
@@ -196,23 +196,41 @@
     ctx.fill();
     ctx.lineWidth = 1.7; ctx.strokeStyle = 'white'; ctx.stroke();
   }
+  // Draw at the physical pixel size on HiDPI screens and supersample at
+  // least twice on standard displays. Hit tests stay in CSS coordinates.
+  function surface(canvas) {
+    const {width:w,height:h}=canvas.getBoundingClientRect();
+    if (w<50 || h<50) return null;
+    const ratio=Math.max(2,Math.min(window.devicePixelRatio || 1,4));
+    const width=Math.round(w*ratio), height=Math.round(h*ratio);
+    if (canvas.width!==width || canvas.height!==height) {
+      canvas.width=width;
+      canvas.height=height;
+    }
+    const g=canvas.getContext('2d');
+    g.setTransform(width/w,0,0,height/h,0,0);
+    g.clearRect(0,0,w,h);
+    return {w,h,g};
+  }
+  function pointStyle(w) {
+    const radius=w<360 ? 1.5 : w<680 ? 1.85 : 2.2;
+    const alpha=Math.max(.32,Math.min(.87,.62*Math.sqrt(875/samples.length)));
+    return {radius,alpha};
+  }
   function plot(canvas, line) {
-    const w = Math.round(canvas.getBoundingClientRect().width), h = Math.round(canvas.getBoundingClientRect().height);
-    if(w<50) return;
-    const dpr = Math.min(devicePixelRatio || 1, 3);
-    canvas.width = w*dpr; canvas.height = h*dpr;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr,dpr);
-    const left=36, right=w-13, top=25, bottom=h-39;
+    const surface2d=surface(canvas);
+    if (!surface2d) return;
+    const {w,h,g:ctx}=surface2d;
+    const left=w<380?39:43, right=w-14, top=27, bottom=h-44;
     const offset = line ? 2 : basis.value==='res' ? 6 : 0;
     const lowX = line ? -.35 : -60, highX = line ? 1.75 : 60;
     const lowY = line ? 0 : (offset===6 ? -60 : -70);
     const highY = line ? 18 : (offset===6 ? 60 : 80);
     const x = v => left+(right-left)*(v-lowX)/(highX-lowX);
     const y = v => bottom-(bottom-top)*(v-lowY)/(highY-lowY);
-    const write = (label,cx,cy,align='center',color='#52677a',bold=false) => {
-      ctx.font=(bold?'650 ':'')+(w<380?11:12)+'px system-ui,sans-serif';
-      ctx.textAlign=align; ctx.fillStyle=color; ctx.fillText(label,cx,cy);
+    const write = (label,cx,cy,align='center',color='#314d63',bold=false) => {
+      ctx.font=(bold?'700 ':'550 ')+(w<380?12:13)+'px system-ui,sans-serif';
+      ctx.textAlign=align; ctx.fillStyle=color; ctx.fillText(label,Math.round(cx),Math.round(cy));
     };
     const stroke=(x1,y1,x2,y2,color='#dfe7ee',width=1) => {
       ctx.lineWidth=width; ctx.strokeStyle=color;
@@ -245,7 +263,7 @@
     const pos = samples.map(s=>s.points.map(map));
     pointPositions[line?1:0]=pos;
     // Interleave policies so the last policy cannot occlude an entire cloud.
-    const alpha = Math.min(.57, .14*Math.sqrt(3000/samples.length));
+    const {radius,alpha}=pointStyle(w);
     pos.forEach((row,j)=>{
       for(let z=0; z<models.length; z++) {
         const i=(z+j)%models.length;
@@ -253,7 +271,7 @@
         const [px,py]=row[i];
         ctx.globalAlpha = (focus<0 ? alpha : i===focus ? Math.min(1,alpha*2.2) : alpha*.09)*(current===null ? 1:.33);
         ctx.fillStyle=colors[i];
-        ctx.beginPath(); ctx.arc(px,py,focus===i?2.4:1.9,0,2*Math.PI);ctx.fill();
+        ctx.beginPath(); ctx.arc(px,py,focus===i?radius+.55:radius,0,2*Math.PI);ctx.fill();
       }
     });
     ctx.globalAlpha=1;
@@ -283,22 +301,15 @@
   let volume = true, expanded = false, moved = false, drawId = 0;
   let centerPoints = [];
   function cloudView() {
-    const w = Math.round(cloud.clientWidth), h = Math.round(cloud.clientHeight);
-    if (w<50 || h<50) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    if (cloud.width!==Math.round(w*dpr) || cloud.height!==Math.round(h*dpr)) {
-      cloud.width = Math.round(w*dpr);
-      cloud.height = Math.round(h*dpr);
-    }
-    const g = cloud.getContext('2d');
-    g.setTransform(dpr,0,0,dpr,0,0);
-    g.clearRect(0,0,w,h);
+    const surface3d=surface(cloud);
+    if (!surface3d) return;
+    const {w,h,g}=surface3d;
     const relative = basis.value==='res';
     const indices = relative ? [6,7,9] : [0,1,8];
     const radius = relative ? 45 : 60;
     const a = Math.cos(camera.yaw), b = Math.sin(camera.yaw);
     const c = Math.cos(camera.pitch), s = Math.sin(camera.pitch);
-    const scale = camera.zoom*Math.min((h-48)/2.72,(w-42)/2.96)/radius;
+    const scale = camera.zoom*Math.min((h-42)/2.51,(w-28)/2.87)/radius;
     const project = (x,y,z) => {
       const depth = z*a-x*b;
       return [w/2+(x*a+z*b)*scale, h/2-7+(depth*s-y*c)*scale, depth*c+y*s];
@@ -334,10 +345,9 @@
     const ordered=[];
     positions.forEach((row,k)=>row.forEach((p,i)=>ordered.push([p,i,k])));
     ordered.sort((l,r)=>l[0][2]-r[0][2]);
-    const alpha = Math.min(.7,.23*Math.sqrt(1000/samples.length));
-    const dot = w<365?1.9:2.35;
+    const {alpha,radius:dot}=pointStyle(w);
     for (const [[x,y,z],i] of ordered) {
-      const depth = Math.max(.7, Math.min(1.24, 1+z/(r*4)));
+      const depth = Math.max(.78, Math.min(1.18, 1+z/(r*4)));
       g.globalAlpha = Math.min(1,alpha*(focus<0?1:focus===i?2.15:.085)*depth*(current===null?1:.32));
       g.fillStyle = colors[i];
       g.beginPath();g.arc(x,y,depth*dot*(focus===i?1.3:1),0,Math.PI*2);g.fill();
@@ -358,16 +368,16 @@
     });
     // Labels follow the positive axes, with a light halo over dense points.
     g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
-    g.font='600 '+(w<360?11:12)+'px system-ui,sans-serif';
+    g.font='700 '+(w<360?12:13)+'px system-ui,sans-serif';
     const labelsUsed=[];
     axes.forEach((axis,i)=>{
       const tip=at(axis,r), dx=tip[0]-origin[0], dy=tip[1]-origin[1];
       const len=Math.hypot(dx,dy);
       if(len<24) return;
       const x=tip[0]+dx/len*17, y=tip[1]+dy/len*15;
-      if(x<17||y<8||x>w-17||y>h-9||labelsUsed.some(([u,v])=>Math.abs(u-x)<32&&Math.abs(v-y)<15)) return;
+      if(x<17||y<9||x>w-17||y>h-10||labelsUsed.some(([u,v])=>Math.abs(u-x)<32&&Math.abs(v-y)<15)) return;
       labelsUsed.push([x,y]);
-      g.lineWidth=4; g.strokeStyle='#f7fbfd';g.fillStyle='#35546a';
+      g.lineWidth=4; g.strokeStyle='#f7fbfd';g.fillStyle='#203f54';
       g.strokeText('PC'+(i+1),x,y);g.fillText('PC'+(i+1),x,y);
     });
     const unit = relative?15:20, length=unit*scale;
@@ -486,6 +496,15 @@
   root.querySelector('.n-workbench').hidden=false;
   cloud.classList.add('orbit');
   update();
+  // Moving the window between monitors can change the pixel density
+  // without changing the CSS layout.
+  function observePixelRatio() {
+    matchMedia('(resolution: '+devicePixelRatio+'dppx)').addEventListener('change',()=>{
+      observePixelRatio();
+      render();
+    },{once:true});
+  }
+  observePixelRatio();
   const observer=new ResizeObserver(render);
   plots.forEach(el=>observer.observe(el));
 })();

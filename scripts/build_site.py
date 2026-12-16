@@ -75,11 +75,11 @@ def build_demo_landing(p):
                  'How a quadruped tracks individual footholds and an independent body pose as it transfers weight.',
                  noindex=not p.get('discoverable', True))
     page = page.replace('site.css?v=paper-layout-v1', 'site.css?v=paper2-showcase-v8')
-    page = page.replace('</head>', '<link rel="stylesheet" href="paper.css?v=light-6">'
-                        '<link rel="stylesheet" href="experiments.css?v=posts-9">'
-                        '<script defer src="paper.js?v=gallery-8"></script>'
+    page = page.replace('</head>', '<link rel="stylesheet" href="paper.css?v=layout-10">'
+                        '<link rel="stylesheet" href="experiments.css?v=layout-10">'
+                        '<script defer src="paper.js?v=layout-10"></script>'
                         '<script defer src="policy-data.js?v=posts-9"></script>'
-                        '<script defer src="experiments.js?v=posts-9"></script></head>')
+                        '<script defer src="experiments.js?v=layout-10"></script></head>')
     (folder/'index.html').write_text(page)
 
 def build_placeholder_paper(p):

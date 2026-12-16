@@ -87,10 +87,6 @@
     document.querySelector('#project-video').scrollIntoView({block: 'start'});
     playAt(t, halfSpeed);
   }
-  document.querySelector('#watch-walk').addEventListener('click', e => {
-    e.preventDefault();
-    openSection(times[4]);
-  });
   function fromLink() {
     if (location.hash === '#learning') openSection(times[1], true);
     if (location.hash === '#walk') openSection(times[4]);

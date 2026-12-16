@@ -73,15 +73,20 @@
 .replay-tools button { font-size: 14px; font-weight: 550; color: var(--blue); padding: 5px 0; }
 .replay-tools button:hover, .replay-tools button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
 .replay-tools button[aria-pressed="true"] { color: var(--green); }
-#film-note { grid-column: 1 / -1; min-height: 3.2em; font-size: 15px; color: var(--muted); max-width: 860px; text-align: center; margin: 0 auto; text-wrap: balance; }
+.film-caption { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+#film-note { margin: 0 auto; color: #304e60; font-size: 16px; }
+.film-source { margin: 4px auto 0; font-size: 14px; line-height: 1.5; }
+.paper2-page .wide #network { margin-top: 0; border: 0; padding-top: clamp(36px, 4vw, 58px); }
+.paper2-page .paths p+p { margin-top: 12px; }
+.paper2-page :is(#abstract, #method, #project-video) { scroll-margin-top: 15px; }
 .reading { width: min(820px, 89%); margin: 0 auto; padding: 46px 0 62px; }
-.paper2-page :is(.reading,.method-area,.evaluation) h2 {
+.paper2-page :is(.reading,.method-area) h2 {
   font-size: clamp(28px, 3.3vw, 38px); text-align: center; line-height: 1.18;
   margin: 0 auto 22px; letter-spacing: -.035em;
 }
 .reading p, .lead, .execution, .paths p { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.75; color: #374f5e; margin: 0; }
 .reading p+p { margin-top: 16px; }
-.lead, .execution, .metric-note { margin: 0 auto; max-width: 810px; text-wrap: pretty; text-align: center; }
+.lead, .execution { margin: 0 auto; max-width: 810px; text-wrap: pretty; text-align: center; }
 .method-area { padding: 58px 0 52px; background: #f4f8fa; }
 .wide figure { margin: 30px 0 0; }
 .figure-link { display: block; cursor: zoom-in; background: white; }
@@ -95,15 +100,6 @@
 .paths h3 { font-size: 21px; letter-spacing: -.02em; margin: 0 0 6px; }
 .paths p, .execution { font-size: 16px; line-height: 1.65; }
 .execution { border-top: 1px solid #cfdde4; padding-top: 21px; max-width: 996px; text-align: left; }
-.evaluation { padding: 62px 0; }
-.evaluation h3 { font-size: 23px; letter-spacing: -.025em; margin: 36px 0 12px; text-align: center; }
-.measures { max-width: 950px; margin: 24px auto 18px; display: grid; grid-template-columns: repeat(3,1fr); text-align: center; }
-.measures div { padding: 5px 18px; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.measures div+div { border-left: 1px solid var(--border); }
-.measures dt { color: var(--muted); font-size: 15px; line-height: 1.4; }
-.measures dd { font-size: 34px; font-weight: 600; color: var(--green); line-height: 1.25; margin: 0 0 7px; font-variant-numeric: tabular-nums; }
-.measures dd span { font-size: 23px; font-weight: 400; color: #4c6877; }
-.metric-note { font-size: 15px; color: var(--muted); }
 .paper-back { display: flex; flex-wrap: wrap; width: min(1152px,92%); justify-content: space-between; gap: 16px; margin: 20px auto; }
 @media(max-width:1000px) {
   .film { gap: 14px 20px; grid-template-columns: minmax(0, 1fr) 260px; }
@@ -122,24 +118,20 @@
   .chapters time { font-size: 13px; }
   .replay-tools button { font-size: 14px; }
   .paths { grid-template-columns: 1fr; gap: 22px; margin-top: 24px; }
-  .reading, .method-area, .evaluation { padding-block: 36px; }
-  .reading p,.lead,.metric-note,.wide figcaption,#film-note { text-align: left; text-wrap: pretty; }
+  .reading, .method-area { padding-block: 36px; }
+  .reading p,.lead,.wide figcaption,#film-note,.film-source { text-align: left; text-wrap: pretty; }
 }
 @media(max-width:570px) {
   .paper-kicker { font-size: 10px; letter-spacing: .07em; }
   .paper-kicker span { padding: 0 .12em; }
   .buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; max-width: 328px; }
-  .buttons .button { font-size: 13px; padding: 7px 12px; }
+  .buttons .button { font-size: 13px; padding: 7px 8px; }
+  .buttons .button:first-child { grid-column: 1 / -1; }
   .cover-play { font-size: 16px; gap: 10px; line-height: 36px; }
   .play-symbol { width: 36px; height: 36px; }
   .byline { font-size: 14px; }
   .chapters li { width: 100%; }
   .chapters [data-seek] { font-size: 15px; grid-template-columns: 56px 1fr; }
-  .measures { display: block; }
-  .measures div { flex-direction: row-reverse; justify-content: flex-end; align-items: center; text-align: left; gap: 10px; padding: 10px 0; }
-  .measures div+div { border: none; border-top: 1px solid var(--border); }
-  .measures dd { margin: 0; font-size: 26px; flex: none; width: 89px; }
-  .measures dd span { font-size: 17px; }
 }
 /* Applications */
 /* Kinematic task gallery */

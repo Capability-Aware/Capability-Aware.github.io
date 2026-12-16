@@ -182,7 +182,7 @@
 #network .n-mode button[aria-pressed=true] { background:#16566d; color:white }
 #network .n-mode button:focus-visible { outline-offset:-3px }
 #network .n-volume { position:relative; min-width:0; align-self:start }
-#network canvas { height:clamp(315px,29vw,370px) }
+#network canvas { height:clamp(330px,31vw,400px) }
 #network #n-raw.orbit { cursor:grab; touch-action:none; background:linear-gradient(150deg,#f9fcfe,#f0f6fb); border-radius:10px }
 #network #n-raw.orbit:active { cursor:grabbing }
 #network #n-raw:focus-visible { outline:2px solid var(--x-sea); outline-offset:2px }
@@ -197,7 +197,7 @@
 #network .n-charts.is-expanded > div+div { display:none }
 #network .n-charts.is-expanded #n-raw { height:clamp(430px,66vh,740px) }
 @media(max-width:740px) {
-  #network #n-raw { height:clamp(270px,82vw,405px) }
+  #network #n-raw { height:clamp(290px,87vw,420px) }
   #network #n-line { height:clamp(240px,64vw,315px) }
   #network .n-charts p { margin-top:6px }
   #network .n-volume button { min-width:35px; min-height:35px }
