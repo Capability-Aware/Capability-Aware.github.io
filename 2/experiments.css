@@ -174,3 +174,32 @@
   #network #n-load button { font-size:12px; padding:5px 8px; min-height:30px }
   #n-load span { font-size:12px; margin-left:3px }
 }
+
+/* PCA controls share one data selection and timeline in both views. */
+#network .n-tools, #network .n-mode, #n-camera { display:flex; align-items:center; gap:7px }
+#network .n-mode { gap:0; border:1px solid #bfd0db; border-radius:7px; overflow:hidden }
+#network .n-mode button { min-height:32px; padding:5px 10px; font-weight:650; border:0; border-radius:0 }
+#network .n-mode button[aria-pressed=true] { background:#16566d; color:white }
+#network .n-mode button:focus-visible { outline-offset:-3px }
+#network .n-volume { position:relative; min-width:0; align-self:start }
+#network canvas { height:clamp(315px,29vw,370px) }
+#network #n-raw.orbit { cursor:grab; touch-action:none; background:linear-gradient(150deg,#f9fcfe,#f0f6fb); border-radius:10px }
+#network #n-raw.orbit:active { cursor:grabbing }
+#network #n-raw:focus-visible { outline:2px solid var(--x-sea); outline-offset:2px }
+#n-camera, #n-expand { position:absolute; z-index:1; right:8px; font-size:13px }
+#n-expand { top:8px }
+#n-camera { bottom:7px; gap:4px }
+#n-camera[hidden] { display:none }
+#network .n-volume button { color:#305065; box-shadow:0 1px 3px #24486b0c; min-width:32px; min-height:31px; font-size:12px; padding:5px 8px; font-weight:600 }
+#network #n-in, #network #n-out { font-size:17px; padding:0 7px }
+#network .n-volume button:active { background:#d7e7ed }
+#network .n-charts.is-expanded { grid-template-columns:1fr }
+#network .n-charts.is-expanded > div+div { display:none }
+#network .n-charts.is-expanded #n-raw { height:clamp(430px,66vh,740px) }
+@media(max-width:740px) {
+  #network #n-raw { height:clamp(270px,82vw,405px) }
+  #network #n-line { height:clamp(240px,64vw,315px) }
+  #network .n-charts p { margin-top:6px }
+  #network .n-volume button { min-width:35px; min-height:35px }
+  #network .n-charts.is-expanded #n-raw { height:clamp(375px,60vh,530px) }
+}

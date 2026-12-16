@@ -51,12 +51,12 @@
     <p class="x-summary"><span class="x-label">One policy</span> Watch the feet land on the orange targets. Scores count landings within 20 mm.</p>
     <div class="x-grid">
       <article class="x-demo" id="clip-stones">
-        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stones.jpg?v=7" aria-label="Staggered posts">
-    <source src="../assets/videos/paper2/experiments/stones.mp4?v=7" type="video/mp4">
-    <a href="../assets/videos/paper2/experiments/stones.mp4?v=7">MP4</a>
+        <video controls playsinline muted loop preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stones.jpg?v=9" aria-label="Staggered posts">
+    <source src="../assets/videos/paper2/experiments/stones.mp4?v=9" type="video/mp4">
+    <a href="../assets/videos/paper2/experiments/stones.mp4?v=9">MP4</a>
   </video>
-        <div class="x-topline"><h4>Staggered posts</h4><span class="x-measure">22 / 24</span></div>
-        <p>Post angle and spacing vary across a 9.1 cm height range.</p>
+        <div class="x-topline"><h4>Staggered posts</h4><span class="x-measure">89 / 100</span></div>
+        <p>One 5 m walk in 21.4 seconds. The clip repeats.</p>
       </article>
       <article class="x-demo" id="clip-rails">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/rails.jpg?v=7" aria-label="Variable-width rails">
@@ -67,7 +67,7 @@
         <p>The rails spread from 33.2 to 55 cm, then narrow again.</p>
       </article>
     </div>
-    <details class="x-more"><summary>Scoring and other post layouts (1 of 4 passed)</summary><p>The student receives foot targets alone. Both clips finish, with misses under stricter transfer scoring. Post spacing varies from 16.9 to 23.7 cm along each side. Of four post layouts, only the one shown passes the route test. Two runs lose balance after walking and one loses state estimation.</p></details>
+    <details class="x-more"><summary>Scoring and route results</summary><p>Three of four long post trials finished the foot sequence. None passed all route checks. The fourth lost state estimation and fell. The film shows the steadiest forward progress, omitting only the initial and final holds. Scores above count first landings, while route checks also track body position.</p></details>
 
   </section>
   <section class="x-panel" id="posture" aria-label="Standing pose">
@@ -402,8 +402,8 @@
 
 <div class="wide">
 <section id="network" data-lang="en" aria-labelledby="n-title">
-      <h3 id="n-title">How do the policies differ?</h3>
-      <p class="x-intro">Compare 12 joint targets at the same instant. Drag the slider to follow a step.</p>
+      <h3 id="n-title">What did the student learn from each expert?</h3>
+      <p class="x-intro">Drag to rotate the 12-joint action map. Select a point to compare the same instant.</p>
       <div class="n-workbench" hidden>
         <div class="n-filter">
           <label>Recording <select id="n-case">
@@ -419,10 +419,27 @@
           <button type="button" data-load="both">Whole walk <span></span></button>
         </div>
         <div id="n-legend" aria-label="Highlight a policy"></div>
-        <div class="n-charts">
-          <div><div class="n-chart-title"><h4>Joint targets</h4>
-            <select aria-label="PCA representation" id="n-basis"><option value="raw">Shared PCA</option><option value="res">Centered on experts</option></select></div>
-            <canvas id="n-raw" role="img" aria-label="PCA of all policies in a shared coordinate system"></canvas>
+        <div class="n-charts" id="n-charts">
+          <div class="n-main-plot">
+            <div class="n-chart-title">
+              <h4>Joint targets</h4>
+              <div class="n-tools">
+                <select aria-label="PCA representation" id="n-basis"><option value="raw">Shared PCA</option><option value="res">Expert midpoint</option></select>
+                <div class="n-mode" role="group" aria-label="Dimensions">
+                  <button id="n-3d" type="button" aria-pressed="true">3D</button>
+                  <button id="n-2d" type="button" aria-pressed="false">2D</button>
+                </div>
+              </div>
+            </div>
+            <div class="n-volume">
+              <canvas id="n-raw" tabindex="0" role="img" aria-label="Joint targets in shared principal components. Use arrows to rotate, plus or minus to zoom, Home to reset."></canvas>
+              <div id="n-camera" role="group" aria-label="3D camera">
+                <button type="button" id="n-out" aria-label="Zoom out">−</button>
+                <button type="button" id="n-in" aria-label="Zoom in">+</button>
+                <button type="button" id="n-home">Reset view</button>
+              </div>
+              <button id="n-expand" type="button" aria-pressed="false" aria-controls="n-charts">Expand</button>
+            </div>
             <p id="n-pca-note"></p></div>
           <div><div class="n-chart-title"><h4>Can mixing the experts explain the action?</h4></div>
             <canvas id="n-line" role="img" aria-label="Projection onto the line between expert actions versus residual magnitude"></canvas>
@@ -436,8 +453,8 @@
       </div>
       <noscript><p>The student’s targets lie closer to the pose expert on the six walks. Enable JavaScript to inspect all matched samples.</p></noscript>
       <details class="x-more"><summary>How to read these network outputs</summary>
-        <p>The filters split all walking samples by the minimum vertical foot force just before each command. The large dots mark the median of each coordinate. The six simulation runs include two +15° stress tests. Only the displayed student drove the simulation. The other policies receive the same recorded robot state and action history, with the command inputs each policy uses. Hardware recordings use two earlier students. Each hardware run was driven by its corresponding student.</p>
-        <p>A single PCA fit on all six simulation runs sets the axes for every view, including hardware. The second plot works in all 12 dimensions. The foothold expert is at 0 and the pose expert at 1 for each sample. Positions outside that interval are retained. A midpoint is no guarantee of a better action.</p>
+        <p>The filters split all walking samples by the minimum vertical foot force just before each command. Large dots show coordinate medians until you select a sample. The six simulation runs include two +15° stress tests. Only the displayed student drove the simulation. The other policies receive the same recorded robot state and action history, with the command inputs each policy uses. Hardware recordings use two earlier students. Each hardware run was driven by its corresponding student.</p>
+        <p>Within each view, all six simulated walks define one PCA basis, also used for hardware. The 2D map drops PC3. Rotation and zoom preserve the underlying values. The second plot works in all 12 dimensions. The foothold expert is at 0 and the pose expert at 1 for each sample. Positions outside that interval are retained. A midpoint is no guarantee of a better action.</p>
         <p>These one-step responses describe the policy outputs. They cannot establish whether hidden features conflict or whether the robot would finish under another controller. The experiment below tests training choices in closed loop.</p>
       </details>
       <details class="x-more"><summary>Which legs differ most from the expert mixture?</summary>

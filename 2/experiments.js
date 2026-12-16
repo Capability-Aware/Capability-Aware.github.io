@@ -160,6 +160,8 @@
     frame.max = samples.length - 1;
     frame.value = 0;
     stats = summarize(samples);
+    centerPoints = models.map((_,i) => Array.from({length:10},(_,k) =>
+      [0,1,6,7,8,9].includes(k) ? median(samples.map(row=>row.points[i][k])) : 0));
     ui('count').textContent = samples.length.toLocaleString('en-US') + L(' matched states',' 个配对时刻');
     ui('context').textContent = history ?
       L('Earlier hardware run. The height and pitch students are separate controllers. The current simulation student is absent.',
@@ -272,20 +274,202 @@
       });
     }
   }
+  // Rotate an orthographic view of the shared PCA coordinates. The metrics
+  // alongside this plot still use the unprojected 12-dimensional joint targets.
+  const camera = {yaw:-0.61, pitch:0.37, zoom:1};
+  const home = {...camera};
+  const cloud = plots[0], charts = ui('charts');
+  const pointers = new Map();
+  let volume = true, expanded = false, moved = false, drawId = 0;
+  let centerPoints = [];
+  function cloudView() {
+    const w = Math.round(cloud.clientWidth), h = Math.round(cloud.clientHeight);
+    if (w<50 || h<50) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    if (cloud.width!==Math.round(w*dpr) || cloud.height!==Math.round(h*dpr)) {
+      cloud.width = Math.round(w*dpr);
+      cloud.height = Math.round(h*dpr);
+    }
+    const g = cloud.getContext('2d');
+    g.setTransform(dpr,0,0,dpr,0,0);
+    g.clearRect(0,0,w,h);
+    const relative = basis.value==='res';
+    const indices = relative ? [6,7,9] : [0,1,8];
+    const radius = relative ? 45 : 60;
+    const a = Math.cos(camera.yaw), b = Math.sin(camera.yaw);
+    const c = Math.cos(camera.pitch), s = Math.sin(camera.pitch);
+    const scale = camera.zoom*Math.min((h-48)/2.72,(w-42)/2.96)/radius;
+    const project = (x,y,z) => {
+      const depth = z*a-x*b;
+      return [w/2+(x*a+z*b)*scale, h/2-7+(depth*s-y*c)*scale, depth*c+y*s];
+    };
+    const map = p => project(p[indices[0]],p[indices[1]],p[indices[2]]);
+    const stroke = (p,q,color,width=1)=>{
+      g.strokeStyle=color;g.lineWidth=width;
+      g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();
+    };
+    const r = radius;
+    const floor = [project(-r,-r,-r),project(r,-r,-r),project(r,-r,r),project(-r,-r,r)];
+    g.beginPath();
+    floor.forEach(([x,y])=>g.lineTo(x,y));
+    g.closePath();g.fillStyle='#e5eff5';g.fill();
+    for (let i=-3;i<=3;i++) {
+      const u=r*i/3;
+      const edge=Math.abs(i)===3;
+      const color = edge?'#bfd0dc':'#cfdfe9';
+      stroke(project(-r,-r,u),project(r,-r,u),color);
+      stroke(project(u,-r,-r),project(u,-r,r),color);
+    }
+    const axes = [[1,0,0],[0,1,0],[0,0,1]];
+    const at = (axis,len)=>project(...axis.map(v=>v*len));
+    const origin = project(0,0,0);
+    axes.forEach(axis=>{
+      g.setLineDash([3,4]);
+      stroke(at(axis,-r),origin,'#adbfcd');
+      g.setLineDash([]);
+      stroke(origin,at(axis,r),'#92aaba',1.15);
+    });
+    const positions = samples.map(row=>row.points.map(map));
+    pointPositions[0]=positions;
+    const ordered=[];
+    positions.forEach((row,k)=>row.forEach((p,i)=>ordered.push([p,i,k])));
+    ordered.sort((l,r)=>l[0][2]-r[0][2]);
+    const alpha = Math.min(.7,.23*Math.sqrt(1000/samples.length));
+    const dot = w<365?1.9:2.35;
+    for (const [[x,y,z],i] of ordered) {
+      const depth = Math.max(.7, Math.min(1.24, 1+z/(r*4)));
+      g.globalAlpha = Math.min(1,alpha*(focus<0?1:focus===i?2.15:.085)*depth*(current===null?1:.32));
+      g.fillStyle = colors[i];
+      g.beginPath();g.arc(x,y,depth*dot*(focus===i?1.3:1),0,Math.PI*2);g.fill();
+    }
+    g.globalAlpha=1;
+    const sel = current===null ? centerPoints.map(map) : positions[current];
+    if (current!==null) {
+      stroke(sel[0],sel[1],'#385671',2);
+      g.setLineDash([3,3]);
+      samples[current].points.forEach((q,i)=>{
+        const foot=project(q[indices[0]],-r,q[indices[2]]);
+        stroke(foot,sel[i],colors[i],1.2);
+      });
+      g.setLineDash([]);
+    }
+    sel.forEach(([x,y],i)=>{
+      if (current!==null || focus<0 || focus===i) marker(g,x,y,colors[i],current===null?4.5:6);
+    });
+    // Labels follow the positive axes, with a light halo over dense points.
+    g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+    g.font='600 '+(w<360?11:12)+'px system-ui,sans-serif';
+    const labelsUsed=[];
+    axes.forEach((axis,i)=>{
+      const tip=at(axis,r), dx=tip[0]-origin[0], dy=tip[1]-origin[1];
+      const len=Math.hypot(dx,dy);
+      if(len<24) return;
+      const x=tip[0]+dx/len*17, y=tip[1]+dy/len*15;
+      if(x<17||y<8||x>w-17||y>h-9||labelsUsed.some(([u,v])=>Math.abs(u-x)<32&&Math.abs(v-y)<15)) return;
+      labelsUsed.push([x,y]);
+      g.lineWidth=4; g.strokeStyle='#f7fbfd';g.fillStyle='#35546a';
+      g.strokeText('PC'+(i+1),x,y);g.fillText('PC'+(i+1),x,y);
+    });
+    const unit = relative?15:20, length=unit*scale;
+    if (length<w*.32) {
+      stroke([14,h-21],[14+length,h-21],'#4c6779',1.5);
+      for (const x of [14,14+length]) stroke([x,h-24],[x,h-18],'#4c6779');
+      g.textAlign='left';g.fillText(unit+'°',20+length,h-21);
+    }
+  }
+  function redrawCamera() {
+    if (!drawId) drawId=requestAnimationFrame(()=>{
+      drawId=0;
+      if (volume) cloudView();
+    });
+  }
+  function orbit(dx,dy) {
+    camera.yaw+=dx;
+    camera.pitch=Math.max(-1.48,Math.min(1.48,camera.pitch+dy));
+    redrawCamera();
+  }
+  function zoom(factor) {
+    camera.zoom=Math.max(.58,Math.min(3.5,camera.zoom*factor));
+    redrawCamera();
+  }
+  function restore() { Object.assign(camera,home);redrawCamera(); }
+  ui('home').onclick=restore;
+  ui('in').onclick=()=>zoom(1.22);
+  ui('out').onclick=()=>zoom(1/1.22);
+  function setVolume(enabled) {
+    volume=enabled;
+    ui('3d').setAttribute('aria-pressed',String(enabled));
+    ui('2d').setAttribute('aria-pressed',String(!enabled));
+    ui('camera').hidden=!enabled;
+    cloud.classList.toggle('orbit',enabled);
+    render();
+  }
+  ui('3d').onclick=()=>setVolume(true);
+  ui('2d').onclick=()=>setVolume(false);
+  function expand() {
+    expanded=!expanded;
+    charts.classList.toggle('is-expanded',expanded);
+    ui('expand').setAttribute('aria-pressed',String(expanded));
+    ui('expand').textContent=expanded?L('Collapse','收起'):L('Expand','展开');
+    render();
+  }
+  ui('expand').onclick=expand;
+  cloud.addEventListener('keydown',e=>{
+    if(!volume || e.ctrlKey || e.metaKey || e.altKey) return;
+    const f={ArrowLeft:()=>orbit(-.14,0),ArrowRight:()=>orbit(.14,0),
+      ArrowUp:()=>orbit(0,.12),ArrowDown:()=>orbit(0,-.12),
+      '+':()=>zoom(1.22),'=':()=>zoom(1.22),'-':()=>zoom(1/1.22),Home:restore,
+      Escape:()=>expanded?expand():restore}[e.key];
+    if(typeof f==='function'){ e.preventDefault();f(); }
+  });
+  cloud.addEventListener('pointerdown',e=>{
+    if(!volume || (e.pointerType==='mouse' && e.button!==0)) return;
+    if(!pointers.size) moved=false;
+    cloud.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pointers.size>1) moved=true;
+  });
+  cloud.addEventListener('pointermove',e=>{
+    const old=pointers.get(e.pointerId);
+    if(!volume||!old) return;
+    const dx=e.clientX-old[0],dy=e.clientY-old[1];
+    if(!moved && Math.hypot(dx,dy)<4) return;
+    moved=true;
+    if(pointers.size===1) orbit(dx*.009,dy*.009);
+    else {
+      const [,other]=[...pointers].find(([id])=>id!==e.pointerId);
+      const before=Math.hypot(old[0]-other[0],old[1]-other[1]);
+      if (before>6) zoom(Math.hypot(e.clientX-other[0],e.clientY-other[1])/before);
+    }
+    pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  });
+  for (const end of ['pointerup','pointercancel','lostpointercapture']) {
+    cloud.addEventListener(end,e=>pointers.delete(e.pointerId));
+  }
+  cloud.addEventListener('wheel',e=>{
+    if(!volume || e.ctrlKey || e.metaKey) return;
+    if (document.activeElement!==cloud) return;
+    e.preventDefault();
+    zoom(Math.exp(Math.max(-.3,Math.min(.3,-.002*e.deltaY))));
+  },{passive:false});
+
+
   function render() {
     pointPositions=[];
     const centered = basis.value==='res';
-    const v = centered ? data.varianceResidual : data.variance;
-    const pct = ((v[0]+v[1])*100).toFixed(1)+'%';
+    const variance = centered ? data.varianceResidual : data.variance;
+    const pct = (variance.slice(0,volume?3:2).reduce((x,y)=>x+y,0)*100).toFixed(1)+'%';
     ui('pca-note').textContent = centered ?
-      L('Subtracting the expert midpoint at each state makes the two experts symmetric by construction. Two axes retain '+pct+' of variance.',
-        '每拍减去两位专家的中点会让两者天然对称。前两轴保留 '+pct+' 方差。') :
-      L('The same two axes capture '+pct+' of variation in the simulation targets. Select a policy above to highlight its responses.',
-        '前两轴保留仿真关节目标 '+pct+' 的方差。点击上方图例可单独突出某个网络。');
-    plots.forEach((canvas,i)=>plot(canvas,i===1));
+      L('Centering on the expert midpoint makes the experts symmetric. Variance shown is '+pct+'.',
+        '逐拍减去两位专家的中点会使专家天然对称。当前保留 '+pct+' 的方差。') :
+      L((volume?'Three axes':'Two axes')+' capture '+pct+' of the variation across the six simulations.',
+        (volume?'前三轴':'前两轴')+'保留六趟仿真关节目标 '+pct+' 的方差。');
+    if (volume) cloudView(); else plot(cloud,false);
+    plot(plots[1],true);
   }
   function inspect(i) {current=i;frame.value=i??0;numbers();render();}
   plots.forEach((canvas,idx)=>canvas.addEventListener('click',e=>{
+    if(idx===0 && volume && moved) { moved=false; return; }
     const rect=canvas.getBoundingClientRect();
     let best=Infinity, selected=0;
     pointPositions[idx].forEach((row,i)=>row.forEach(([x,y],j)=>{
@@ -293,13 +477,14 @@
       const dist=(x-e.clientX+rect.left)**2+(y-e.clientY+rect.top)**2;
       if(dist<best) {selected=i;best=dist;}
     }));
-    inspect(selected);
+    inspect(idx===0 && volume && best>256 ? null : selected);
   }));
   [source,phase].forEach(el=>el.addEventListener('change',update));
   basis.addEventListener('change',render);
   frame.addEventListener('input',()=>inspect(+frame.value));
   ui('reset').addEventListener('click',()=>inspect(null));
   root.querySelector('.n-workbench').hidden=false;
+  cloud.classList.add('orbit');
   update();
   const observer=new ResizeObserver(render);
   plots.forEach(el=>observer.observe(el));
