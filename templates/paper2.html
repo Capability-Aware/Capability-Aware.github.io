@@ -9,6 +9,7 @@
     <a class="button" href="#results">Results</a>
     <a class="button" href="#capabilities">Simulations</a>
     <a class="button" href="#commands">Command tests</a>
+    <a class="button" href="#network">Policy comparison</a>
     <a class="button" href="#applications">Applications</a>
   </nav>
 </header>
@@ -98,39 +99,39 @@
     <p class="x-summary">Orange rings mark the current targets. Small dots preview upcoming steps. Each score counts first landings within 20 mm.</p>
     <div class="x-grid">
       <article class="x-demo" id="clip-stones">
-        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stones.jpg" aria-label="Uneven posts">
-    <source src="../assets/videos/paper2/experiments/stones.mp4" type="video/mp4">
-    <a href="../assets/videos/paper2/experiments/stones.mp4">MP4</a>
+        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stones.jpg?v=7" aria-label="Staggered posts">
+    <source src="../assets/videos/paper2/experiments/stones.mp4?v=7" type="video/mp4">
+    <a href="../assets/videos/paper2/experiments/stones.mp4?v=7">MP4</a>
   </video>
-        <div class="x-topline"><h4>Uneven posts</h4><span class="x-measure">22 / 24</span></div>
-        <p>The robot moves one foot at a time across a 9 cm range of target heights.</p>
+        <div class="x-topline"><h4>Staggered posts</h4><span class="x-measure">22 / 24</span></div>
+        <p>The robot steps between rotated posts. Spacing along each side varies from 16.9 to 23.7 cm and foot targets span 9.1 cm in height.</p>
       </article>
       <article class="x-demo" id="clip-stairs">
-        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stairs.jpg" aria-label="Shallow stairs">
-    <source src="../assets/videos/paper2/experiments/stairs.mp4" type="video/mp4">
-    <a href="../assets/videos/paper2/experiments/stairs.mp4">MP4</a>
+        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stairs.jpg?v=7" aria-label="Open-tread stairs">
+    <source src="../assets/videos/paper2/experiments/stairs.mp4?v=7" type="video/mp4">
+    <a href="../assets/videos/paper2/experiments/stairs.mp4?v=7">MP4</a>
   </video>
-        <div class="x-topline"><h4>Shallow stairs</h4><span class="x-measure">89 / 96</span></div>
-        <p>Six 3 cm rises with 39 cm treads give a total climb of 18 cm.</p>
+        <div class="x-topline"><h4>Open-tread stairs</h4><span class="x-measure">94 / 96</span></div>
+        <p>Five separate boards lead to the landing. Tread depths vary from 29.8 to 45.0 cm and rises from 2.4 to 3.9 cm.</p>
       </article>
       <article class="x-demo" id="clip-beam">
-        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/beam.jpg" aria-label="Single beam">
-    <source src="../assets/videos/paper2/experiments/beam.mp4" type="video/mp4">
-    <a href="../assets/videos/paper2/experiments/beam.mp4">MP4</a>
+        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/beam.jpg?v=7" aria-label="Tapered beam">
+    <source src="../assets/videos/paper2/experiments/beam.mp4?v=7" type="video/mp4">
+    <a href="../assets/videos/paper2/experiments/beam.mp4?v=7">MP4</a>
   </video>
-        <div class="x-topline"><h4>Single beam</h4><span class="x-measure">85 / 88</span></div>
-        <p>The left and right targets move 28 cm apart on a 38 cm beam.</p>
+        <div class="x-topline"><h4>Tapered beam</h4><span class="x-measure">87 / 88</span></div>
+        <p>The beam narrows from 51.9 to 34 cm. The foot targets move inward as the robot advances.</p>
       </article>
       <article class="x-demo" id="clip-rails">
-        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/rails.jpg" aria-label="Twin beams">
-    <source src="../assets/videos/paper2/experiments/rails.mp4" type="video/mp4">
-    <a href="../assets/videos/paper2/experiments/rails.mp4">MP4</a>
+        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/rails.jpg?v=7" aria-label="Diverging and converging rails">
+    <source src="../assets/videos/paper2/experiments/rails.mp4?v=7" type="video/mp4">
+    <a href="../assets/videos/paper2/experiments/rails.mp4?v=7">MP4</a>
   </video>
-        <div class="x-topline"><h4>Twin beams</h4><span class="x-measure">87 / 88</span></div>
-        <p>A 54 cm stance places the targets on two separate 13 cm beams.</p>
+        <div class="x-topline"><h4>Diverging and converging rails</h4><span class="x-measure">86 / 88</span></div>
+        <p>The rail centers spread from 33.2 to 55 cm, then return to 33.2 cm. Each rail is 14.4 cm wide.</p>
       </article>
     </div>
-    <div class="x-aside">Only foot targets are active here. All four routes finished. Each had at least one miss under the stricter test that checks every transfer.</div>
+    <div class="x-aside">Only foot targets are active. All four clips show completed routes, each with misses on the stricter transfer test. One of four randomized post layouts passed the route test. On two others the robot lost balance after walking, and one run lost state estimation mid-route.</div>
 
   </section>
   <section class="x-panel" id="posture" aria-label="Standing pose">
@@ -255,7 +256,31 @@
       <table class="x-table"><thead><tr><th scope="col">Target (cm)</th><th scope="col">Measured (cm)</th><th scope="col">Valid first contacts</th></tr></thead><tbody><tr><th scope="row">33 → 47</th><td>33.25 → 46.22</td><td>24 / 24</td></tr><tr><th scope="row">35 → 45</th><td>35.08 → 44.34</td><td>24 / 24</td></tr><tr><th scope="row">37 → 43</th><td>36.91 → 42.44</td><td>24 / 24</td></tr><tr><th scope="row">39 → 41</th><td>38.84 → 40.55</td><td>23 / 24</td></tr></tbody></table>
       <p>One speed run provides the same reference for every request because that controller receives no width cue. Observations and training differ. These trials measure command precision on familiar ground. Generalization to unseen terrain remains open.</p>
     </details>
-    <article class="x-compare" id="planks">
+    <article id="planks" class="x-gate">
+      <h4>Can a 15 cm crouch clear the beam?</h4>
+      <p>The same student approaches a 72.5 cm beam with the same foot targets. The top robot stays at 55 cm. The bottom robot gets a 40 cm command and a cue to rise after crossing.</p>
+      <div class="x-watch"><video controls playsinline muted preload="none" width="1600" height="900" poster="../assets/videos/paper2/experiments/gate.jpg" aria-label="Can a 15 cm crouch clear the beam?">
+    <source src="../assets/videos/paper2/experiments/gate.mp4" type="video/mp4">
+    <a href="../assets/videos/paper2/experiments/gate.mp4">MP4</a>
+  </video>
+      <div class="x-cues" hidden><button type="button" data-time="0">Approach</button><button type="button" data-time="3">Crouch</button><button type="button" data-time="5.8">Beam contact</button><button type="button" data-time="13">Loss of balance</button><button type="button" data-time="26.4">Exit</button><button type="button" data-time="29">Rise</button></div></div>
+      <p class="x-gate-note">At 55 cm the robot hits the beam and falls. At 40 cm it passes underneath, but issues only 23 of 32 step pairs. Starting with the opposite pair at 40 cm also avoids the beam, then loses balance.</p>
+      <p class="x-gate-note x-small">This simulation removes the arm and its attachments, reducing mass by 10.16 kg. Both views start with the left forefoot and right hindfoot. Neither run passes the full test.</p>
+    </article>
+    <article class="x-compare" id="clearance-detail">
+      <div class="x-watch"><video controls playsinline muted preload="none" width="1600" height="900" poster="../assets/videos/paper2/experiments/gate45.jpg" aria-label="Which height gives a better foothold?">
+    <source src="../assets/videos/paper2/experiments/gate45.mp4" type="video/mp4">
+    <a href="../assets/videos/paper2/experiments/gate45.mp4">MP4</a>
+  </video>
+      <div class="x-cues" hidden><button type="button" data-time="0">Approach</button><button type="button" data-time="9.8">Front feet</button><button type="button" data-time="11.65">Right forefoot</button><button type="button" data-time="20.88">Hind feet</button><button type="button" data-time="31.8">Outcome</button></div></div>
+      <div><h4>Which height gives a better foothold?</h4>
+        <p>Compare the first contacts on the same three planks. The deeper crouch leaves more room overhead. The 45 cm command keeps the feet closer to the plank centers.</p>
+        <table class="x-table"><thead><tr><th scope="col">Target</th><th scope="col">On plank</th><th scope="col">Pairs issued</th></tr></thead><tbody><tr><th scope="row">40 cm</th><td>4/12</td><td>23/32</td></tr><tr><th scope="row">45 cm</th><td>12/12</td><td>27/32</td></tr></tbody></table>
+        <p class="x-small">Both use the lighter model and the same starting pair. Neither completes all 32 requests.</p>
+      </div>
+    </article>
+    <details class="x-more" id="arm-control"><summary>With the arm attached · four command combinations across 16 conditions</summary>
+    <article class="x-compare" id="board-test">
       <div class="x-watch"><video controls playsinline muted preload="none" width="1600" height="900" poster="../assets/videos/paper2/experiments/planks.jpg" aria-label="Three planks under a low beam">
     <source src="../assets/videos/paper2/experiments/planks.mp4" type="video/mp4">
     <a href="../assets/videos/paper2/experiments/planks.mp4">MP4</a>
@@ -268,7 +293,77 @@
       </div>
     </article>
     <div class="x-aside">The four views share one layout, starting state and student. A negative margin means the contact patch extends beyond the edge. Red marks a beam hit. Across the 16 conditions, retargeting while crouched improved edge clearance but reduced strict full-route passes from 12 to 4 when every transfer and the stop had to pass.</div>
+    </details>
   </section>
+<section id="network" data-lang="en" aria-labelledby="n-title">
+      <h3 id="n-title">What did the student learn from each expert?</h3>
+      <p class="x-intro">At each recorded state, compare the 12 joint targets each policy would send. Select a walk, then drag through its steps to compare individual decisions.</p>
+      <div class="n-workbench" hidden>
+        <div class="n-filter">
+          <label>Recording <select id="n-case">
+          <optgroup label="Simulation · current student"><option value="current">All six walks</option><option value="h45">Crouch · 45 cm</option><option value="combo_neg">Crouch and tilt</option><option value="r+8">Roll +8°</option><option value="p+8">Pitch +8°</option><option value="r+15">Roll +15°</option><option value="p+15">Pitch +15°</option></optgroup>
+          <optgroup label="Hardware · earlier students"><option value="field_height">Height change</option><option value="field_pitch">Sustained pitch</option></optgroup>
+          </select></label>
+          <label>Phase <select id="n-phase"><option value="walk">Walking</option><option value="all">All phases</option><option value="stand">Start</option><option value="stop">Stop</option></select></label>
+          <div id="n-count"></div>
+        </div>
+        <div id="n-load" aria-label="Foot load during walking">
+          <button type="button" data-load="light">Any foot below 12 N <span></span></button>
+          <button type="button" data-load="support">All feet at least 12 N <span></span></button>
+          <button type="button" data-load="both">Whole walk <span></span></button>
+        </div>
+        <div id="n-legend" aria-label="Highlight a policy"></div>
+        <div class="n-charts">
+          <div><div class="n-chart-title"><h4>Joint targets</h4>
+            <select aria-label="PCA representation" id="n-basis"><option value="raw">Shared PCA</option><option value="res">Centered on experts</option></select></div>
+            <canvas id="n-raw" role="img" aria-label="PCA of all policies in a shared coordinate system"></canvas>
+            <p id="n-pca-note"></p></div>
+          <div><div class="n-chart-title"><h4>Can mixing the experts explain the action?</h4></div>
+            <canvas id="n-line" role="img" aria-label="Projection onto the line between expert actions versus residual magnitude"></canvas>
+            <p>A point on the baseline can be reproduced by a linear combination. Its height shows how much that combination misses, in degrees per joint (RMS).</p></div>
+        </div>
+        <div id="n-stats" aria-live="polite"></div>
+        <div class="n-timeline"><button type="button" id="n-reset">All samples</button>
+          <input id="n-frame" aria-label="Inspect a matched sample" type="range" min="0" max="2999" value="0">
+          <output for="n-frame" id="n-time"></output></div>
+        <p id="n-context"></p>
+      </div>
+      <noscript><p>The student’s targets lie closer to the pose expert on the six walks. Enable JavaScript to inspect all matched samples.</p></noscript>
+      <details class="x-more"><summary>How to read these network outputs</summary>
+        <p>The filters split all walking samples by the minimum vertical foot force just before each command. The large dots mark the median of each coordinate. The six simulation runs include two +15° stress tests. Only the displayed student drove the simulation. The other policies receive the same recorded robot state and action history, with the command inputs each policy uses. Hardware recordings use two earlier students. Each hardware run was driven by its corresponding student.</p>
+        <p>A single PCA fit on all six simulation runs sets the axes for every view, including hardware. The second plot works in all 12 dimensions. The foothold expert is at 0 and the pose expert at 1 for each sample. Positions outside that interval are retained. A midpoint is no guarantee of a better action.</p>
+        <p>These one-step responses describe the policy outputs. They cannot establish whether hidden features conflict or whether the robot would finish under another controller. The experiment below tests training choices in closed loop.</p>
+      </details>
+      <details class="x-more"><summary>Which legs differ most from the expert mixture?</summary>
+        <p>On the six simulated walks, the largest differences arise when a leg carries little weight. We fit the closest point on the expert line using all 12 joints, then measure the RMS difference for each leg’s three joints. The table gives medians over 3,000 states × 4 legs.</p>
+        <table class="x-table"><thead><tr><th>Vertical load</th><th>Leg samples</th><th>Joint RL</th><th>Student</th></tr></thead><tbody>
+        <tr><th scope="row">&lt; 12 N</th><td>1,716</td><td>1.41°</td><td>8.48°</td></tr><tr><th scope="row">≥ 12 N</th><td>10,284</td><td>1.35°</td><td>3.39°</td></tr></tbody></table>
+        <p>All loads come from the student’s simulation one physics sample before each command. These are observations on one trajectory per route. A larger difference need not improve performance.</p>
+      </details>
+      <article id="ablation" class="n-ablation">
+      <h4>Which demonstrations helped the robot keep walking?</h4>
+      <p>A separate closed-loop test trained nine new students with the same architecture and update budget. Each training recipe used three seeds and 24 routes per seed.</p>
+      <div class="n-results">
+        <div class="n-arm n-head"><span>Training data</span><span>Foot placement and pose</span><span>Two sustained transfers</span></div>
+        <div class="n-arm">
+          <strong><span>B</span>Separate expert demos</strong>
+          <div class="n-score"><div><i style="width:0.0000%"></i></div><b>0 / 1,248</b></div>
+          <div class="n-score"><div><i style="width:0.0000%"></i></div><b>0.00%</b></div></div><div class="n-arm">
+          <strong><span>C</span>+ Combined demonstrations</strong>
+          <div class="n-score"><div><i style="width:69.7917%"></i></div><b>871 / 1,248</b></div>
+          <div class="n-score"><div><i style="width:8.2786%"></i></div><b>8.28%</b></div></div><div class="n-arm">
+          <strong><span>D</span>+ Corrections on student states</strong>
+          <div class="n-score"><div><i style="width:76.5224%"></i></div><b>955 / 1,248</b></div>
+          <div class="n-score"><div><i style="width:6.7055%"></i></div><b>6.71%</b></div></div>
+      </div>
+      <p>Joint demonstrations improved the two-transfer score for all three seeds. Corrections added 84 single successes, but the mean two-transfer score fell. Every recipe scored 0/72 on strict full routes.</p>
+      <details class="x-more"><summary>Scoring and results by seed</summary>
+        <p>Single transfers require accurate first contact, reloading at the target and body pose after loading. For the second metric, both new feet must also stay above 1 N and within 25 mm of their targets for 100 ms. Two consecutive transfers must satisfy all criteria.</p>
+        <table class="x-table"><thead><tr><th>Seed</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th scope="row">381</th><td>0.00%</td><td>4.76%</td><td>6.15%</td></tr><tr><th scope="row">601</th><td>0.00%</td><td>13.65%</td><td>10.92%</td></tr><tr><th scope="row">829</th><td>0.00%</td><td>6.42%</td><td>3.05%</td></tr></tbody></table>
+        <p>Every route has equal weight. A 10-transfer route contributes nine possible pairs and a 32-transfer route contributes 31. Missed transfers stay in the denominator. Pooled counts are 0, 65 and 47 of 1,176 pairs per recipe. These development trials use separate students from the plots above.</p>
+      </details></article>
+    </section>
+
   <section id="applications" aria-labelledby="application-title">
     <h3 id="application-title">Application scenarios</h3>
     <p class="lead">A narrow walkway limits where the robot can step. Changing its posture can bring a gauge into view or help a long load clear a doorway. These ten simulations use prescribed robot motions. The learned policy has yet to be tested on these tasks.</p>
