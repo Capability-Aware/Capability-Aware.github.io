@@ -49,7 +49,9 @@
     link.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      const clipped = nav.parentElement.getBoundingClientRect().top < -90;
       show(i);
+      if (clipped) panels[i].scrollIntoView({block:'start', behavior:'instant'});
       if (location.hash !== link.hash) history.replaceState(null, '', link.hash);
     });
     link.addEventListener('keydown', e => {
@@ -168,8 +170,8 @@
       const pos = rows => median(rows.map(s=>s.points[3][2])).toFixed(2);
       const a=pos(supported), b=pos(low);
       ui('context').textContent = L(
-        'The student’s median position is '+a+' with all four feet loaded and '+b+' when at least one foot carries less than 12 N. The student shifts toward the foot expert, yet its joint targets still depart from a linear blend.',
-        '四脚均至少承受 12 N 时，学生投影中位数为 '+a+'。有脚低于 12 N 时为 '+b+'，向足印专家靠近，仍有两者线性组合无法解释的关节动作。');
+        'With a foot below 12 N, the student shifts toward the foot expert (median '+a+' → '+b+').',
+        '有脚低于 12 N 时，学生更靠近足印专家（投影中位数 '+a+' → '+b+'）。');
     } else if(!history) {
       ui('context').textContent = L('The reference points are the foot expert at 0 and the pose expert at 1. The distance above the line is measured in 12 dimensions.',
         '足印专家在 0，姿态专家在 1。偏离连线的距离直接在 12 维关节空间中计算。');

@@ -76,10 +76,10 @@ def build_demo_landing(p):
                  noindex=not p.get('discoverable', True))
     page = page.replace('site.css?v=paper-layout-v1', 'site.css?v=paper2-showcase-v8')
     page = page.replace('</head>', '<link rel="stylesheet" href="paper.css?v=light-6">'
-                        '<link rel="stylesheet" href="experiments.css?v=research-7">'
-                        '<script defer src="paper.js?v=light-6"></script>'
+                        '<link rel="stylesheet" href="experiments.css?v=gallery-8">'
+                        '<script defer src="paper.js?v=gallery-8"></script>'
                         '<script defer src="policy-data.js?v=research-7"></script>'
-                        '<script defer src="experiments.js?v=research-7"></script></head>')
+                        '<script defer src="experiments.js?v=gallery-8"></script></head>')
     (folder/'index.html').write_text(page)
 
 def build_placeholder_paper(p):

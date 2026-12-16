@@ -4,13 +4,12 @@
   <h1 class="research-title">$title<span class="research-subtitle">$subtitle</span></h1>
   <p class="byline"><a href="https://haozhangrobotics.github.io/">Hao Zhang</a><span>Westlake University</span></p>
   <nav class="buttons" aria-label="Paper sections">
-    <a class="button" href="#abstract">Abstract</a>
-    <a class="button" href="#method">Method overview</a>
-    <a class="button" href="#results">Results</a>
-    <a class="button" href="#capabilities">Simulations</a>
+    <a class="button" href="#capabilities">Demos</a>
     <a class="button" href="#commands">Command tests</a>
+    <a class="button" href="#abstract">Abstract</a>
+    <a class="button" href="#method">Method</a>
+    <a class="button" href="#results">Results</a>
     <a class="button" href="#network">Policy comparison</a>
-    <a class="button" href="#applications">Applications</a>
   </nav>
 </header>
 
@@ -31,72 +30,25 @@
     <div class="film-info"><h2>Simulation</h2><a href="../assets/videos/paper2/footholds-and-pose.mp4" aria-label="Open the full film in a separate tab" target="_blank" rel="noopener">1:44 ↗</a></div>
     <ol aria-label="Jump to a chapter">
       <li><button type="button" data-seek="0" aria-current="true"><time datetime="PT0S">0:00</time><span>Two experts</span></button></li>
-      <li><button type="button" data-seek="30.4"><time datetime="PT30.4S">0:30</time><span>Learning the correction</span></button></li>
+      <li><button type="button" data-seek="30.4"><time datetime="PT30.4S">0:30</time><span>Learning a correction</span></button></li>
       <li><button type="button" data-seek="37.4"><time datetime="PT37.4S">0:37</time><span>Slow-motion transfer</span></button></li>
       <li><button type="button" data-seek="47.8"><time datetime="PT47.8S">0:48</time><span>Single tasks</span></button></li>
-      <li><button type="button" data-seek="63.8"><time datetime="PT63.8S">1:04</time><span>Changing pose while walking</span></button></li>
+      <li><button type="button" data-seek="63.8"><time datetime="PT63.8S">1:04</time><span>Walking with pose</span></button></li>
     </ol>
     <div class="replay-tools">
       <button type="button" id="slow" aria-pressed="false">Replay method at 0.5×</button>
       <button type="button" id="captions" aria-pressed="false">EN captions</button>
     </div>
   </div>
-  <p id="film-note">The blue overlay previews the teacher’s next pose. The film follows two experts, a teacher and the students that learn from them.</p>
+  <p id="film-note">The top robot follows foot targets. The bottom robot changes pose in place.</p>
 </section>
 
-<section class="reading" id="abstract">
-  <h2>Abstract</h2>
-  <p>A quadruped can place both feet of a diagonal pair on target and still rise out of a commanded crouch as the new feet take its weight. We study how to preserve independently specified footholds and body pose through this transfer, so the robot can take the next step.</p>
-  <p>Two experts demonstrate precise stepping and stationary pose control. A whole-body teacher generates joint targets for simultaneous commands. We train a base policy on these demonstrations, then replay alternative actions from the same simulated state to teach a correction for weight transfer. At run time the student uses the commands, onboard observations and its own history. We evaluate where the feet first land, whether they bear weight and how closely the body follows the command once they do.</p>
-</section>
-
-<section id="method" class="method-area">
-  <div class="wide">
-    <h2>Method Overview</h2>
-    <p class="lead">We compare the base action with alternatives during training. The student keeps the base policy and learns how much to change its action at each transfer.</p>
-    <figure>
-      <a class="figure-link" href="../assets/papers/paper2/method.svg" target="_blank" rel="noopener" aria-label="Open the full-resolution method diagram">
-        <img loading="lazy" width="2240" height="1426" src="../assets/papers/paper2/method.svg" alt="Expert demonstrations train a base policy. It provides actions for comparison and is copied into the student. A learned correction and the frozen base are added to command twelve joints.">
-      </a>
-      <figcaption>The middle panel compares two actions from one starting state. The right panel shows a separate student stride under a −18° pitch command. <a href="../assets/papers/paper2/method.svg" target="_blank" rel="noopener">Enlarge diagram ↗</a></figcaption>
-    </figure>
-    <div class="paths">
-      <div class="base-path">
-        <h3>Keep the base policy</h3>
-        <p>The foothold and posture experts supply separate demonstrations. For combined commands, the teacher uses inverse kinematics and allocates forces across supporting legs. The student retains the resulting base policy, including its gait-phase reference.</p>
-      </div>
-      <div class="correction-path">
-        <h3>Learn what to change</h3>
-        <p>In one 100 ms trial, the load on the left front foot fell below 12 N for 42 ms with the base action and 4 ms with the selected action. The comparison also checks placement, slip and pose. The difference between the selected and base actions supplies the training target.</p>
-      </div>
-    </div>
-    <p class="execution"><strong>During execution,</strong> the student scales the predicted correction by the command and gait phase and adds it to the base action. The controller clips and filters the sum to obtain 12 joint targets for position PD control. The student never queries the teacher.</p>
-  </div>
-</section>
-
-<section class="wide evaluation" id="results">
-  <h2>Results</h2>
-  <h3>One continuous walk</h3>
-  <p class="lead">In the <a href="#project-video" id="watch-walk">last 40 seconds of the film</a>, a single student walks 1.91 m, lowers its body, tilts in both directions and stops. The teacher and student receive the same commands in separate simulations. This student was fitted on the route shown. The method diagram and the simulation gallery below use other students. The following scores describe the film only.</p>
-  <dl class="measures" aria-label="Student results for the filmed development route">
-    <div><dt>First landings within 25 mm</dt><dd>64<span> / 64</span></dd></div>
-    <div><dt>Transfers with pose tracking after loading</dt><dd>32<span> / 32</span></dd></div>
-    <div><dt>Pose windows within tolerance</dt><dd>9<span> / 9</span></dd></div>
-  </dl>
-  <p class="metric-note">For this walk, we measured pose for 200 ms after both new feet took load. The root mean square error limits were 1 cm in height and 2° each in roll and pitch.</p>
-  <h3>From expert skills to hardware trials</h3>
-  <figure>
-    <a class="figure-link" href="../assets/papers/paper2/overview.png" target="_blank" rel="noopener" aria-label="Open the six robot examples at full resolution">
-      <img loading="lazy" width="4000" height="1860" src="../assets/papers/paper2/overview.png" alt="The foothold expert walks on stones and a beam, the posture expert crouches and rolls, and separate hardware log replays show walking with a height or pitch command.">
-    </a>
-    <figcaption>The first two columns show simulated expert behaviors. The last column reconstructs two hardware trials from robot logs. Different students executed the height and pitch commands. <a href="../assets/papers/paper2/overview.png" target="_blank" rel="noopener">Enlarge figure ↗</a></figcaption>
-  </figure>
+<div class="wide">
 <section id="capabilities" aria-labelledby="skills-title">
-  <h3 id="skills-title">One student, three control tasks</h3>
-  <p class="x-intro">The same frozen student follows foot targets, tracks a body pose, then handles both together. The last tab shows where accuracy drops.</p>
-  <nav class="x-nav" aria-label="Simulation tasks"><a id="tab-terrain" href="#terrain">Foot placement</a><a id="tab-posture" href="#posture">Standing pose</a><a id="tab-combined" href="#combined">Walking with pose</a><a id="tab-limits" href="#limits">Walking limits</a></nav>
+  <h3 id="skills-title">Simulation gallery</h3>
+  <nav class="x-nav" aria-label="Simulation tasks"><a id="tab-terrain" href="#terrain">Foot placement</a><a id="tab-posture" href="#posture">Standing pose</a><a id="tab-combined" href="#combined">Walking with pose</a><a id="tab-limits" href="#limits">Walking limits</a><a id="tab-applications" href="#applications">Application scenarios</a></nav>
   <section class="x-panel" id="terrain" aria-label="Foot placement">
-    <p class="x-summary">Orange rings mark the current targets. Small dots preview upcoming steps. Each score counts first landings within 20 mm.</p>
+    <p class="x-summary"><span class="x-label">One policy</span> Watch the feet land on the orange targets. Scores count landings within 20 mm.</p>
     <div class="x-grid">
       <article class="x-demo" id="clip-stones">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stones.jpg?v=7" aria-label="Staggered posts">
@@ -104,38 +56,22 @@
     <a href="../assets/videos/paper2/experiments/stones.mp4?v=7">MP4</a>
   </video>
         <div class="x-topline"><h4>Staggered posts</h4><span class="x-measure">22 / 24</span></div>
-        <p>The robot steps between rotated posts. Spacing along each side varies from 16.9 to 23.7 cm and foot targets span 9.1 cm in height.</p>
-      </article>
-      <article class="x-demo" id="clip-stairs">
-        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stairs.jpg?v=7" aria-label="Open-tread stairs">
-    <source src="../assets/videos/paper2/experiments/stairs.mp4?v=7" type="video/mp4">
-    <a href="../assets/videos/paper2/experiments/stairs.mp4?v=7">MP4</a>
-  </video>
-        <div class="x-topline"><h4>Open-tread stairs</h4><span class="x-measure">94 / 96</span></div>
-        <p>Five separate boards lead to the landing. Tread depths vary from 29.8 to 45.0 cm and rises from 2.4 to 3.9 cm.</p>
-      </article>
-      <article class="x-demo" id="clip-beam">
-        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/beam.jpg?v=7" aria-label="Tapered beam">
-    <source src="../assets/videos/paper2/experiments/beam.mp4?v=7" type="video/mp4">
-    <a href="../assets/videos/paper2/experiments/beam.mp4?v=7">MP4</a>
-  </video>
-        <div class="x-topline"><h4>Tapered beam</h4><span class="x-measure">87 / 88</span></div>
-        <p>The beam narrows from 51.9 to 34 cm. The foot targets move inward as the robot advances.</p>
+        <p>Post angle and spacing vary across a 9.1 cm height range.</p>
       </article>
       <article class="x-demo" id="clip-rails">
-        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/rails.jpg?v=7" aria-label="Diverging and converging rails">
+        <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/rails.jpg?v=7" aria-label="Variable-width rails">
     <source src="../assets/videos/paper2/experiments/rails.mp4?v=7" type="video/mp4">
     <a href="../assets/videos/paper2/experiments/rails.mp4?v=7">MP4</a>
   </video>
-        <div class="x-topline"><h4>Diverging and converging rails</h4><span class="x-measure">86 / 88</span></div>
-        <p>The rail centers spread from 33.2 to 55 cm, then return to 33.2 cm. Each rail is 14.4 cm wide.</p>
+        <div class="x-topline"><h4>Variable-width rails</h4><span class="x-measure">86 / 88</span></div>
+        <p>The rails spread from 33.2 to 55 cm, then narrow again.</p>
       </article>
     </div>
-    <div class="x-aside">Only foot targets are active. All four clips show completed routes, each with misses on the stricter transfer test. One of four randomized post layouts passed the route test. On two others the robot lost balance after walking, and one run lost state estimation mid-route.</div>
+    <details class="x-more"><summary>Scoring and other post layouts (1 of 4 passed)</summary><p>The student receives foot targets alone. Both clips finish, with misses under stricter transfer scoring. Post spacing varies from 16.9 to 23.7 cm along each side. Of four post layouts, only the one shown passes the route test. Two runs lose balance after walking and one loses state estimation.</p></details>
 
   </section>
   <section class="x-panel" id="posture" aria-label="Standing pose">
-    <p class="x-summary">Four consecutive segments of one 114 s trial. Scores count endpoints that meet all three pose tolerances in the final second.</p>
+    <p class="x-summary"><span class="x-label">One policy</span> Change height and tilt in place. Scores count poses held within tolerance.</p>
     <div class="x-grid">
       <article class="x-demo" id="clip-stand-height">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stand-height.jpg" aria-label="Height">
@@ -143,7 +79,7 @@
     <a href="../assets/videos/paper2/experiments/stand-height.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Height</h4><span class="x-measure">2 / 3</span></div>
-        <p>Targets of 65 and 30 cm give mean heights of 63.1 and 29.6 cm.</p>
+        <p>Targets 65 and 30 cm. Measured 63.1 and 29.6 cm.</p>
       </article>
       <article class="x-demo" id="clip-stand-roll">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stand-roll.jpg" aria-label="Roll">
@@ -151,7 +87,7 @@
     <a href="../assets/videos/paper2/experiments/stand-roll.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Roll</h4><span class="x-measure">3 / 3</span></div>
-        <p>The body rolls to +30.3° and −29.8° for targets of ±30°.</p>
+        <p>At ±30°, measured roll reaches +30.3° and −29.8°.</p>
       </article>
       <article class="x-demo" id="clip-stand-pitch">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stand-pitch.jpg" aria-label="Pitch">
@@ -159,7 +95,7 @@
     <a href="../assets/videos/paper2/experiments/stand-pitch.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Pitch</h4><span class="x-measure">2 / 3</span></div>
-        <p>For ±25° commands, mean pitch reaches +24.4° and −22.7°.</p>
+        <p>At ±25°, measured pitch reaches +24.4° and −22.7°.</p>
       </article>
       <article class="x-demo" id="clip-stand-mixed">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/stand-mixed.jpg" aria-label="Height, roll and pitch">
@@ -167,14 +103,14 @@
     <a href="../assets/videos/paper2/experiments/stand-mixed.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Height, roll and pitch</h4><span class="x-measure">1 / 3</span></div>
-        <p>Height misses the tolerance at both tilted poses. The return to neutral passes.</p>
+        <p>Only the return to neutral meets the height target.</p>
       </article>
     </div>
-    <div class="x-aside">The body receives pose commands without foot targets. All four feet carry load, but individual feet move by up to 12.9 cm. Four of eight non-neutral endpoints pass, as do all four returns to neutral. RMS tolerances are 1 cm and 2° per angle.</div>
+    <details class="x-more"><summary>Pose tolerances and foot movement</summary><p>These four segments form one 114 s pose trial without foot targets. We score the final second of each hold using RMS limits of 1 cm and 2° per angle. Four of eight non-neutral poses and all four returns pass. Foot displacement reaches 12.9 cm despite all four feet carrying load.</p></details>
 
   </section>
   <section class="x-panel" id="combined" aria-label="Walking with pose">
-    <p class="x-summary">The same sequence of foot targets is paired with four different body commands. Watch the target and measured pose as each new pair takes weight.</p>
+    <p class="x-summary"><span class="x-label">One policy</span> Same footprints, four body commands. Scores count transfers that satisfy both.</p>
     <div class="x-grid">
       <article class="x-demo" id="clip-walk-height">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/walk-height.jpg" aria-label="Lower to 45 cm">
@@ -182,7 +118,7 @@
     <a href="../assets/videos/paper2/experiments/walk-height.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Lower to 45 cm</h4><span class="x-measure">10 / 10</span></div>
-        <p>Mean height during the hold is 44.7 cm. The robot rises again before stopping.</p>
+        <p>The body holds 44.7 cm on average, then rises to stop.</p>
       </article>
       <article class="x-demo" id="clip-walk-mixed">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/walk-mixed.jpg" aria-label="Crouch and tilt">
@@ -190,7 +126,7 @@
     <a href="../assets/videos/paper2/experiments/walk-mixed.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Crouch and tilt</h4><span class="x-measure">10 / 10</span></div>
-        <p>At 52 cm, −6° roll and +7° pitch, the means are 52.1 cm, −5.3° and +6.9°.</p>
+        <p>Target 52 cm, −6°, +7°. Measured 52.1 cm, −5.3°, +6.9°.</p>
       </article>
       <article class="x-demo" id="clip-walk-roll">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/walk-roll.jpg" aria-label="Roll to +8°">
@@ -198,7 +134,7 @@
     <a href="../assets/videos/paper2/experiments/walk-roll.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Roll to +8°</h4><span class="x-measure">10 / 10</span></div>
-        <p>The body rolls to the side and holds a mean of +7.8° over four seconds.</p>
+        <p>Mean roll during the four-second hold is +7.8°.</p>
       </article>
       <article class="x-demo" id="clip-walk-pitch">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/walk-pitch.jpg" aria-label="Pitch to +8°">
@@ -206,14 +142,14 @@
     <a href="../assets/videos/paper2/experiments/walk-pitch.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Pitch to +8°</h4><span class="x-measure">10 / 10</span></div>
-        <p>The nose tips down and holds a mean pitch of +7.6° over four seconds.</p>
+        <p>Mean pitch during the four-second hold is +7.6°.</p>
       </article>
     </div>
-    <div class="x-aside">Scores count transfers that meet foot placement, loading and pose criteria. Each selected run has 20 qualifying landings and a planned stop. All start with the right forefoot and left hindfoot. See Walking limits for the other starting pair and longer routes.</div>
+    <details class="x-more"><summary>Which transfers count?</summary><p>Scores count transfers that meet foot placement, loading and pose criteria. Each selected run has 20 qualifying landings and a planned stop. All start with the right forefoot and left hindfoot. See Walking limits for the other starting pair and longer routes.</p></details>
 
   </section>
   <section class="x-panel" id="limits" aria-label="Walking limits">
-    <p class="x-summary">What happens at +15°? Both runs stay upright and stop, yet some transfers miss their targets. The score counts transfers meeting both commands.</p>
+    <p class="x-summary"><span class="x-label">One policy</span> Both walks finish. At +15°, some transfers miss the foot or pose target.</p>
     <div class="x-grid">
       <article class="x-demo" id="clip-limit-roll">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/limit-roll.jpg" aria-label="Roll to +15°">
@@ -221,7 +157,7 @@
     <a href="../assets/videos/paper2/experiments/limit-roll.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Roll to +15°</h4><span class="x-measure">6 / 10</span></div>
-        <p>Mean roll reaches +14.0°. The right hind foot touches down early at transfer 6. Only 15 of 20 first landings qualify.</p>
+        <p>The right hind foot lands early on transfer 6. Mean roll is +14.0°.</p>
       </article>
       <article class="x-demo" id="clip-limit-pitch">
         <video controls playsinline muted preload="none" width="1280" height="720" poster="../assets/videos/paper2/experiments/limit-pitch.jpg" aria-label="Pitch to +15°">
@@ -229,16 +165,130 @@
     <a href="../assets/videos/paper2/experiments/limit-pitch.mp4">MP4</a>
   </video>
         <div class="x-topline"><h4>Pitch to +15°</h4><span class="x-measure">4 / 10</span></div>
-        <p>Mean pitch reaches +13.5°. The right hind foot misses the 25 mm limit at transfer 4. Only 11 of 20 first landings qualify.</p>
+        <p>The right hind foot misses by over 25 mm on transfer 4. Mean pitch is +13.5°.</p>
       </article>
     </div>
-    <div class="x-aside">Adding 100 ms of continuous support after load confirmation leaves 5/10 transfers for roll and 4/10 for pitch. The tested angles bracket a loss of accuracy. They do not locate a maximum.</div>
-<details class="x-more" open><summary>How often does the full route pass?</summary><p>Each command has two starting pairs and two foothold sequences. Counts apply separately to each target. Combined targets list height, roll and pitch. A missed transfer or failed stop costs the whole route.</p><table class="x-table"><thead><tr><th scope="col">Command</th><th scope="col">10 transfers</th><th scope="col">32 transfers</th></tr></thead><tbody><tr><th scope="row">55 / 50 cm</th><td>4/4</td><td>4/4</td></tr><tr><th scope="row">45 cm</th><td>4/4</td><td>2/4</td></tr><tr><th scope="row">40 / 60 cm</th><td>0/4</td><td>0/4</td></tr><tr><th scope="row">Roll −8°</th><td>4/4</td><td>4/4</td></tr><tr><th scope="row">Roll +8°</th><td>4/4</td><td>2/4</td></tr><tr><th scope="row">Pitch −8°</th><td>2/4</td><td>2/4</td></tr><tr><th scope="row">Pitch +8°</th><td>4/4</td><td>4/4</td></tr><tr><th scope="row">52 cm · −6° / +7°</th><td>4/4</td><td>1/4</td></tr><tr><th scope="row">52 cm · +6° / −7°</th><td>2/4</td><td>2/4</td></tr><tr><th scope="row">40 cm · +10° / +13°</th><td>0/4</td><td>0/4</td></tr><tr><th scope="row">Roll / pitch ±15°, ±25°</th><td>0/4</td><td>0/4</td></tr></tbody></table></details>
+    <details class="x-more"><summary>Landing errors and sustained support</summary><p>Scores count transfers meeting both commands. First landings pass on 15/20 feet for roll and 11/20 for pitch. Requiring 100 ms of sustained support after loading leaves 5/10 and 4/10 transfers. These tests do not locate a maximum.</p></details>
+<details class="x-more"><summary>How often does the full route pass?</summary><p>Each command has two starting pairs and two foothold sequences. Counts apply separately to each target. Combined targets list height, roll and pitch. A missed transfer or failed stop costs the whole route.</p><table class="x-table"><thead><tr><th scope="col">Command</th><th scope="col">10 transfers</th><th scope="col">32 transfers</th></tr></thead><tbody><tr><th scope="row">55 / 50 cm</th><td>4/4</td><td>4/4</td></tr><tr><th scope="row">45 cm</th><td>4/4</td><td>2/4</td></tr><tr><th scope="row">40 / 60 cm</th><td>0/4</td><td>0/4</td></tr><tr><th scope="row">Roll −8°</th><td>4/4</td><td>4/4</td></tr><tr><th scope="row">Roll +8°</th><td>4/4</td><td>2/4</td></tr><tr><th scope="row">Pitch −8°</th><td>2/4</td><td>2/4</td></tr><tr><th scope="row">Pitch +8°</th><td>4/4</td><td>4/4</td></tr><tr><th scope="row">52 cm · −6° / +7°</th><td>4/4</td><td>1/4</td></tr><tr><th scope="row">52 cm · +6° / −7°</th><td>2/4</td><td>2/4</td></tr><tr><th scope="row">40 cm · +10° / +13°</th><td>0/4</td><td>0/4</td></tr><tr><th scope="row">Roll / pitch ±15°, ±25°</th><td>0/4</td><td>0/4</td></tr></tbody></table></details>
+  </section>
+  <section class="x-panel" id="applications" aria-label="Application scenarios">
+    <p class="x-summary"><span class="x-label" id="application-title">Prescribed motion</span> These ten tasks await testing with the student policy.</p>
+    <div class="task-pair">
+      <article class="task-clip" id="application-carrier">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/carrier.jpg?v=light-6" aria-labelledby="task-carrier" aria-describedby="task-carrier-desc">
+          <source src="../assets/videos/paper2/applications/carrier.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/carrier.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-carrier">Carrying a beam through a doorway</h4>
+          <p id="task-carrier-desc">A 20° roll clears the reel and the boxes.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-pipe">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/pipe.jpg?v=light-6" aria-labelledby="task-pipe" aria-describedby="task-pipe-desc">
+          <source src="../assets/videos/paper2/applications/pipe.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/pipe.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-pipe">Crossing a trench under a pipe</h4>
+          <p id="task-pipe-desc">Lower from 60 to 40 cm while stepping on staggered planks.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-conveyor">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/conveyor.jpg?v=light-6" aria-labelledby="task-conveyor" aria-describedby="task-conveyor-desc">
+          <source src="../assets/videos/paper2/applications/conveyor.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/conveyor.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-conveyor">Inspecting a conveyor splice</h4>
+          <p id="task-conveyor-desc">Pitch forward 18° to inspect the belt from below, then back out.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-meter">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/meter.jpg?v=light-6" aria-labelledby="task-meter" aria-describedby="task-meter-desc">
+          <source src="../assets/videos/paper2/applications/meter.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/meter.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-meter">Viewing a recessed gauge</h4>
+          <p id="task-meter-desc">Lean sideways to see the dial through a small opening.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-scan">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/scan.jpg?v=light-6" aria-labelledby="task-scan" aria-describedby="task-scan-desc">
+          <source src="../assets/videos/paper2/applications/scan.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/scan.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-scan">Following a sloped weld</h4>
+          <p id="task-scan-desc">Lower and roll to keep the 2.24 m weld in view.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-level">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/level.jpg?v=light-6" aria-labelledby="task-level" aria-describedby="task-level-desc">
+          <source src="../assets/videos/paper2/applications/level.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/level.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-level">Keeping a ball centered on uneven posts</h4>
+          <p id="task-level-desc">Adjusting pitch cuts peak ball drift from 238 to 11.5 mm.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-reach">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/reach.jpg?v=light-6" aria-labelledby="task-reach" aria-describedby="task-reach-desc">
+          <source src="../assets/videos/paper2/applications/reach.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/reach.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-reach">Reaching into a deep shelf</h4>
+          <p id="task-reach-desc">Lean 20° to reach the filter with all four feet planted.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-transfer">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/transfer.jpg?v=light-6" aria-labelledby="task-transfer" aria-describedby="task-transfer-desc">
+          <source src="../assets/videos/paper2/applications/transfer.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/transfer.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-transfer">Reaching two shelf heights</h4>
+          <p id="task-transfer-desc">Reach both 26 and 139 cm without taking a step.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-button">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/button.jpg?v=light-6" aria-labelledby="task-button" aria-describedby="task-button-desc">
+          <source src="../assets/videos/paper2/applications/button.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/button.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-button">Reaching two recessed buttons</h4>
+          <p id="task-button-desc">Change height and tilt to press each button by 12 mm.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-service">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/service.jpg?v=light-6" aria-labelledby="task-service" aria-describedby="task-service-desc">
+          <source src="../assets/videos/paper2/applications/service.mp4?v=light-6" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/service.mp4?v=light-6">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-service">Accessing a cabinet from a narrow ledge</h4>
+          <p id="task-service-desc">Follow the drawer for 17 cm, then crouch to reach the lower handle.</p>
+        </div>
+      </article>
+    </div>
   </section>
 </section>
 <section id="commands" aria-labelledby="command-title">
-    <h3 id="command-title">What does each command control?</h3>
-    <p class="x-intro">The planner changes foot targets and height without retraining the student. These are development tests on known geometry.</p>
+    <h3 id="command-title">Foot spacing and overhead clearance</h3>
     <article class="x-compare" id="speed">
       <div class="x-watch"><video controls playsinline muted preload="none" width="1600" height="900" poster="../assets/videos/paper2/experiments/speed.jpg" aria-label="Can the planner change stance width?">
     <source src="../assets/videos/paper2/experiments/speed.mp4" type="video/mp4">
@@ -246,26 +296,26 @@
   </video>
       <div class="x-cues" hidden><button type="button" data-time="0">Start</button><button type="button" data-time="1.55">Narrow</button><button type="button" data-time="5.55">Wide</button><button type="button" data-time="9.6">Stop</button></div></div>
       <div><h4>Can the planner change stance width?</h4>
-      <p>Both plans call for 48 cm of forward travel in 2.16 s. The vision-based RL policy on the left receives a forward speed. Only the student on the right receives the changing foot targets.</p>
+      <p>Only the right policy receives the requested stance widths.</p>
       <table class="x-table"><thead><tr><th scope="col">Span (cm)</th><th scope="col">Narrow</th><th scope="col">Wide</th></tr></thead><tbody><tr><th scope="row">Requested</th><td>32</td><td>48</td></tr><tr><th scope="row">Speed input</th><td>38.5</td><td>36.8</td></tr><tr><th scope="row">Foot targets</th><td>32.3</td><td>47.2</td></tr></tbody></table>
-      <p class="x-small">Quarter speed. Orange guides mark targets, blue dots mark landings. The controllers traveled 49.4 and 38.8 cm at different cadences. Only the right policy receives a width cue.</p>
+      <p class="x-small">¼ speed. Orange marks targets, blue marks landings.</p>
       </div>
     </article>
     <details class="x-more"><summary>Four more stance changes without retraining</summary>
-      <p>All four runs finished and stopped. Across eight windows, mean absolute span error was 3.8 mm. We measured the left–right separation at touchdown separately for the front and rear feet, then averaged the two. One right hind foot returned early and missed its target by 22.4 mm.</p>
+      <p>Both controllers were asked to travel 48 cm in 2.16 s. They traveled 49.4 and 38.8 cm at different cadences. Four additional foot-target runs finished and stopped. Mean absolute width error was 3.8 mm across eight windows, averaging the front and rear spans at touchdown.</p>
       <table class="x-table"><thead><tr><th scope="col">Target (cm)</th><th scope="col">Measured (cm)</th><th scope="col">Valid first contacts</th></tr></thead><tbody><tr><th scope="row">33 → 47</th><td>33.25 → 46.22</td><td>24 / 24</td></tr><tr><th scope="row">35 → 45</th><td>35.08 → 44.34</td><td>24 / 24</td></tr><tr><th scope="row">37 → 43</th><td>36.91 → 42.44</td><td>24 / 24</td></tr><tr><th scope="row">39 → 41</th><td>38.84 → 40.55</td><td>23 / 24</td></tr></tbody></table>
       <p>One speed run provides the same reference for every request because that controller receives no width cue. Observations and training differ. These trials measure command precision on familiar ground. Generalization to unseen terrain remains open.</p>
     </details>
     <article id="planks" class="x-gate">
       <h4>Can a 15 cm crouch clear the beam?</h4>
-      <p>The same student approaches a 72.5 cm beam with the same foot targets. The top robot stays at 55 cm. The bottom robot gets a 40 cm command and a cue to rise after crossing.</p>
+      <p>Same footprints and arm-free model. At 55 cm the robot hits the beam. At 40 cm it clears it.</p>
       <div class="x-watch"><video controls playsinline muted preload="none" width="1600" height="900" poster="../assets/videos/paper2/experiments/gate.jpg" aria-label="Can a 15 cm crouch clear the beam?">
     <source src="../assets/videos/paper2/experiments/gate.mp4" type="video/mp4">
     <a href="../assets/videos/paper2/experiments/gate.mp4">MP4</a>
   </video>
       <div class="x-cues" hidden><button type="button" data-time="0">Approach</button><button type="button" data-time="3">Crouch</button><button type="button" data-time="5.8">Beam contact</button><button type="button" data-time="13">Loss of balance</button><button type="button" data-time="26.4">Exit</button><button type="button" data-time="29">Rise</button></div></div>
-      <p class="x-gate-note">At 55 cm the robot hits the beam and falls. At 40 cm it passes underneath, but issues only 23 of 32 step pairs. Starting with the opposite pair at 40 cm also avoids the beam, then loses balance.</p>
-      <p class="x-gate-note x-small">This simulation removes the arm and its attachments, reducing mass by 10.16 kg. Both views start with the left forefoot and right hindfoot. Neither run passes the full test.</p>
+      <p class="x-gate-note">The 40 cm run issues 23 of 32 pairs. Switching the starting pair clears the beam but ends in a fall.</p>
+      <details class="x-more"><summary>Model and trial conditions</summary><p class="x-small">The beam is 72.5 cm high. Removing the arm and mounts reduces mass by 10.16 kg. Both shown trials start with the left forefoot and right hindfoot. Neither completes the full test.</p></details>
     </article>
     <article class="x-compare" id="clearance-detail">
       <div class="x-watch"><video controls playsinline muted preload="none" width="1600" height="900" poster="../assets/videos/paper2/experiments/gate45.jpg" aria-label="Which height gives a better foothold?">
@@ -274,7 +324,7 @@
   </video>
       <div class="x-cues" hidden><button type="button" data-time="0">Approach</button><button type="button" data-time="9.8">Front feet</button><button type="button" data-time="11.65">Right forefoot</button><button type="button" data-time="20.88">Hind feet</button><button type="button" data-time="31.8">Outcome</button></div></div>
       <div><h4>Which height gives a better foothold?</h4>
-        <p>Compare the first contacts on the same three planks. The deeper crouch leaves more room overhead. The 45 cm command keeps the feet closer to the plank centers.</p>
+        <p>At 45 cm all 12 landings hit the planks. A deeper crouch trades accuracy for clearance.</p>
         <table class="x-table"><thead><tr><th scope="col">Target</th><th scope="col">On plank</th><th scope="col">Pairs issued</th></tr></thead><tbody><tr><th scope="row">40 cm</th><td>4/12</td><td>23/32</td></tr><tr><th scope="row">45 cm</th><td>12/12</td><td>27/32</td></tr></tbody></table>
         <p class="x-small">Both use the lighter model and the same starting pair. Neither completes all 32 requests.</p>
       </div>
@@ -295,9 +345,65 @@
     <div class="x-aside">The four views share one layout, starting state and student. A negative margin means the contact patch extends beyond the edge. Red marks a beam hit. Across the 16 conditions, retargeting while crouched improved edge clearance but reduced strict full-route passes from 12 to 4 when every transfer and the stop had to pass.</div>
     </details>
   </section>
+</div>
+
+<section class="reading" id="abstract">
+  <h2>Abstract</h2>
+  <p>A robot can land on the right spots and still rise out of a crouch as those feet take its weight. Can it keep the commanded pose through the next step?</p>
+  <p>We train one policy on foot placement, posture and combined demonstrations. It learns to adjust joint targets during weight transfer using onboard observations, commands and its own history.</p>
+</section>
+
+<section id="method" class="method-area">
+  <div class="wide">
+    <h2>Method Overview</h2>
+    <p class="lead">Two experts teach stepping and posture. A whole-body teacher shows how to do both together.</p>
+    <figure>
+      <a class="figure-link" href="../assets/papers/paper2/method.svg" target="_blank" rel="noopener" aria-label="Open the full-resolution method diagram">
+        <img loading="lazy" width="2240" height="1426" src="../assets/papers/paper2/method.svg" alt="Expert demonstrations train a base policy. It provides actions for comparison and is copied into the student. A learned correction and the frozen base are added to command twelve joints.">
+      </a>
+      <figcaption>The center compares actions from one state. The right shows a separate stride with a −18° pitch command. <a href="../assets/papers/paper2/method.svg" target="_blank" rel="noopener">Enlarge diagram ↗</a></figcaption>
+    </figure>
+    <details class="x-more"><summary>How the student learns to adjust the base action</summary>
+    <div class="paths">
+      <div class="base-path">
+        <h3>Keep the base policy</h3>
+        <p>The foothold and posture experts supply separate demonstrations. For combined commands, the teacher uses inverse kinematics and allocates forces across supporting legs. The student retains the resulting base policy, including its gait-phase reference.</p>
+      </div>
+      <div class="correction-path">
+        <h3>Learn what to change</h3>
+        <p>In one 100 ms trial, the load on the left front foot fell below 12 N for 42 ms with the base action and 4 ms with the selected action. The comparison also checks placement, slip and pose. The difference between the selected and base actions supplies the training target.</p>
+      </div>
+    </div>
+    <p class="execution"><strong>During execution,</strong> the student scales the predicted correction by the command and gait phase and adds it to the base action. The controller clips and filters the sum to obtain 12 joint targets for position PD control. The student never queries the teacher.</p>
+    </details>
+  </div>
+</section>
+
+<section class="wide evaluation" id="results">
+  <h2>Results</h2>
+  <h3>One continuous walk</h3>
+  <p class="lead">In the <a href="#project-video" id="watch-walk">final 40 seconds</a>, the robot walks 1.91 m, crouches, tilts and stops. These scores cover this training route only. The gallery uses a different student.</p>
+  <dl class="measures" aria-label="Student results for the filmed development route">
+    <div><dt>First landings within 25 mm</dt><dd>64<span> / 64</span></dd></div>
+    <div><dt>Transfers with pose tracking after loading</dt><dd>32<span> / 32</span></dd></div>
+    <div><dt>Pose windows within tolerance</dt><dd>9<span> / 9</span></dd></div>
+  </dl>
+  <details class="x-more"><summary>How we score the filmed walk</summary>
+    <p class="metric-note">We measure pose for 200 ms after both new feet take weight. RMS error limits are 1 cm in height and 2° each in roll and pitch. The teacher and student follow the same commands in separate simulations.</p>
+  </details>
+  <h3>From expert skills to hardware trials</h3>
+  <figure>
+    <a class="figure-link" href="../assets/papers/paper2/overview.png" target="_blank" rel="noopener" aria-label="Open the six robot examples at full resolution">
+      <img loading="lazy" width="4000" height="1860" src="../assets/papers/paper2/overview.png" alt="The foothold expert walks on stones and a beam, the posture expert crouches and rolls, and separate hardware log replays show walking with a height or pitch command.">
+    </a>
+    <figcaption>The last column replays robot logs from separate height and pitch students. The first two columns show simulated experts. <a href="../assets/papers/paper2/overview.png" target="_blank" rel="noopener">Enlarge figure ↗</a></figcaption>
+  </figure>
+</section>
+
+<div class="wide">
 <section id="network" data-lang="en" aria-labelledby="n-title">
-      <h3 id="n-title">What did the student learn from each expert?</h3>
-      <p class="x-intro">At each recorded state, compare the 12 joint targets each policy would send. Select a walk, then drag through its steps to compare individual decisions.</p>
+      <h3 id="n-title">How do the policies differ?</h3>
+      <p class="x-intro">Compare 12 joint targets at the same instant. Drag the slider to follow a step.</p>
       <div class="n-workbench" hidden>
         <div class="n-filter">
           <label>Recording <select id="n-case">
@@ -320,7 +426,7 @@
             <p id="n-pca-note"></p></div>
           <div><div class="n-chart-title"><h4>Can mixing the experts explain the action?</h4></div>
             <canvas id="n-line" role="img" aria-label="Projection onto the line between expert actions versus residual magnitude"></canvas>
-            <p>A point on the baseline can be reproduced by a linear combination. Its height shows how much that combination misses, in degrees per joint (RMS).</p></div>
+            <p>Higher points depart further from a linear blend of the two experts.</p></div>
         </div>
         <div id="n-stats" aria-live="polite"></div>
         <div class="n-timeline"><button type="button" id="n-reset">All samples</button>
@@ -341,8 +447,7 @@
         <p>All loads come from the student’s simulation one physics sample before each command. These are observations on one trajectory per route. A larger difference need not improve performance.</p>
       </details>
       <article id="ablation" class="n-ablation">
-      <h4>Which demonstrations helped the robot keep walking?</h4>
-      <p>A separate closed-loop test trained nine new students with the same architecture and update budget. Each training recipe used three seeds and 24 routes per seed.</p>
+      <h4>Which demonstrations help the next step?</h4>
       <div class="n-results">
         <div class="n-arm n-head"><span>Training data</span><span>Foot placement and pose</span><span>Two sustained transfers</span></div>
         <div class="n-arm">
@@ -356,130 +461,14 @@
           <div class="n-score"><div><i style="width:76.5224%"></i></div><b>955 / 1,248</b></div>
           <div class="n-score"><div><i style="width:6.7055%"></i></div><b>6.71%</b></div></div>
       </div>
-      <p>Joint demonstrations improved the two-transfer score for all three seeds. Corrections added 84 single successes, but the mean two-transfer score fell. Every recipe scored 0/72 on strict full routes.</p>
+      <p>Combined demonstrations improve consecutive transfers across all three seeds. All recipes score 0/72 on full routes.</p>
       <details class="x-more"><summary>Scoring and results by seed</summary>
+        <p>A separate closed-loop test trained nine new students with the same architecture and update budget. Each training recipe used three seeds and 24 routes per seed.</p>
         <p>Single transfers require accurate first contact, reloading at the target and body pose after loading. For the second metric, both new feet must also stay above 1 N and within 25 mm of their targets for 100 ms. Two consecutive transfers must satisfy all criteria.</p>
         <table class="x-table"><thead><tr><th>Seed</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th scope="row">381</th><td>0.00%</td><td>4.76%</td><td>6.15%</td></tr><tr><th scope="row">601</th><td>0.00%</td><td>13.65%</td><td>10.92%</td></tr><tr><th scope="row">829</th><td>0.00%</td><td>6.42%</td><td>3.05%</td></tr></tbody></table>
-        <p>Every route has equal weight. A 10-transfer route contributes nine possible pairs and a 32-transfer route contributes 31. Missed transfers stay in the denominator. Pooled counts are 0, 65 and 47 of 1,176 pairs per recipe. These development trials use separate students from the plots above.</p>
+        <p>Corrections add 84 single successes while the mean consecutive score falls. Every route has equal weight. A 10-transfer route contributes nine possible pairs and a 32-transfer route contributes 31. Missed transfers stay in the denominator. Pooled counts are 0, 65 and 47 of 1,176 pairs per recipe. These development trials use separate students from the plots above.</p>
       </details></article>
     </section>
-
-  <section id="applications" aria-labelledby="application-title">
-    <h3 id="application-title">Application scenarios</h3>
-    <p class="lead">A narrow walkway limits where the robot can step. Changing its posture can bring a gauge into view or help a long load clear a doorway. These ten simulations use prescribed robot motions. The learned policy has yet to be tested on these tasks.</p>
-    <div class="task-pair">
-      <article class="task-clip" id="application-carrier">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/carrier.jpg?v=light-6" aria-labelledby="task-carrier" aria-describedby="task-carrier-desc">
-          <source src="../assets/videos/paper2/applications/carrier.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/carrier.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-carrier">Carrying a beam through a doorway</h4>
-          <p id="task-carrier-desc">A 20° roll brings one end of the beam below the hose reel and lifts the other above the boxes.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-pipe">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/pipe.jpg?v=light-6" aria-labelledby="task-pipe" aria-describedby="task-pipe-desc">
-          <source src="../assets/videos/paper2/applications/pipe.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/pipe.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-pipe">Crossing a trench under a pipe</h4>
-          <p id="task-pipe-desc">The feet follow staggered planks while the body lowers from 60 to 40 cm, then rises past the pipe.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-conveyor">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/conveyor.jpg?v=light-6" aria-labelledby="task-conveyor" aria-describedby="task-conveyor-desc">
-          <source src="../assets/videos/paper2/applications/conveyor.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/conveyor.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-conveyor">Inspecting a conveyor splice</h4>
-          <p id="task-conveyor-desc">The robot pitches forward to aim its camera at the underside of a stopped belt, scans the splice and backs out.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-meter">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/meter.jpg?v=light-6" aria-labelledby="task-meter" aria-describedby="task-meter-desc">
-          <source src="../assets/videos/paper2/applications/meter.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/meter.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-meter">Viewing a recessed gauge</h4>
-          <p id="task-meter-desc">The feet stay on the walkway. A sideways lean aligns the camera with the gauge through a small opening.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-scan">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/scan.jpg?v=light-6" aria-labelledby="task-scan" aria-describedby="task-scan-desc">
-          <source src="../assets/videos/paper2/applications/scan.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/scan.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-scan">Following a sloped weld</h4>
-          <p id="task-scan-desc">As the robot moves 2.24 m along the pipe, its body lowers and rolls from one side to the other to keep the weld in view.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-level">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/level.jpg?v=light-6" aria-labelledby="task-level" aria-describedby="task-level-desc">
-          <source src="../assets/videos/paper2/applications/level.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/level.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-level">Keeping a ball centered on uneven posts</h4>
-          <p id="task-level-desc">The front feet start 10.8 cm apart in height. Over the same 24 diagonal steps, the free ball moves up to 237.8 mm on a level tray (top) and 11.5 mm with slight pitch adjustments at start and stop (bottom).</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-reach">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/reach.jpg?v=light-6" aria-labelledby="task-reach" aria-describedby="task-reach-desc">
-          <source src="../assets/videos/paper2/applications/reach.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/reach.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-reach">Reaching into a deep shelf</h4>
-          <p id="task-reach-desc">With all four feet planted, a 20° lean brings the gripper around the filter. The filter stays on the shelf.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-transfer">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/transfer.jpg?v=light-6" aria-labelledby="task-transfer" aria-describedby="task-transfer-desc">
-          <source src="../assets/videos/paper2/applications/transfer.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/transfer.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-transfer">Reaching two shelf heights</h4>
-          <p id="task-transfer-desc">The body rises and changes pitch so the empty gripper can reach fixtures at 26 and 139 cm without moving the feet.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-button">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/button.jpg?v=light-6" aria-labelledby="task-button" aria-describedby="task-button-desc">
-          <source src="../assets/videos/paper2/applications/button.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/button.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-button">Reaching two recessed buttons</h4>
-          <p id="task-button-desc">Changing height, roll and pitch brings the gripper to each button in turn. The close-ups show 12 mm of travel.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-service">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/service.jpg?v=light-6" aria-labelledby="task-service" aria-describedby="task-service-desc">
-          <source src="../assets/videos/paper2/applications/service.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/service.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-service">Accessing a cabinet from a narrow ledge</h4>
-          <p id="task-service-desc">From a narrow ledge, the gripper follows a drawer out and back. The body then lowers to reach the handle on the closed lower door.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-</section>
+</div>
 <nav class="paper-back" aria-label="Project links"><a href="../">← Capability Aware</a><a href="#main">Back to top ↑</a></nav>
 </main>

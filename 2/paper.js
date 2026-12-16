@@ -9,11 +9,11 @@
   const chapters = [...document.querySelectorAll('[data-seek]')];
   const times = chapters.map(item => Number(item.dataset.seek));
   const notes = [
-    'The top robot steps on individual targets. The bottom robot changes height, roll and pitch while standing. Both are simulations.',
-    'Green carries the frozen base policy into the student. Blue supplies the target for learning a correction. The student adds the predicted correction to the base action.',
-    'The white and blue robots show the same teacher at different times. Watch the supporting legs as the next pair moves forward.',
-    'An early student follows footholds and changes height in separate trials. The blue robot previews the corresponding expert.',
-    'The walking student at lower left receives the same commands as the teacher above. The blue replay previews the teacher by up to 2.52 seconds.'
+    'The top robot follows foot targets. The bottom robot changes pose in place.',
+    'The student adds a learned correction to the frozen base action.',
+    'Blue previews the teacher’s next pose. Watch the supporting legs.',
+    'The early student imitates each expert separately. Blue shows the expert.',
+    'The student below and the teacher above follow the same commands.'
   ];
   let chapter = 0;
   let priorRate = null;
