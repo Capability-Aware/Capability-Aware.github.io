@@ -1,0 +1,37 @@
+course,from,to,trial,predictor,first_error_mm,qualified_out_of_five,five_step_pass,distinct_feet,progress_cm,trial_video,extended_video
+Nav,A,B1,303,Geometry only,7.3,5,1,3,19.7,trial-nav-s-303.mp4,paired-nav-s-303.mp4
+Nav,A,B1,303,No body input,8.4,5,1,3,32.3,trial-nav-s-303.mp4,paired-nav-s-303.mp4
+Nav,A,B1,303,Full prediction,7.3,5,1,4,27.1,trial-nav-s-303.mp4,paired-nav-s-303.mp4
+Nav,C1,G,465,Geometry only,8.4,5,1,3,28.5,trial-nav-s-465.mp4,paired-nav-s-465.mp4
+Nav,C1,G,465,No body input,8.4,5,1,3,27.8,trial-nav-s-465.mp4,paired-nav-s-465.mp4
+Nav,C1,G,465,Full prediction,8.4,5,1,3,38.9,trial-nav-s-465.mp4,paired-nav-s-465.mp4
+Nav,B2,C2,127,Geometry only,9.3,5,0,1,15.6,trial-nav-b2-127.mp4,paired-nav-b2-127.mp4
+Nav,B2,C2,127,No body input,9.3,5,1,1,4.5,trial-nav-b2-127.mp4,paired-nav-b2-127.mp4
+Nav,B2,C2,127,Full prediction,9.3,5,1,1,4.5,trial-nav-b2-127.mp4,paired-nav-b2-127.mp4
+Nav,B2,C2,157,Geometry only,8.5,5,1,3,11.5,trial-nav-b2-157.mp4,paired-nav-b2-157.mp4
+Nav,B2,C2,157,No body input,8.5,5,1,3,22.0,trial-nav-b2-157.mp4,paired-nav-b2-157.mp4
+Nav,B2,C2,157,Full prediction,8.5,5,1,3,12.2,trial-nav-b2-157.mp4,paired-nav-b2-157.mp4
+Nav2,A,B1,149,Geometry only,21.5,5,1,3,31.0,trial-nav2-s-149.mp4,paired-nav2-s-149.mp4
+Nav2,A,B1,149,No body input,13.4,5,1,4,38.6,trial-nav2-s-149.mp4,paired-nav2-s-149.mp4
+Nav2,A,B1,149,Full prediction,13.4,5,1,4,36.1,trial-nav2-s-149.mp4,paired-nav2-s-149.mp4
+Nav2,A,B1,198,Geometry only,24.9,5,1,3,11.2,trial-nav2-s-198.mp4,paired-nav2-s-198.mp4
+Nav2,A,B1,198,No body input,24.9,4,0,3,12.4,trial-nav2-s-198.mp4,paired-nav2-s-198.mp4
+Nav2,A,B1,198,Full prediction,24.9,5,1,3,11.5,trial-nav2-s-198.mp4,paired-nav2-s-198.mp4
+Nav2,C1,G,497,Geometry only,28.1,5,1,3,50.7,trial-nav2-s-497.mp4,paired-nav2-s-497.mp4
+Nav2,C1,G,497,No body input,28.1,5,1,3,35.4,trial-nav2-s-497.mp4,paired-nav2-s-497.mp4
+Nav2,C1,G,497,Full prediction,28.1,5,1,3,40.2,trial-nav2-s-497.mp4,paired-nav2-s-497.mp4
+Nav2,B2,C2,47,Geometry only,13.7,5,1,2,18.0,trial-nav2-b2-47.mp4,paired-nav2-b2-47.mp4
+Nav2,B2,C2,47,No body input,13.7,5,1,2,18.0,trial-nav2-b2-47.mp4,paired-nav2-b2-47.mp4
+Nav2,B2,C2,47,Full prediction,13.7,5,1,2,18.0,trial-nav2-b2-47.mp4,paired-nav2-b2-47.mp4
+Nav3,A,B1,281,Geometry only,2.9,5,1,3,21.1,trial-nav3-s-281.mp4,paired-nav3-s-281.mp4
+Nav3,A,B1,281,No body input,5.4,5,1,3,21.7,trial-nav3-s-281.mp4,paired-nav3-s-281.mp4
+Nav3,A,B1,281,Full prediction,5.4,5,1,3,21.7,trial-nav3-s-281.mp4,paired-nav3-s-281.mp4
+Nav3,C1,G,445,Geometry only,9.0,5,1,3,38.7,trial-nav3-s-445.mp4,paired-nav3-s-445.mp4
+Nav3,C1,G,445,No body input,17.7,5,1,2,42.3,trial-nav3-s-445.mp4,paired-nav3-s-445.mp4
+Nav3,C1,G,445,Full prediction,9.5,5,1,3,20.5,trial-nav3-s-445.mp4,paired-nav3-s-445.mp4
+Nav3,C1,G,477,Geometry only,14.2,5,1,4,15.7,trial-nav3-s-477.mp4,paired-nav3-s-477.mp4
+Nav3,C1,G,477,No body input,13.5,4,0,3,63.8,trial-nav3-s-477.mp4,paired-nav3-s-477.mp4
+Nav3,C1,G,477,Full prediction,14.2,5,1,4,15.7,trial-nav3-s-477.mp4,paired-nav3-s-477.mp4
+Nav3,B2,C2,124,Geometry only,21.5,5,1,2,10.8,trial-nav3-b2-124.mp4,paired-nav3-b2-124.mp4
+Nav3,B2,C2,124,No body input,21.5,5,1,2,3.5,trial-nav3-b2-124.mp4,paired-nav3-b2-124.mp4
+Nav3,B2,C2,124,Full prediction,21.5,5,1,2,6.5,trial-nav3-b2-124.mp4,paired-nav3-b2-124.mp4

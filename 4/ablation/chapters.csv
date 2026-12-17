@@ -1,0 +1,22 @@
+course,from,to,terrain,video,seconds,start_in_full_run_s,split_in_video_s,matched_trials,replay_in_video_s
+Nav,S,A,Start platform,nav-s-a.mp4,57.36,0.0,6.22,,
+Nav,A,B1,Uphill ramp,nav-a-b1.mp4,54.04,54.92,45.62,303,
+Nav,B1,C1,Twin beams,nav-b1-c1.mp4,51.72,101.24,6.6,,
+Nav,C1,G,Stairs via D1,nav-c1-g.mp4,38.0,150.12,9.26,465,
+Nav,B2,C2,Stepping stones,nav-b2-c2.mp4,78.96,0.0,51.84,127 | 157,8.08 | 28.36
+Nav,C2,D2,Approach posts,nav-c2-d2.mp4,20.68,76.52,1.4,,
+Nav,D2,G,Goal platform,nav-d2-g.mp4,21.96,94.76,1.62,,
+Nav2,S,A,Start platform,nav2-s-a.mp4,53.12,0.0,6.22,,21.44
+Nav2,A,B1,Uphill ramp,nav2-a-b1.mp4,60.72,50.68,20.38,149 | 198,
+Nav2,B1,C1,Twin to single beam,nav2-b1-c1.mp4,52.96,107.72,2.64,,
+Nav2,C1,G,Stairs via D1,nav2-c1-g.mp4,36.56,158.24,19.68,497,
+Nav2,B2,C2,Stepping stones,nav2-b2-c2.mp4,72.2,0.0,32.0,47,8.72 | 35.8
+Nav2,C2,D2,Approach posts,nav2-c2-d2.mp4,15.56,69.76,1.4,,
+Nav2,D2,G,Goal platform,nav2-d2-g.mp4,19.52,81.8,1.44,,
+Nav3,S,A,Start platform,nav3-s-a.mp4,52.24,0.0,6.22,,21.44
+Nav3,A,B1,Uphill ramp,nav3-a-b1.mp4,58.64,49.8,52.8,281,
+Nav3,B1,C1,Twin to single beam,nav3-b1-c1.mp4,45.6,104.12,1.36,,
+Nav3,C1,G,Stairs via D1,nav3-c1-g.mp4,45.0,147.28,26.02,445 | 477,
+Nav3,B2,C2,Stepping stones,nav3-b2-c2.mp4,55.2,0.0,47.58,124,8.84 | 20.64
+Nav3,C2,D2,Approach posts,nav3-c2-d2.mp4,24.92,52.76,2.6,,
+Nav3,D2,G,Goal platform,nav3-d2-g.mp4,23.28,75.24,1.44,,

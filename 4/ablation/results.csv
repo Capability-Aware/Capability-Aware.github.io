@@ -1,0 +1,13 @@
+﻿test,method,metric1,value1,metric2,value2,metric3,value3,metric4,value4
+H1. Placement,Geometry only,Target load,11/12,First placement qualified,12/12,Five-step pass,11/12,"First error, mm (n)",14.1 (12)
+H1. Placement,No body state in predictor,Target load,12/12,First placement qualified,12/12,Five-step pass,10/12,"First error, mm (n)",14.4 (12)
+H1. Placement,Full prediction,Target load,12/12,First placement qualified,12/12,Five-step pass,12/12,"First error, mm (n)",13.7 (12)
+H2. Withdrawal,No footprints,Stable reload,0/3,Online release,0/3,Next leg,0/3,10 s pass,0/3
+H2. Withdrawal,Position only,Stable reload,3/3,Online release,3/3,Next leg,3/3,10 s pass,3/3
+H2. Withdrawal,Load-bearing memory,Stable reload,3/3,Online release,3/3,Next leg,3/3,10 s pass,3/3
+H2. Backward return,No footprints,Reached B2,0/3,"Nav, m",0.641,"Nav2, m",0.751,"Nav3, m",0.399
+H2. Backward return,Position only,Reached B2,0/3,"Nav, m",1.582,"Nav2, m",0.160,"Nav3, m",1.550
+H2. Backward return,Load-bearing memory,Reached B2,3/3,"Nav, m",2.956,"Nav2, m",2.893,"Nav3, m",2.998
+H3. Feedback,Feedback off,Yielding,0/2,Near-rigid,2/2,"Nav2 load, ms",12,"Nav3 load, ms",1340
+H3. Feedback,Step-end feedback,Yielding,0/2,Near-rigid,2/2,"Nav2 load, ms",12,"Nav3 load, ms",3870
+H3. Feedback,Online feedback,Yielding,2/2,Near-rigid,2/2,"Nav2 load, ms",0,"Nav3 load, ms",8

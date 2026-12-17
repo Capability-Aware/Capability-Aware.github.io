@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>When the Ground Gives Way | Capability Aware</title>
-  <meta name="description" content="A quadruped plans where to step, withdraws a foot when support fails, and continues toward the same goal. Explore eight MuJoCo runs and eight close-ups.">
+  <meta name="description" content="A quadruped plans where to step, withdraws a foot when support fails, and continues toward the same goal. Explore eight MuJoCo runs and compare prediction, memory and feedback in matched trials.">
   <link rel="stylesheet" href="../assets/site.css?v=paper-layout-v1">
   <link rel="stylesheet" href="paper.css?v=terrain-grid3">
   <script defer src="../assets/site.js?v=autoplay-v1"></script>
   <script defer src="players.js?v=3"></script>
+  <link rel="stylesheet" href="ablation/gallery.css">
+  <script defer src="ablation/catalog.js"></script>
+  <script defer src="ablation/gallery.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +31,7 @@
       <a class="button" href="#abstract">Abstract</a>
       <a class="button" href="#method">Method</a>
       <a class="button" href="#results">Results</a>
+      <a class="button" href="#ablation">Ablations</a>
     </nav>
   </header>
   <figure class="wide">
@@ -49,7 +53,7 @@
     <h2>Abstract</h2>
     <p>Foothold planning and control enable legged robots to place their feet accurately on geometrically complex terrain. Yet a foothold that appears traversable may sink or slide only when the robot transfers weight onto it. How can the robot withdraw the affected foot while maintaining balance and continue toward its original goal?</p>
     <p>We present a closed-loop planner that uses predicted foot placement and body motion to choose which leg moves next and where, considering whether the other legs can follow. For each candidate command, the models use terrain geometry from depth images, current body state, and recent motion and contact history. They also predict whether the foot will bear weight. A foothold-tracking controller with fixed parameters executes the selected commands. If contact feedback reveals sinking or loss of support, the planner interrupts the step and evaluates withdrawal to positions where that foot previously bore weight. After withdrawal, it confirms that the foot supports the robot again and plans subsequent steps toward the original goal.</p>
-    <p>We evaluate two navigation tasks in simulation on a randomized mixed-terrain layout that was not used to train the controller or the outcome predictors. The first tests route and foothold selection across irregular supports, beam transitions, and nonuniform stairs; the second tests recovery and continued navigation after a foothold gives way. The robot reached the same goal in both tasks. Planned comparisons will test whether body-motion prediction improves subsequent stepping, past loading information improves recovery beyond contact positions alone, and earlier replanning triggered by prediction errors improves navigation.</p>
+    <p>We evaluate two navigation tasks in simulation on a randomized mixed-terrain layout that was not used to train the controller or the outcome predictors. The first tests route and foothold selection across irregular supports, beam transitions, and nonuniform stairs; the second tests recovery and continued navigation after a foothold gives way. The robot reached the same goal in both tasks. In separate <a href="#ablation">paired comparisons</a> on three development courses, we test how predicting motion affects subsequent steps, which past contacts help the robot retreat, and when to act on a loss of support.</p>
   </section>
   <section class="method" id="method">
     <div class="paper-section">
@@ -185,6 +189,60 @@
       </div>
     </section>
     <a class="button" href="demo/">Explore maps and contact close-ups →</a>
+  </section>
+  <section id="ablation" aria-labelledby="ablation-title">
+    <h2 id="ablation-title">Ablation result</h2>
+    <p class="ab-intro">Which footholds can the robot reach, which can it trust again, and when should it change course?
+      The paired trials vary one planning component at a time in MuJoCo. All comparisons use the same low-level locomotion policy
+      with fixed weights, the same safety checks and a 500 Hz physics simulation.</p>
+    <nav class="ab-nav" aria-label="Ablation experiments">
+      <a href="#prediction">H1 &nbsp; Foothold prediction</a>
+      <a href="#memory">H2 &nbsp; Support memory</a>
+      <a href="#feedback">H3 &nbsp; Execution feedback</a>
+      <a href="ablation/study.pdf" target="_blank" rel="noopener">Study report (PDF) ↗</a>
+    </nav>
+    <noscript><p>Please enable JavaScript for the interactive videos. The report and tables are also available as downloads.</p></noscript>
+    <section class="ab-panel" id="prediction" aria-labelledby="prediction-title">
+      <header><h3 id="prediction-title"><span>H1</span>Foothold prediction</h3>
+        <div class="ab-title" aria-live="polite"></div>
+        <a href="ablation/H1_windows.png" target="_blank" rel="noopener">Results figure ↗</a>
+      </header>
+      <div class="ab-stage"></div>
+      <div class="ab-trials"></div>
+    </section>
+    <details class="ab-panel ab-index">
+      <summary>All 12 matched prediction trials</summary>
+      <div id="ab-directory"></div>
+    </details>
+    <section class="ab-panel" id="memory" aria-labelledby="memory-title">
+      <header><h3 id="memory-title"><span>H2</span>Support memory</h3>
+        <div class="ab-title" aria-live="polite"></div>
+        <a href="ablation/H2_return.png" target="_blank" rel="noopener">Results figure ↗</a>
+      </header>
+      <div class="ab-stage"></div>
+    </section>
+    <section class="ab-panel" id="feedback" aria-labelledby="feedback-title">
+      <header><h3 id="feedback-title"><span>H3</span>Execution feedback</h3>
+        <div class="ab-title" aria-live="polite"></div>
+        <a href="ablation/H3_timing.png" target="_blank" rel="noopener">Results figure ↗</a>
+      </header>
+      <div class="ab-stage"></div>
+    </section>
+    <div class="ab-notes">
+      <div><h3>Reading the comparisons</h3>
+        <p>The three views share a clock. H0, H1 and H2 on the maps identify test surfaces. The inset replays contact at 0.1× while the main view continues at normal speed. FL and FR identify the front feet, RL and RR the rear feet, left and right respectively.</p>
+        <p>A safety stop ends scoring. “PD hold” means that the robot keeps the last joint targets while physics continues. “Last frame” marks the end of that recording. The other views continue on the same clock.</p>
+        <p>“Q” marks a qualified placement. The foot must land within 32 mm, sustain a load and complete the step. “SDK target limit” marks a safety stop when a joint command changes too far in one update.</p>
+      </div>
+      <div><h3>Scope of the evidence</h3>
+        <p>These are paired tests on three development courses. We tuned the full system on these courses. The recorded outcomes describe the selected trials and do not measure performance on unseen terrain.</p>
+        <div class="ab-links"><a href="ablation/study.pdf">Methods and results (PDF)</a>
+          <a href="ablation/results.csv" download>Results (CSV)</a>
+          <a href="ablation/chapters.csv" download>Chapters (CSV)</a>
+          <a href="ablation/five-step.csv" download>Five-step trials (CSV)</a>
+          <a href="ablation/recordings.csv" download>Video index (CSV)</a></div>
+      </div>
+    </div>
   </section>
   <nav class="paper-back"><a href="../">← All research projects</a></nav>
 </main>
