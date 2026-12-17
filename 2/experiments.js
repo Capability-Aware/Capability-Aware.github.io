@@ -85,9 +85,11 @@
       player.play().catch(() => { player.controls = true; });
     }));
     function highlight() {
-      const current = buttons.filter(b => player.currentTime >= Number(b.dataset.time)).pop();
+      const onCover = block.closest('#applications') && block.querySelector('.cb-poster > button');
+      const current = onCover ? null : buttons.filter(b => player.currentTime >= Number(b.dataset.time)).pop();
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b === current)));
     }
+    player.addEventListener('play', highlight);
     player.addEventListener('timeupdate', highlight);
     highlight();
   });

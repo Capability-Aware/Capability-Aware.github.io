@@ -15,7 +15,17 @@
 #capabilities .x-panel { margin-top:20px; padding:0; border:0 }
 #capabilities :is(.x-panel,.x-demo,.task-clip,#application-title) { scroll-margin-top:78px }
 #capabilities .x-label { color:var(--x-sea); font-weight:650; padding-right:10px; margin-right:7px; border-right:1px solid #bbd1d9 }
-#applications .x-label { color:#945321 }
+#applications .x-watch { max-width:960px; margin:0 auto 28px }
+#applications .x-cues { justify-content:center }
+#applications .cb-poster > button::before { left:50%; bottom:50%; transform:translate(-50%,50%) }
+#applications .cb-poster > button::after { left:calc(50% - 4px); bottom:calc(50% - 8px) }
+#applications .x-watch .cb-poster > button::before { height:54px; width:54px }
+#applications .task-clip .cb-poster > button::before { bottom:12%; }
+#applications .task-clip .cb-poster > button::after { bottom:calc(12% - 8px); }
+@media (max-width:600px) {
+  #applications .x-cues:not([hidden]) { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px }
+  #applications .x-cues button { font-size:clamp(11px,3.1vw,14px); padding:8px 1px }
+}
 #capabilities .task-pair { margin-top:0 }
 #capabilities .task-copy p { font-size:15px; margin-top:4px }
 #capabilities .x-more { margin-top:18px; padding-top:12px }

@@ -169,116 +169,136 @@
   <h3 id="skills-title">Simulation gallery</h3>
   <nav class="x-nav" aria-label="Simulation tasks"><a id="tab-applications" href="#applications">Application scenarios</a><a id="tab-terrain" href="#terrain">Foot placement</a><a id="tab-posture" href="#posture">Standing pose</a><a id="tab-combined" href="#combined">Walking with pose</a><a id="tab-limits" href="#limits">Walking limits</a></nav>
   <section class="x-panel" id="applications" aria-label="Application scenarios">
-    <p class="x-summary"><span class="x-label" id="application-title">Prescribed motion</span> These ten scenes illustrate possible uses. The student has yet to perform these tasks.</p>
+    <p class="x-summary" id="application-title"><span class="x-label">66-second overview</span> All ten simulations share one application-specific leg policy with planned footholds and body poses. The last four tasks add a separate arm and gripper controller.</p>
+    <div class="x-watch">
+        <video controls playsinline muted loop preload="none" width="1920" height="1080"
+          poster="../assets/videos/paper2/applications/highlights.jpg?v=physics-17" aria-label="Ten simulated factory tasks in 66 seconds" aria-describedby="application-title">
+          <source src="../assets/videos/paper2/applications/highlights.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/highlights.mp4?v=physics-17">Open MP4</a>
+        </video>
+        <div class="x-cues" role="group" aria-label="Jump to a task in the overview" hidden>
+          <button type="button" data-time="0">Long load</button>
+          <button type="button" data-time="6">Gauge</button>
+          <button type="button" data-time="11">Tray</button>
+          <button type="button" data-time="18">Pipe</button>
+          <button type="button" data-time="26">Belt</button>
+          <button type="button" data-time="32">Weld</button>
+          <button type="button" data-time="37">Pick</button>
+          <button type="button" data-time="44">Lift</button>
+          <button type="button" data-time="53">Buttons</button>
+          <button type="button" data-time="58">Cabinet</button>
+        </div>
+    </div>
+    <p class="x-summary"><span class="x-label">Full trials</span> Each task starts separately and plays at normal speed.</p>
     <div class="task-pair">
       <article class="task-clip" id="application-carrier">
         <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/carrier.jpg?v=light-6" aria-labelledby="task-carrier" aria-describedby="task-carrier-desc">
-          <source src="../assets/videos/paper2/applications/carrier.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/carrier.mp4?v=light-6">Open MP4</a>
+          poster="../assets/videos/paper2/applications/carrier.jpg?v=physics-17" aria-labelledby="task-carrier" aria-describedby="task-carrier-desc">
+          <source src="../assets/videos/paper2/applications/carrier.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/carrier.mp4?v=physics-17">Open MP4</a>
         </video>
         <div class="task-copy">
           <h4 id="task-carrier">Carrying a beam through a doorway</h4>
-          <p id="task-carrier-desc">A 20° roll clears the reel and the boxes.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-pipe">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/pipe.jpg?v=light-6" aria-labelledby="task-pipe" aria-describedby="task-pipe-desc">
-          <source src="../assets/videos/paper2/applications/pipe.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/pipe.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-pipe">Crossing a trench under a pipe</h4>
-          <p id="task-pipe-desc">Lower from 60 to 40 cm while stepping on staggered planks.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-conveyor">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/conveyor.jpg?v=light-6" aria-labelledby="task-conveyor" aria-describedby="task-conveyor-desc">
-          <source src="../assets/videos/paper2/applications/conveyor.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/conveyor.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-conveyor">Inspecting a conveyor splice</h4>
-          <p id="task-conveyor-desc">Pitch forward 18° to inspect the belt from below, then back out.</p>
+          <p id="task-carrier-desc">The robot rolls 20° to clear a reel on one side and boxes on the other.</p>
         </div>
       </article>
       <article class="task-clip" id="application-meter">
         <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/meter.jpg?v=light-6" aria-labelledby="task-meter" aria-describedby="task-meter-desc">
-          <source src="../assets/videos/paper2/applications/meter.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/meter.mp4?v=light-6">Open MP4</a>
+          poster="../assets/videos/paper2/applications/meter.jpg?v=physics-17" aria-labelledby="task-meter" aria-describedby="task-meter-desc">
+          <source src="../assets/videos/paper2/applications/meter.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/meter.mp4?v=physics-17">Open MP4</a>
         </video>
         <div class="task-copy">
-          <h4 id="task-meter">Viewing a recessed gauge</h4>
-          <p id="task-meter-desc">Lean sideways to see the dial through a small opening.</p>
-        </div>
-      </article>
-      <article class="task-clip" id="application-scan">
-        <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/scan.jpg?v=light-6" aria-labelledby="task-scan" aria-describedby="task-scan-desc">
-          <source src="../assets/videos/paper2/applications/scan.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/scan.mp4?v=light-6">Open MP4</a>
-        </video>
-        <div class="task-copy">
-          <h4 id="task-scan">Following a sloped weld</h4>
-          <p id="task-scan-desc">Lower and roll to keep the 2.24 m weld in view.</p>
+          <h4 id="task-meter">Looking through a narrow window</h4>
+          <p id="task-meter-desc">An 18° lean brings the dial and needle into the camera view.</p>
         </div>
       </article>
       <article class="task-clip" id="application-level">
         <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/level.jpg?v=light-6" aria-labelledby="task-level" aria-describedby="task-level-desc">
-          <source src="../assets/videos/paper2/applications/level.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/level.mp4?v=light-6">Open MP4</a>
+          poster="../assets/videos/paper2/applications/level.jpg?v=physics-17" aria-labelledby="task-level" aria-describedby="task-level-desc">
+          <source src="../assets/videos/paper2/applications/level.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/level.mp4?v=physics-17">Open MP4</a>
         </video>
         <div class="task-copy">
-          <h4 id="task-level">Keeping a ball centered on uneven posts</h4>
-          <p id="task-level-desc">Adjusting pitch cuts peak ball drift from 238 to 11.5 mm.</p>
+          <h4 id="task-level">Balancing a ball on uneven posts</h4>
+          <p id="task-level-desc">The ball stays within 56 mm of the tray center as the robot crosses two rows of different heights.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-pipe">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/pipe.jpg?v=physics-17" aria-labelledby="task-pipe" aria-describedby="task-pipe-desc">
+          <source src="../assets/videos/paper2/applications/pipe.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/pipe.mp4?v=physics-17">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-pipe">Walking under a low pipe</h4>
+          <p id="task-pipe-desc">The robot lowers its body from 60 to 40 cm while stepping on staggered planks.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-conveyor">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/conveyor.jpg?v=physics-17" aria-labelledby="task-conveyor" aria-describedby="task-conveyor-desc">
+          <source src="../assets/videos/paper2/applications/conveyor.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/conveyor.mp4?v=physics-17">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-conveyor">Looking under a conveyor</h4>
+          <p id="task-conveyor-desc">The robot pitches forward 18° to view the belt splice, then backs out.</p>
+        </div>
+      </article>
+      <article class="task-clip" id="application-scan">
+        <video controls playsinline muted loop preload="none" width="1280" height="720"
+          poster="../assets/videos/paper2/applications/scan.jpg?v=physics-17" aria-labelledby="task-scan" aria-describedby="task-scan-desc">
+          <source src="../assets/videos/paper2/applications/scan.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/scan.mp4?v=physics-17">Open MP4</a>
+        </video>
+        <div class="task-copy">
+          <h4 id="task-scan">Following a sloped weld</h4>
+          <p id="task-scan-desc">The robot changes height and rolls to both sides to bring 19 points along the weld into view.</p>
         </div>
       </article>
       <article class="task-clip" id="application-reach">
         <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/reach.jpg?v=light-6" aria-labelledby="task-reach" aria-describedby="task-reach-desc">
-          <source src="../assets/videos/paper2/applications/reach.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/reach.mp4?v=light-6">Open MP4</a>
+          poster="../assets/videos/paper2/applications/reach.jpg?v=physics-17" aria-labelledby="task-reach" aria-describedby="task-reach-desc">
+          <source src="../assets/videos/paper2/applications/reach.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/reach.mp4?v=physics-17">Open MP4</a>
         </video>
         <div class="task-copy">
-          <h4 id="task-reach">Reaching into a deep shelf</h4>
-          <p id="task-reach-desc">Lean 20° to reach the filter with all four feet planted.</p>
+          <h4 id="task-reach">Retrieving a canister</h4>
+          <p id="task-reach-desc">A 20° lean lets the gripper lift the canister over the shelf lip and place it in the bin.</p>
         </div>
       </article>
       <article class="task-clip" id="application-transfer">
         <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/transfer.jpg?v=light-6" aria-labelledby="task-transfer" aria-describedby="task-transfer-desc">
-          <source src="../assets/videos/paper2/applications/transfer.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/transfer.mp4?v=light-6">Open MP4</a>
+          poster="../assets/videos/paper2/applications/transfer.jpg?v=physics-17" aria-labelledby="task-transfer" aria-describedby="task-transfer-desc">
+          <source src="../assets/videos/paper2/applications/transfer.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/transfer.mp4?v=physics-17">Open MP4</a>
         </video>
         <div class="task-copy">
-          <h4 id="task-transfer">Reaching two shelf heights</h4>
-          <p id="task-transfer-desc">Reach both 26 and 139 cm without taking a step.</p>
+          <h4 id="task-transfer">Moving a part between shelves</h4>
+          <p id="task-transfer-desc">The robot rises from 40 to 60 cm to place the part in the upper slot.</p>
         </div>
       </article>
       <article class="task-clip" id="application-button">
         <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/button.jpg?v=light-6" aria-labelledby="task-button" aria-describedby="task-button-desc">
-          <source src="../assets/videos/paper2/applications/button.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/button.mp4?v=light-6">Open MP4</a>
+          poster="../assets/videos/paper2/applications/button.jpg?v=physics-17" aria-labelledby="task-button" aria-describedby="task-button-desc">
+          <source src="../assets/videos/paper2/applications/button.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/button.mp4?v=physics-17">Open MP4</a>
         </video>
         <div class="task-copy">
-          <h4 id="task-button">Reaching two recessed buttons</h4>
-          <p id="task-button-desc">Change height and tilt to press each button by 12 mm.</p>
+          <h4 id="task-button">Pressing two recessed buttons</h4>
+          <p id="task-button-desc">The robot changes height and tilt to press and release both buttons.</p>
         </div>
       </article>
       <article class="task-clip" id="application-service">
         <video controls playsinline muted loop preload="none" width="1280" height="720"
-          poster="../assets/videos/paper2/applications/service.jpg?v=light-6" aria-labelledby="task-service" aria-describedby="task-service-desc">
-          <source src="../assets/videos/paper2/applications/service.mp4?v=light-6" type="video/mp4">
-          <a href="../assets/videos/paper2/applications/service.mp4?v=light-6">Open MP4</a>
+          poster="../assets/videos/paper2/applications/service.jpg?v=physics-17" aria-labelledby="task-service" aria-describedby="task-service-desc">
+          <source src="../assets/videos/paper2/applications/service.mp4?v=physics-17" type="video/mp4">
+          <a href="../assets/videos/paper2/applications/service.mp4?v=physics-17">Open MP4</a>
         </video>
         <div class="task-copy">
-          <h4 id="task-service">Accessing a cabinet from a narrow ledge</h4>
-          <p id="task-service-desc">Follow the drawer for 17 cm, then crouch to reach the lower handle.</p>
+          <h4 id="task-service">Opening a cabinet on a narrow ledge</h4>
+          <p id="task-service-desc">The robot pulls the drawer out 18.6 cm, pushes it back and crouches to open the door.</p>
         </div>
       </article>
     </div>
