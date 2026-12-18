@@ -390,6 +390,7 @@ function player(id,items,initial){
   update();
   if(!video.paused)raf=requestAnimationFrame(animate);
  }
+ video.controls=false; // The custom controls are now available.
  const loading=find('.loading');
  const updateBuffer=()=>{loading.hidden=video.paused||video.ended||video.error||video.readyState>=3};
  for(const e of ['waiting','playing','canplay','pause','ended','emptied','error']){

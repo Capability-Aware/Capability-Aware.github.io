@@ -6,6 +6,9 @@
 .research-subtitle { max-width: 860px; margin: 16px auto 0; font-size: clamp(20px,2.45vw,31px); font-weight: 450; color: #505d67; line-height: 1.32; letter-spacing: -.018em; }
 .buttons { gap: 10px; margin-top: 30px; }
 .button { padding: 9px 19px; gap: 8px; }
+.paper-resources .unavailable { color: #555f67; background: #edf0f2; }
+.paper-resources small { color: #5c6770; }
+.paper-sections { margin-top: 13px; }
 .wide { width: min(1120px,92%); margin: 0 auto; }
 .wide img, video { display: block; width: 100%; height: auto; }
 .wide video { background: #15202a; border-radius: 8px; }
@@ -69,10 +72,11 @@ figcaption { margin: 16px auto 0; max-width: 740px; color: var(--muted); font-si
   .menu { left: 50%; transform: translateX(-55%); }
 }
 @media (max-width: 520px) {
-  .buttons { display: grid; grid-template-columns: repeat(3,auto); justify-content: center; gap: 8px; }
-  .buttons a:first-child { grid-column: 1/-1; justify-self: center; }
   .research-subtitle { font-size: 19px; }
-  .buttons a { padding-inline: 11px; }
+  .buttons { gap: 6px; }
+  .paper-resources .button { flex-direction: column; gap: 0; padding: 5px 12px; }
+  .paper-sections { margin: 12px -9px 0; gap: 4px; }
+  .paper-sections .button { font-size: clamp(11px, 3.1vw, 13px); padding: 9px clamp(4px, 6vw - 15px, 13px); }
 }
 
 #comparison {
