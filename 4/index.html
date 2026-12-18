@@ -7,7 +7,7 @@
   <title>When the Ground Gives Way | Capability Aware</title>
   <meta name="description" content="A quadruped plans where to step, withdraws a foot when support fails, and continues toward the same goal. Explore eight MuJoCo runs and compare prediction, memory and feedback in matched trials.">
   <link rel="stylesheet" href="../assets/site.css?v=paper-layout-v1">
-  <link rel="stylesheet" href="paper.css?v=terrain-grid3">
+  <link rel="stylesheet" href="paper.css?v=comparison1">
   <script defer src="../assets/site.js?v=autoplay-v1"></script>
   <script defer src="players.js?v=3"></script>
   <link rel="stylesheet" href="ablation/gallery.css">
@@ -32,6 +32,7 @@
       <a class="button" href="#method">Method</a>
       <a class="button" href="#results">Results</a>
       <a class="button" href="#ablation">Ablations</a>
+      <a class="button" href="#comparison" lang="zh-CN">对比实验</a>
     </nav>
   </header>
   <figure class="wide">
@@ -243,6 +244,11 @@
           <a href="ablation/recordings.csv" download>Video index (CSV)</a></div>
       </div>
     </div>
+  </section>
+  <section id="comparison" aria-labelledby="comparison-title" lang="zh-CN">
+    <h2 id="comparison-title">对比实验</h2>
+    <iframe id="comparison-frame" src="comparison/" title="系统级导航与落脚选择对比实验" loading="lazy" allowfullscreen></iframe>
+    <noscript><a href="comparison/tables.pdf">查看两张主表（PDF）</a></noscript>
   </section>
   <nav class="paper-back"><a href="../">← All research projects</a></nav>
 </main>

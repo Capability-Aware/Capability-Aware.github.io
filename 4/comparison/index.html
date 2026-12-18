@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>对比实验 · 多地形导航</title>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="compare.css">
+<script src="data/catalog.js" defer></script>
+<script src="data/tables.js" defer></script>
+<script src="compare.js" defer></script>
+<script src="embed.js" defer></script>
+</head>
+<body>
+<header class="mast" id="top"><div class="wrap">
+  <a class="brand" href="#top">
+    <svg width="46" height="44" viewBox="0 0 46 44" fill="none" aria-hidden="true">
+      <rect x="1" y="25" width="15" height="15" rx="3" fill="#bcd5e4"/><rect x="17" y="12" width="13" height="13" rx="3" fill="#83b8bd"/><rect x="32" y="3" width="13" height="13" rx="3" fill="#c6d9e5"/>
+      <path d="M8.5 32.5C15 32.5 17 18.5 23.5 18.5S31 9.5 38.5 9.5" stroke="#105882" stroke-width="3"/><circle cx="8.5" cy="32.5" r="3.6" fill="#105882"/><circle cx="38.5" cy="9.5" r="3.6" fill="#105882"/>
+    </svg>
+    <div><h1>对比实验</h1><small>多地形导航　/　MuJoCo　/　500 Hz</small></div>
+  </a>
+  <nav aria-label="实验导航">
+    <a href="#table-I">Table I　系统导航</a><a href="#table-II">Table II　落脚选择</a>
+    <a href="#sink">隐藏沉陷</a><a href="#memory">承重记忆</a><a href="#geometry">连续路段</a><a href="#index">视频索引</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<div class="printonly printtitle">多地形导航对比实验<span>MuJoCo　 /　 500 Hz</span></div>
+<section id="table-I" aria-labelledby="titleI">
+  <div class="head">
+    <h2 id="titleI"><b>Table I</b>系统级导航能力对比</h2>
+    <p class="subhead">支撑区域受限时，显式逐脚规划能否帮助机器人持续通行？</p>
+    <a href="data/Table_I.csv" download>下载表格 ↓</a>
+  </div>
+  <div class="paper">
+    <div class="scroll"><table id="systemTable" aria-labelledby="titleI"></table></div>
+    <div class="interpret">
+      <p>FDM 和 TGI 在早期推进更远。Ours 通过 7 个路段，另外两次绕过了 C2 判定区，最终仍到达 G。</p>
+      <div class="links"><button data-key="nav2_B2_B2_C2">Nav2 绕过 C2</button><button data-key="nav3_B2_B2_C2">Nav3 绕过 C2</button></div>
+    </div>
+    <p class="fine">早期推进为 9 段的净推进距离中位数，取第 8 秒或更早的计分终点。整图与路段共用部分轨迹，分开统计。横线表示未测。</p>
+    <p class="printonly">整图要求四足在 G 稳定承重 0.50 秒。路段要求机身在目标半径 0.50 米内连续停留 0.20 秒。FDM 和 TGI 均为同机型适配，各系统的控制器与输入有差异。本表比较系统表现，无法单独估算逐脚规划的贡献。</p>
+  </div>
+</section>
+<section id="table-II" aria-labelledby="titleII">
+  <div class="head">
+    <h2 id="titleII"><b>Table II</b>落脚选择与后续运动连续性</h2>
+    <p class="subhead">首步成功承重，是否足以保证后续连续运动？</p>
+    <a href="data/Table_II.csv" download>下载表格 ↓</a>
+  </div>
+  <div class="paper">
+    <div class="scroll"><table id="placementTable" aria-labelledby="titleII"></table></div>
+    <div class="interpret">
+      <p>TACOS 首步成功承重的 11 组中，有 6 组未通过连续运动检验。其中 3 组前五步均合格，但在接管后 5 秒内停机。</p>
+      <div class="links">
+        <button data-key="P_nav2_S_149">#149 定位丢失</button>
+        <button data-key="P_nav2_S_198">#198 指令保护</button>
+        <button data-key="P_nav3_S_445">#445 倾角越限</button>
+      </div>
+    </div>
+    <p class="fine">首触误差为首步落脚的三维误差均值，两组相差 1.35 mm。12 组配对取自完整方法的成功记录，允许同腿连续动作，结果仅适用于这些状态。</p>
+    <p class="printonly">TACOS RGB 使用作者视觉权重并适配局部落脚选择。五步均合格后停机的三例分别涉及定位丢失、关节指令保护和倾角越限。首步承重不足以判断后续连续性，差异还受定位、保护条件与动作顺序影响。</p>
+  </div>
+</section>
+<div class="divider"><h2>补充对照</h2><span>恢复实验与内部消融单独列出，不计入两张主表。</span></div>
+<section id="sink"><div class="head"><h2><b>A</b>隐藏沉陷</h2><p class="subhead">承重后下沉与近刚性踏面对照</p></div></section>
+<section id="memory"><div class="head"><h2><b>B</b>承重记忆</h2><p class="subhead">长程回退与短程撤脚 · 内部消融</p></div></section>
+<section id="geometry"><div class="head"><h2><b>C</b>连续路段</h2><p class="subhead">几何规划、预测器去本体输入与完整方法 · 内部消融</p></div></section>
+<div id="index" class="index">
+  <div class="head"><h2>视频索引</h2><p class="subhead">点选成绩或路段，打开对应录像。</p><a href="data/results.csv" download>下载全部明细 ↓</a></div>
+  <details id="matrix"><summary>按地形选择对照</summary>
+    <div class="scroll"><table id="matrixTable" aria-label="按方法和地形选择视频"></table></div>
+    <p>路段与五步分别计分。Nav 使用双梁和规则楼梯，Nav2、Nav3 使用双梁转单梁和非均匀楼梯。长程回退只比较三种记忆设置。</p>
+  </details>
+  <details id="results"><summary>整图到达、触底与有效推进距离</summary>
+    <div class="scroll"><table id="wholeTable" aria-label="整图结果与视频"></table></div>
+    <p>每张图各从 S 和 B2 启动一次。有效推进为站起到计分结束时与 G 距离的净减少量，表中取六局均值。FDM 六次先触底，后续是否摔倒未判定。几何组未做同条件整图试验。</p>
+  </details>
+  <details id="internal"><summary>内部消融视频</summary>
+    <div class="scroll"><table id="internalTable" aria-label="内部消融视频"></table></div>
+    <p>无足迹、仅位置和承重记忆的长程回退通过数依次为 0/3、0/3、3/3，短程撤脚的对应成绩为 0/3、3/3、3/3。</p>
+  </details>
+</div>
+<details id="definitions" class="index">
+  <summary>方法、判据与回放说明</summary>
+  <dl>
+    <dt>系统级导航</dt><dd>FDM + MPPI、TGI 都是同机型适配，TGI 使用局部目标与理想高程。整图要求机身距 G 中心不超过 0.22 m，四足分别在平台受力超过 1 N 并连续保持 0.50 秒。路段要求连续 0.20 秒处于半径 0.50 m 的目标区域。不同系统还存在控制、感知和目标设置差异，无法将通过率差值单独归因于逐脚规划。</dd>
+    <dt>落脚选择</dt><dd>TACOS RGB 使用作者视觉权重和局部代价适配。首步承重要求唯一目标面、足端距指令不超过 32 mm，且至少 10 N 的承重持续三个 50 Hz 采样。五步按动作完成、有效首触、误差与后续承重判断，最终还需存活至 5 秒或提前到 G。录像左栏的几何组作为内部参照，未计入 Table II。</dd>
+    <dt>承重恢复</dt><dd>Local retry 受 Medeiros 启发，仅在报警后局部重选，未复现主动试探。以指定面首次受力为起点，10 秒内到 G，或存活、完成异足换撑且向 G 净推进才算通过。橙色为回放标记。</dd>
+    <dt>参考方法</dt><dd>整图与路段使用冻结的完整导航系统，五步采用完整预测参考分支，恢复采用在线反馈参考分支。各组沿用原始评测记录。</dd>
+    <dt>视频时钟</dt><dd>31 条外部对照由 50 Hz 姿态记录转为每秒 25 帧，网页视频按原速播放。停机后保持末次有效关节目标延录 4 秒，棕色标记期间不计分。其他栏继续播放时，已结束的栏有末帧标记。31 条内部消融沿用网站版本，恢复视频中的局部慢放不改变主画面速度。物理判据使用原 500 Hz 记录，视频数量不代表独立试验次数。</dd>
+  </dl>
+  <div class="tools"><a href="data/alignment.csv" download>姿态对齐记录 ↓</a><a href="data/observation.csv" download>停机延录记录 ↓</a></div>
+</details>
+</main>
+<footer class="wrap"><span>MuJoCo 仿真</span><a href="tables.pdf" target="_blank" rel="noopener">两张主表 PDF ↗</a><button id="print">打印两张主表</button><a href="#top">回到顶部 ↑</a></footer>
+<template id="card">
+  <div class="body">
+    <div class="movie">
+      <div class="now"><h3></h3><span class="methods"></span></div>
+      <div class="screen">
+        <video muted playsinline preload="none" crossorigin="anonymous" tabindex="0"></video>
+        <span class="loading" role="status" hidden>视频加载中…</span>
+        <div class="warning" role="alert" hidden>无法读取本段视频，请检查网络后重试，或下载 MP4。</div>
+      </div>
+      <div class="transport">
+        <button class="play" aria-label="播放或暂停">播放</button>
+        <output class="time"></output>
+        <input type="range" class="seek" aria-label="视频进度" value="0" min="0" step="0.001">
+        <output class="duration"></output>
+        <button class="full">全屏</button>
+      </div>
+      <div class="tray">
+        <div class="kit">
+          <button class="replay">从头播放</button>
+          <select aria-label="整片播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1× 原速</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select>
+          <button class="loop" aria-pressed="false">循环本段</button>
+          <button class="common" aria-pressed="false">循环共同时段</button>
+        </div>
+        <div class="tools">
+          <a class="url" target="_blank" rel="noopener">本段链接 ↗</a>
+          <a class="mp4" target="_blank" rel="noopener">打开 MP4 ↗</a>
+          <a class="save" download>下载 ↓</a>
+        </div>
+      </div>
+      <div class="events"></div>
+      <p class="note"></p>
+      <div class="singles"></div>
+    </div>
+    <aside>
+      <div class="selection"></div>
+      <div class="list"></div>
+      <div class="metrics"></div>
+      <div class="tip"></div>
+    </aside>
+  </div>
+</template>
+</body>
+</html>
