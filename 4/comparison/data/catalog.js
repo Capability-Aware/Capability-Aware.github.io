@@ -3,7 +3,7 @@ window.experiments = [
   "key": "nav_S",
   "group": "whole",
   "map": "Nav",
-  "title": "混合地形    S → G",
+  "title": "Mixed terrain    S → G",
   "tracks": [
    {
     "tag": "fdm_nav_S",
@@ -12,14 +12,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 580,
     "ok": false,
-    "outcome": "11.570 s   ·   左前足触底",
-    "detail": "净推进 +3.755 m",
+    "outcome": "11.570 s   ·   FL floor contact",
+    "detail": "Net progress +3.755 m",
     "value": 3.754539,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 11.57,
     "display": 780,
     "hold": 579,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav_S.mp4"
    },
    {
     "tag": "ours_nav_S",
@@ -28,22 +28,22 @@ window.experiments = [
     "offset": 0.0,
     "frames": 9403,
     "ok": true,
-    "outcome": "188.052 s   ·   稳定到达 G",
-    "detail": "净推进 +11.364 m",
+    "outcome": "188.052 s   ·   Stable at G",
+    "detail": "Net progress +11.364 m",
     "value": 11.364323,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 188.052,
     "display": 9403,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav_S.mp4"
    }
   ],
-  "note": "从趴姿开始，含共同起身 4.2 秒。四足在 G 承重并保持 0.50 秒才算到达。首次触底即停止计分，之后是否摔倒未知。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "Both robots start lying down and take 4.2 s to stand. All four feet must support the robot at G for 0.50 s. Scoring stops at first floor contact, before any subsequent fall. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 4.2,
   "duration": 188.08,
   "common": 11.6,
   "src": "S",
   "dst": "G",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav_S.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav_S.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/nav_S.jpg"
@@ -52,7 +52,7 @@ window.experiments = [
   "key": "nav_S_B1_C1",
   "group": "beams",
   "map": "Nav",
-  "title": "双梁    B1 → C1",
+  "title": "Parallel beams    B1 → C1",
   "tracks": [
    {
     "tag": "fdm_nav_S_B1_C1",
@@ -61,14 +61,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 63,
     "ok": false,
-    "outcome": "1.234 s   ·   右前足触底",
-    "detail": "净推进 +0.545 m",
+    "outcome": "1.234 s   ·   FR floor contact",
+    "detail": "Net progress +0.545 m",
     "value": 0.545264,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 1.234,
     "display": 263,
     "hold": 62,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav_S_B1_C1.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav_S_B1_C1.mp4"
    },
    {
     "tag": "tgi_nav_S_B1_C1",
@@ -77,14 +77,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 36,
     "ok": false,
-    "outcome": "0.692 s   ·   左前足触底",
-    "detail": "净推进 +0.563 m",
+    "outcome": "0.692 s   ·   FL floor contact",
+    "detail": "Net progress +0.563 m",
     "value": 0.563303,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 0.692,
     "display": 236,
     "hold": 35,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/tgi_nav_S_B1_C1.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/tgi_nav_S_B1_C1.mp4"
    },
    {
     "tag": "ours_nav_S",
@@ -93,22 +93,22 @@ window.experiments = [
     "offset": 105.26,
     "frames": 1999,
     "ok": true,
-    "outcome": "39.458 s   ·   通过 C1 门",
-    "detail": "净推进 +2.500 m",
+    "outcome": "39.458 s   ·   Passed C1",
+    "detail": "Net progress +2.500 m",
     "value": 2.500155,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 39.458,
     "display": 1999,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav_S.mp4"
    }
   ],
-  "note": "从同一机体状态接管，原记录 105.26 秒。连续 0.20 秒处于半径 0.50 m 的门内才算通过。TGI 以局部门为目标，其余保持 G。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "All methods start from the same state at 105.26 s in the original run. The body must stay within 0.50 m of the checkpoint for 0.20 s. TGI targets the checkpoint. The other methods target G. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0,
   "duration": 40.0,
   "common": 0.72,
   "src": "B1",
   "dst": "C1",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav_S_B1_C1.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav_S_B1_C1.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/nav_S_B1_C1.jpg"
@@ -117,7 +117,7 @@ window.experiments = [
   "key": "nav_S_C1_G",
   "group": "stairs",
   "map": "Nav",
-  "title": "下楼梯    C1 → G",
+  "title": "Descending stairs    C1 → G",
   "tracks": [
    {
     "tag": "fdm_nav_S_C1_G",
@@ -126,14 +126,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 128,
     "ok": false,
-    "outcome": "2.534 s   ·   右前足触底",
-    "detail": "净推进 +1.110 m",
+    "outcome": "2.534 s   ·   FR floor contact",
+    "detail": "Net progress +1.110 m",
     "value": 1.109555,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 2.534,
     "display": 328,
     "hold": 127,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav_S_C1_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav_S_C1_G.mp4"
    },
    {
     "tag": "tgi_nav_S_C1_G",
@@ -142,13 +142,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 150,
     "ok": true,
-    "outcome": "1.970 s   ·   通过 G 门",
-    "detail": "净推进 +2.346 m    ·    四足站稳 2.732 s",
+    "outcome": "1.970 s   ·   Passed G",
+    "detail": "Net progress +2.346 m    ·    Stable on all four feet at 2.732 s",
     "value": 2.346323,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 1.97,
     "display": 150,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/tgi_nav_S_C1_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/tgi_nav_S_C1_G.mp4"
    },
    {
     "tag": "ours_nav_S",
@@ -157,22 +157,22 @@ window.experiments = [
     "offset": 150.08,
     "frames": 1899,
     "ok": true,
-    "outcome": "31.050 s   ·   通过 G 门",
-    "detail": "净推进 +2.128 m    ·    四足站稳 37.972 s",
+    "outcome": "31.050 s   ·   Passed G",
+    "detail": "Net progress +2.128 m    ·    Stable on all four feet at 37.972 s",
     "value": 2.128434,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 31.05,
     "display": 1899,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav_S.mp4"
    }
   ],
-  "note": "从同一机体状态接管，原记录 150.08 秒。连续 0.20 秒处于半径 0.50 m 的门内才算通过。TGI 以局部门为目标，其余保持 G。TGI 先通过并站稳，是速度反例。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "All methods start from the same state at 150.08 s in the original run. The body must stay within 0.50 m of the checkpoint for 0.20 s. TGI targets the checkpoint. The other methods target G. TGI passed first and came to a stable stand. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0,
   "duration": 38.0,
   "common": 2.56,
   "src": "C1",
   "dst": "G",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav_S_C1_G.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav_S_C1_G.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/nav_S_C1_G.jpg"
@@ -181,7 +181,7 @@ window.experiments = [
   "key": "nav_B2",
   "group": "whole",
   "map": "Nav",
-  "title": "混合地形    B2 → G",
+  "title": "Mixed terrain    B2 → G",
   "tracks": [
    {
     "tag": "fdm_nav_B2",
@@ -190,14 +190,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 282,
     "ok": false,
-    "outcome": "5.610 s   ·   左前足触底",
-    "detail": "净推进 +0.631 m",
+    "outcome": "5.610 s   ·   FL floor contact",
+    "detail": "Net progress +0.631 m",
     "value": 0.630768,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 5.61,
     "display": 482,
     "hold": 281,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav_B2.mp4"
    },
    {
     "tag": "ours_nav_B2",
@@ -206,22 +206,22 @@ window.experiments = [
     "offset": 0.0,
     "frames": 5833,
     "ok": true,
-    "outcome": "116.650 s   ·   稳定到达 G",
-    "detail": "净推进 +5.138 m",
+    "outcome": "116.650 s   ·   Stable at G",
+    "detail": "Net progress +5.138 m",
     "value": 5.137824,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 116.65,
     "display": 5833,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav_B2.mp4"
    }
   ],
-  "note": "从趴姿开始，含共同起身 4.2 秒。四足在 G 承重并保持 0.50 秒才算到达。首次触底即停止计分，之后是否摔倒未知。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "Both robots start lying down and take 4.2 s to stand. All four feet must support the robot at G for 0.50 s. Scoring stops at first floor contact, before any subsequent fall. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 4.2,
   "duration": 116.68,
   "common": 5.64,
   "src": "B2",
   "dst": "G",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav_B2.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav_B2.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/nav_B2.jpg"
@@ -230,7 +230,7 @@ window.experiments = [
   "key": "nav_B2_B2_C2",
   "group": "posts",
   "map": "Nav",
-  "title": "离散踏脚石    B2 → C2",
+  "title": "Stepping stones    B2 → C2",
   "tracks": [
    {
     "tag": "fdm_nav_B2",
@@ -239,14 +239,14 @@ window.experiments = [
     "offset": 4.2,
     "frames": 72,
     "ok": false,
-    "outcome": "1.410 s   ·   左前足触底",
-    "detail": "净推进 +0.626 m",
+    "outcome": "1.410 s   ·   FL floor contact",
+    "detail": "Net progress +0.626 m",
     "value": 0.626384,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 1.41,
     "display": 272,
     "hold": 71,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav_B2.mp4"
    },
    {
     "tag": "tgi_nav_B2",
@@ -255,14 +255,14 @@ window.experiments = [
     "offset": 4.2,
     "frames": 44,
     "ok": false,
-    "outcome": "0.846 s   ·   右前足触底",
-    "detail": "净推进 +0.661 m",
+    "outcome": "0.846 s   ·   FR floor contact",
+    "detail": "Net progress +0.661 m",
     "value": 0.660535,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 0.846,
     "display": 244,
     "hold": 43,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/tgi_nav_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/tgi_nav_B2.mp4"
    },
    {
     "tag": "ours_nav_B2",
@@ -271,22 +271,22 @@ window.experiments = [
     "offset": 4.2,
     "frames": 3868,
     "ok": true,
-    "outcome": "76.828 s   ·   通过 C2 门",
-    "detail": "净推进 +2.445 m",
+    "outcome": "76.828 s   ·   Passed C2",
+    "detail": "Net progress +2.445 m",
     "value": 2.444653,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 76.828,
     "display": 3868,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav_B2.mp4"
    }
   ],
-  "note": "起立后开始，与整图复用 B2 启动。连续 0.20 秒处于半径 0.50 m 的门内才算通过。TGI 以局部门为目标，其余保持 G。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "This segment starts after standing up and shares the B2 start with the full course. The body must stay within 0.50 m of the checkpoint for 0.20 s. TGI targets the checkpoint. The other methods target G. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0,
   "duration": 77.36,
   "common": 0.88,
   "src": "B2",
   "dst": "C2",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav_B2_B2_C2.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav_B2_B2_C2.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/nav_B2_B2_C2.jpg"
@@ -295,7 +295,7 @@ window.experiments = [
   "key": "nav2_S",
   "group": "whole",
   "map": "Nav2",
-  "title": "混合地形    S → G",
+  "title": "Mixed terrain    S → G",
   "tracks": [
    {
     "tag": "fdm_nav2_S",
@@ -304,14 +304,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 307,
     "ok": false,
-    "outcome": "6.118 s   ·   右前足触底",
-    "detail": "净推进 +0.915 m",
+    "outcome": "6.118 s   ·   FR floor contact",
+    "detail": "Net progress +0.915 m",
     "value": 0.915189,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 6.118,
     "display": 507,
     "hold": 306,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav2_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav2_S.mp4"
    },
    {
     "tag": "ours_nav2_S",
@@ -320,22 +320,22 @@ window.experiments = [
     "offset": 0.0,
     "frames": 9737,
     "ok": true,
-    "outcome": "194.726 s   ·   稳定到达 G",
-    "detail": "净推进 +11.334 m",
+    "outcome": "194.726 s   ·   Stable at G",
+    "detail": "Net progress +11.334 m",
     "value": 11.333944,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 194.726,
     "display": 9737,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav2_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav2_S.mp4"
    }
   ],
-  "note": "从趴姿开始，含共同起身 4.2 秒。四足在 G 承重并保持 0.50 秒才算到达。首次触底即停止计分，之后是否摔倒未知。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "Both robots start lying down and take 4.2 s to stand. All four feet must support the robot at G for 0.50 s. Scoring stops at first floor contact, before any subsequent fall. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 4.2,
   "duration": 194.76,
   "common": 6.14,
   "src": "S",
   "dst": "G",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav2_S.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav2_S.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/nav2_S.jpg"
@@ -344,7 +344,7 @@ window.experiments = [
   "key": "nav2_S_B1_C1",
   "group": "beams",
   "map": "Nav2",
-  "title": "双梁转单梁    B1 → C1",
+  "title": "Merging beams    B1 → C1",
   "tracks": [
    {
     "tag": "fdm_nav2_S_B1_C1",
@@ -353,14 +353,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 95,
     "ok": false,
-    "outcome": "1.866 s   ·   右前足触底",
-    "detail": "净推进 +0.851 m",
+    "outcome": "1.866 s   ·   FR floor contact",
+    "detail": "Net progress +0.851 m",
     "value": 0.851217,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 1.866,
     "display": 295,
     "hold": 94,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav2_S_B1_C1.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav2_S_B1_C1.mp4"
    },
    {
     "tag": "tgi_nav2_S_B1_C1",
@@ -369,14 +369,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 51,
     "ok": false,
-    "outcome": "0.996 s   ·   右前足触底",
-    "detail": "净推进 +0.910 m",
+    "outcome": "0.996 s   ·   FR floor contact",
+    "detail": "Net progress +0.910 m",
     "value": 0.910259,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 0.996,
     "display": 251,
     "hold": 50,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/tgi_nav2_S_B1_C1.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/tgi_nav2_S_B1_C1.mp4"
    },
    {
     "tag": "ours_nav2_S",
@@ -385,22 +385,22 @@ window.experiments = [
     "offset": 112.52,
     "frames": 2162,
     "ok": true,
-    "outcome": "42.712 s   ·   通过 C1 门",
-    "detail": "净推进 +2.474 m",
+    "outcome": "42.712 s   ·   Passed C1",
+    "detail": "Net progress +2.474 m",
     "value": 2.474193,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 42.712,
     "display": 2162,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav2_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav2_S.mp4"
    }
   ],
-  "note": "从同一机体状态接管，原记录 112.52 秒。连续 0.20 秒处于半径 0.50 m 的门内才算通过。TGI 以局部门为目标，其余保持 G。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "All methods start from the same state at 112.52 s in the original run. The body must stay within 0.50 m of the checkpoint for 0.20 s. TGI targets the checkpoint. The other methods target G. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0,
   "duration": 43.24,
   "common": 1.02,
   "src": "B1",
   "dst": "C1",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav2_S_B1_C1.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav2_S_B1_C1.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/nav2_S_B1_C1.jpg"
@@ -409,7 +409,7 @@ window.experiments = [
   "key": "nav2_S_C1_G",
   "group": "stairs",
   "map": "Nav2",
-  "title": "非均匀楼梯    C1 → G",
+  "title": "Uneven stairs    C1 → G",
   "tracks": [
    {
     "tag": "fdm_nav2_S_C1_G",
@@ -418,14 +418,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 50,
     "ok": false,
-    "outcome": "0.976 s   ·   左前足触底",
-    "detail": "净推进 +0.398 m",
+    "outcome": "0.976 s   ·   FL floor contact",
+    "detail": "Net progress +0.398 m",
     "value": 0.398458,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 0.976,
     "display": 250,
     "hold": 49,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav2_S_C1_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav2_S_C1_G.mp4"
    },
    {
     "tag": "tgi_nav2_S_C1_G",
@@ -434,14 +434,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 82,
     "ok": false,
-    "outcome": "1.610 s   ·   右前足触底",
-    "detail": "净推进 +1.592 m",
+    "outcome": "1.610 s   ·   FR floor contact",
+    "detail": "Net progress +1.592 m",
     "value": 1.591729,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 1.61,
     "display": 282,
     "hold": 81,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/tgi_nav2_S_C1_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/tgi_nav2_S_C1_G.mp4"
    },
    {
     "tag": "ours_nav2_S",
@@ -450,22 +450,22 @@ window.experiments = [
     "offset": 159.94,
     "frames": 1740,
     "ok": true,
-    "outcome": "30.034 s   ·   通过 G 门",
-    "detail": "净推进 +2.257 m    ·    四足站稳 34.786 s",
+    "outcome": "30.034 s   ·   Passed G",
+    "detail": "Net progress +2.257 m    ·    Stable on all four feet at 34.786 s",
     "value": 2.257048,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 30.034,
     "display": 1740,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav2_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav2_S.mp4"
    }
   ],
-  "note": "从同一机体状态接管，原记录 159.94 秒。连续 0.20 秒处于半径 0.50 m 的门内才算通过。TGI 以局部门为目标，其余保持 G。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "All methods start from the same state at 159.94 s in the original run. The body must stay within 0.50 m of the checkpoint for 0.20 s. TGI targets the checkpoint. The other methods target G. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0,
   "duration": 34.8,
   "common": 1.0,
   "src": "C1",
   "dst": "G",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav2_S_C1_G.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav2_S_C1_G.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/nav2_S_C1_G.jpg"
@@ -474,7 +474,7 @@ window.experiments = [
   "key": "nav2_B2",
   "group": "whole",
   "map": "Nav2",
-  "title": "混合地形    B2 → G",
+  "title": "Mixed terrain    B2 → G",
   "tracks": [
    {
     "tag": "fdm_nav2_B2",
@@ -483,14 +483,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 269,
     "ok": false,
-    "outcome": "5.354 s   ·   右前足触底",
-    "detail": "净推进 +0.500 m",
+    "outcome": "5.354 s   ·   FR floor contact",
+    "detail": "Net progress +0.500 m",
     "value": 0.500277,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 5.354,
     "display": 469,
     "hold": 268,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav2_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav2_B2.mp4"
    },
    {
     "tag": "ours_nav2_B2",
@@ -499,22 +499,22 @@ window.experiments = [
     "offset": 0.0,
     "frames": 4993,
     "ok": true,
-    "outcome": "99.846 s   ·   稳定到达 G",
-    "detail": "净推进 +5.174 m",
+    "outcome": "99.846 s   ·   Stable at G",
+    "detail": "Net progress +5.174 m",
     "value": 5.173937,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 99.846,
     "display": 4993,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav2_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav2_B2.mp4"
    }
   ],
-  "note": "从趴姿开始，含共同起身 4.2 秒。四足在 G 承重并保持 0.50 秒才算到达。首次触底即停止计分，之后是否摔倒未知。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "Both robots start lying down and take 4.2 s to stand. All four feet must support the robot at G for 0.50 s. Scoring stops at first floor contact, before any subsequent fall. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 4.2,
   "duration": 99.88,
   "common": 5.38,
   "src": "B2",
   "dst": "G",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav2_B2.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav2_B2.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/nav2_B2.jpg"
@@ -523,7 +523,7 @@ window.experiments = [
   "key": "nav2_B2_B2_C2",
   "group": "posts",
   "map": "Nav2",
-  "title": "离散踏脚石    B2 → C2",
+  "title": "Stepping stones    B2 → C2",
   "tracks": [
    {
     "tag": "fdm_nav2_B2",
@@ -532,14 +532,14 @@ window.experiments = [
     "offset": 4.2,
     "frames": 59,
     "ok": false,
-    "outcome": "1.154 s   ·   右前足触底",
-    "detail": "净推进 +0.499 m",
+    "outcome": "1.154 s   ·   FR floor contact",
+    "detail": "Net progress +0.499 m",
     "value": 0.498649,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 1.154,
     "display": 259,
     "hold": 58,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav2_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav2_B2.mp4"
    },
    {
     "tag": "tgi_nav2_B2",
@@ -548,14 +548,14 @@ window.experiments = [
     "offset": 4.2,
     "frames": 29,
     "ok": false,
-    "outcome": "0.558 s   ·   左前足触底",
-    "detail": "净推进 +0.330 m",
+    "outcome": "0.558 s   ·   FL floor contact",
+    "detail": "Net progress +0.330 m",
     "value": 0.330072,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 0.558,
     "display": 229,
     "hold": 28,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/tgi_nav2_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/tgi_nav2_B2.mp4"
    },
    {
     "tag": "ours_nav2_B2",
@@ -564,22 +564,22 @@ window.experiments = [
     "offset": 4.2,
     "frames": 4783,
     "ok": false,
-    "outcome": "95.660 s   ·   绕过 C2 门，最终到 G",
-    "detail": "净推进 +0.636 m",
+    "outcome": "95.660 s   ·   Bypassed C2 and reached G",
+    "detail": "Net progress +0.636 m",
     "value": 0.636143,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 95.66,
     "display": 4783,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav2_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav2_B2.mp4"
    }
   ],
-  "note": "起立后开始，与整图复用 B2 启动。连续 0.20 秒处于半径 0.50 m 的门内才算通过。TGI 以局部门为目标，其余保持 G。本次 Ours 到了 G，但没有满足 C2 门判据。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "This segment starts after standing up and shares the B2 start with the full course. The body must stay within 0.50 m of the checkpoint for 0.20 s. TGI targets the checkpoint. The other methods target G. Our robot reached G but missed the C2 checkpoint. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0,
   "duration": 95.68,
   "common": 0.58,
   "src": "B2",
   "dst": "C2",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav2_B2_B2_C2.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav2_B2_B2_C2.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/nav2_B2_B2_C2.jpg"
@@ -588,7 +588,7 @@ window.experiments = [
   "key": "nav3_S",
   "group": "whole",
   "map": "Nav3",
-  "title": "混合地形    S → G",
+  "title": "Mixed terrain    S → G",
   "tracks": [
    {
     "tag": "fdm_nav3_S",
@@ -597,14 +597,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 307,
     "ok": false,
-    "outcome": "6.118 s   ·   右前足触底",
-    "detail": "净推进 +0.915 m",
+    "outcome": "6.118 s   ·   FR floor contact",
+    "detail": "Net progress +0.915 m",
     "value": 0.915189,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 6.118,
     "display": 507,
     "hold": 306,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav3_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav3_S.mp4"
    },
    {
     "tag": "ours_nav3_S",
@@ -613,22 +613,22 @@ window.experiments = [
     "offset": 0.0,
     "frames": 9612,
     "ok": true,
-    "outcome": "192.238 s   ·   稳定到达 G",
-    "detail": "净推进 +11.419 m",
+    "outcome": "192.238 s   ·   Stable at G",
+    "detail": "Net progress +11.419 m",
     "value": 11.419052,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 192.238,
     "display": 9612,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav3_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav3_S.mp4"
    }
   ],
-  "note": "从趴姿开始，含共同起身 4.2 秒。四足在 G 承重并保持 0.50 秒才算到达。首次触底即停止计分，之后是否摔倒未知。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "Both robots start lying down and take 4.2 s to stand. All four feet must support the robot at G for 0.50 s. Scoring stops at first floor contact, before any subsequent fall. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 4.2,
   "duration": 192.24,
   "common": 6.14,
   "src": "S",
   "dst": "G",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav3_S.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav3_S.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/nav3_S.jpg"
@@ -637,7 +637,7 @@ window.experiments = [
   "key": "nav3_S_B1_C1",
   "group": "beams",
   "map": "Nav3",
-  "title": "双梁转单梁    B1 → C1",
+  "title": "Merging beams    B1 → C1",
   "tracks": [
    {
     "tag": "fdm_nav3_S_B1_C1",
@@ -646,14 +646,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 132,
     "ok": false,
-    "outcome": "2.610 s   ·   右前足触底",
-    "detail": "净推进 +1.243 m",
+    "outcome": "2.610 s   ·   FR floor contact",
+    "detail": "Net progress +1.243 m",
     "value": 1.24251,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 2.61,
     "display": 332,
     "hold": 131,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav3_S_B1_C1.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav3_S_B1_C1.mp4"
    },
    {
     "tag": "tgi_nav3_S_B1_C1",
@@ -662,14 +662,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 74,
     "ok": false,
-    "outcome": "1.460 s   ·   右后足触底",
-    "detail": "净推进 +1.100 m",
+    "outcome": "1.460 s   ·   RR floor contact",
+    "detail": "Net progress +1.100 m",
     "value": 1.100163,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 1.46,
     "display": 274,
     "hold": 73,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/tgi_nav3_S_B1_C1.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/tgi_nav3_S_B1_C1.mp4"
    },
    {
     "tag": "ours_nav3_S",
@@ -678,22 +678,22 @@ window.experiments = [
     "offset": 108.5,
     "frames": 1839,
     "ok": true,
-    "outcome": "36.250 s   ·   通过 C1 门",
-    "detail": "净推进 +2.484 m",
+    "outcome": "36.250 s   ·   Passed C1",
+    "detail": "Net progress +2.484 m",
     "value": 2.483592,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 36.25,
     "display": 1839,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav3_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav3_S.mp4"
    }
   ],
-  "note": "从同一机体状态接管，原记录 108.50 秒。连续 0.20 秒处于半径 0.50 m 的门内才算通过。TGI 以局部门为目标，其余保持 G。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "All methods start from the same state at 108.50 s in the original run. The body must stay within 0.50 m of the checkpoint for 0.20 s. TGI targets the checkpoint. The other methods target G. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0,
   "duration": 36.8,
   "common": 1.48,
   "src": "B1",
   "dst": "C1",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav3_S_B1_C1.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav3_S_B1_C1.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/nav3_S_B1_C1.jpg"
@@ -702,7 +702,7 @@ window.experiments = [
   "key": "nav3_S_C1_G",
   "group": "stairs",
   "map": "Nav3",
-  "title": "非均匀楼梯    C1 → G",
+  "title": "Uneven stairs    C1 → G",
   "tracks": [
    {
     "tag": "fdm_nav3_S_C1_G",
@@ -711,14 +711,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 178,
     "ok": false,
-    "outcome": "3.526 s   ·   左前足触底",
-    "detail": "净推进 +1.590 m",
+    "outcome": "3.526 s   ·   FL floor contact",
+    "detail": "Net progress +1.590 m",
     "value": 1.589828,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 3.526,
     "display": 378,
     "hold": 177,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav3_S_C1_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav3_S_C1_G.mp4"
    },
    {
     "tag": "tgi_nav3_S_C1_G",
@@ -727,14 +727,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 82,
     "ok": false,
-    "outcome": "1.618 s   ·   右前足触底",
-    "detail": "净推进 +1.701 m",
+    "outcome": "1.618 s   ·   FR floor contact",
+    "detail": "Net progress +1.701 m",
     "value": 1.701275,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 1.618,
     "display": 282,
     "hold": 81,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/tgi_nav3_S_C1_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/tgi_nav3_S_C1_G.mp4"
    },
    {
     "tag": "ours_nav3_S",
@@ -743,22 +743,22 @@ window.experiments = [
     "offset": 149.72,
     "frames": 2126,
     "ok": true,
-    "outcome": "34.314 s   ·   通过 G 门",
-    "detail": "净推进 +2.185 m    ·    四足站稳 42.518 s",
+    "outcome": "34.314 s   ·   Passed G",
+    "detail": "Net progress +2.185 m    ·    Stable on all four feet at 42.518 s",
     "value": 2.1849,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 34.314,
     "display": 2126,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav3_S.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav3_S.mp4"
    }
   ],
-  "note": "从同一机体状态接管，原记录 149.72 秒。连续 0.20 秒处于半径 0.50 m 的门内才算通过。TGI 以局部门为目标，其余保持 G。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "All methods start from the same state at 149.72 s in the original run. The body must stay within 0.50 m of the checkpoint for 0.20 s. TGI targets the checkpoint. The other methods target G. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0,
   "duration": 42.52,
   "common": 1.64,
   "src": "C1",
   "dst": "G",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav3_S_C1_G.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav3_S_C1_G.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/nav3_S_C1_G.jpg"
@@ -767,7 +767,7 @@ window.experiments = [
   "key": "nav3_B2",
   "group": "whole",
   "map": "Nav3",
-  "title": "混合地形    B2 → G",
+  "title": "Mixed terrain    B2 → G",
   "tracks": [
    {
     "tag": "fdm_nav3_B2",
@@ -776,14 +776,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 356,
     "ok": false,
-    "outcome": "7.094 s   ·   左前足触底",
-    "detail": "净推进 +1.395 m",
+    "outcome": "7.094 s   ·   FL floor contact",
+    "detail": "Net progress +1.395 m",
     "value": 1.395406,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 7.094,
     "display": 556,
     "hold": 355,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav3_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav3_B2.mp4"
    },
    {
     "tag": "ours_nav3_B2",
@@ -792,22 +792,22 @@ window.experiments = [
     "offset": 0.0,
     "frames": 4690,
     "ok": true,
-    "outcome": "93.782 s   ·   稳定到达 G",
-    "detail": "净推进 +5.143 m",
+    "outcome": "93.782 s   ·   Stable at G",
+    "detail": "Net progress +5.143 m",
     "value": 5.143035,
-    "metric": "到 G 的净推进 (m)",
+    "metric": "Net progress toward G (m)",
     "time": 93.782,
     "display": 4690,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav3_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav3_B2.mp4"
    }
   ],
-  "note": "从趴姿开始，含共同起身 4.2 秒。四足在 G 承重并保持 0.50 秒才算到达。首次触底即停止计分，之后是否摔倒未知。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "Both robots start lying down and take 4.2 s to stand. All four feet must support the robot at G for 0.50 s. Scoring stops at first floor contact, before any subsequent fall. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 4.2,
   "duration": 93.8,
   "common": 7.12,
   "src": "B2",
   "dst": "G",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav3_B2.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav3_B2.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/nav3_B2.jpg"
@@ -816,7 +816,7 @@ window.experiments = [
   "key": "nav3_B2_B2_C2",
   "group": "posts",
   "map": "Nav3",
-  "title": "离散踏脚石    B2 → C2",
+  "title": "Stepping stones    B2 → C2",
   "tracks": [
    {
     "tag": "fdm_nav3_B2",
@@ -825,14 +825,14 @@ window.experiments = [
     "offset": 4.2,
     "frames": 146,
     "ok": false,
-    "outcome": "2.894 s   ·   左前足触底",
-    "detail": "净推进 +1.389 m",
+    "outcome": "2.894 s   ·   FL floor contact",
+    "detail": "Net progress +1.389 m",
     "value": 1.388573,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 2.894,
     "display": 346,
     "hold": 145,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/fdm_nav3_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/fdm_nav3_B2.mp4"
    },
    {
     "tag": "tgi_nav3_B2",
@@ -841,14 +841,14 @@ window.experiments = [
     "offset": 4.2,
     "frames": 64,
     "ok": false,
-    "outcome": "1.250 s   ·   右后足触底",
-    "detail": "净推进 +1.136 m",
+    "outcome": "1.250 s   ·   RR floor contact",
+    "detail": "Net progress +1.136 m",
     "value": 1.136297,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 1.25,
     "display": 264,
     "hold": 63,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/tgi_nav3_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/tgi_nav3_B2.mp4"
    },
    {
     "tag": "ours_nav3_B2",
@@ -857,22 +857,22 @@ window.experiments = [
     "offset": 4.2,
     "frames": 4480,
     "ok": false,
-    "outcome": "89.600 s   ·   绕过 C2 门，最终到 G",
-    "detail": "净推进 +0.668 m",
+    "outcome": "89.600 s   ·   Bypassed C2 and reached G",
+    "detail": "Net progress +0.668 m",
     "value": 0.668246,
-    "metric": "到门的净推进 (m)",
+    "metric": "Net progress toward checkpoint (m)",
     "time": 89.6,
     "display": 4480,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/ours_nav3_B2.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/ours_nav3_B2.mp4"
    }
   ],
-  "note": "起立后开始，与整图复用 B2 启动。连续 0.20 秒处于半径 0.50 m 的门内才算通过。TGI 以局部门为目标，其余保持 G。本次 Ours 到了 G，但没有满足 C2 门判据。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "This segment starts after standing up and shares the B2 start with the full course. The body must stay within 0.50 m of the checkpoint for 0.20 s. TGI targets the checkpoint. The other methods target G. Our robot reached G but missed the C2 checkpoint. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0,
   "duration": 89.6,
   "common": 1.28,
   "src": "B2",
   "dst": "C2",
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/nav3_B2_B2_C2.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/nav3_B2_B2_C2.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/nav3_B2_B2_C2.jpg"
@@ -881,7 +881,7 @@ window.experiments = [
   "key": "P_nav2_B2_47",
   "group": "foot",
   "map": "Nav2",
-  "title": "离散踏脚石    #47",
+  "title": "Stepping stones    #47",
   "tracks": [
    {
     "tag": "P_nav2_B2_47_G",
@@ -890,13 +890,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.180 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.180 m",
     "value": 0.17983477734545783,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_B2_47_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_B2_47_G.mp4"
    },
    {
     "tag": "P_nav2_B2_47_TACOS",
@@ -905,13 +905,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.362 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.362 m",
     "value": 0.3624567203273861,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_B2_47_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_B2_47_TACOS.mp4"
    },
    {
     "tag": "P_nav2_B2_47_FB",
@@ -920,20 +920,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.180 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.180 m",
     "value": 0.17983477734545783,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_B2_47_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_B2_47_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。此窗三组均通过，TACOS 的推进超过 Ours。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state. All three passed. TACOS advanced farther than our method.",
   "anchor": 0.8,
   "duration": 5.84,
   "common": 5.82,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav2_B2_47.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav2_B2_47.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav2_B2_47.jpg"
@@ -942,7 +942,7 @@ window.experiments = [
   "key": "P_nav3_B2_124",
   "group": "foot",
   "map": "Nav3",
-  "title": "离散踏脚石    #124",
+  "title": "Stepping stones    #124",
   "tracks": [
    {
     "tag": "P_nav3_B2_124_G",
@@ -951,13 +951,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.108 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.108 m",
     "value": 0.10784069012070674,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_B2_124_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_B2_124_G.mp4"
    },
    {
     "tag": "P_nav3_B2_124_TACOS",
@@ -966,13 +966,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": false,
-    "outcome": "未通过 · 未完成五个合格动作",
-    "detail": "首载合格   ·   推进 +0.187 m",
+    "outcome": "Fail · Fewer than five qualified actions",
+    "detail": "First step loaded   ·   Progress +0.187 m",
     "value": 0.18657817299698598,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_B2_124_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_B2_124_TACOS.mp4"
    },
    {
     "tag": "P_nav3_B2_124_FB",
@@ -981,20 +981,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.065 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.065 m",
     "value": 0.06541618138221628,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_B2_124_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_B2_124_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state.",
   "anchor": 0.8,
   "duration": 5.84,
   "common": 5.82,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav3_B2_124.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav3_B2_124.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav3_B2_124.jpg"
@@ -1003,7 +1003,7 @@ window.experiments = [
   "key": "P_nav_B2_127",
   "group": "foot",
   "map": "Nav",
-  "title": "离散踏脚石    #127",
+  "title": "Stepping stones    #127",
   "tracks": [
    {
     "tag": "P_nav_B2_127_G",
@@ -1012,14 +1012,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 167,
     "ok": false,
-    "outcome": "未通过 · 指令保护",
-    "detail": "首载合格   ·   推进 +0.156 m",
+    "outcome": "Fail · Command limit",
+    "detail": "First step loaded   ·   Progress +0.156 m",
     "value": 0.1561612605909133,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 367,
     "hold": 166,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_B2_127_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_B2_127_G.mp4"
    },
    {
     "tag": "P_nav_B2_127_TACOS",
@@ -1028,14 +1028,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 114,
     "ok": false,
-    "outcome": "未通过 · 定位丢失",
-    "detail": "首载合格   ·   推进 +0.144 m",
+    "outcome": "Fail · Localization loss",
+    "detail": "First step loaded   ·   Progress +0.144 m",
     "value": 0.14391488213085735,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 314,
     "hold": 113,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_B2_127_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_B2_127_TACOS.mp4"
    },
    {
     "tag": "P_nav_B2_127_FB",
@@ -1044,20 +1044,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.045 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.045 m",
     "value": 0.04452535042132144,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_B2_127_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_B2_127_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。本窗 Ours 的前五个动作均由右后腿完成。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state. Our system used the right hind leg for all five actions. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0.8,
   "duration": 7.36,
   "common": 2.28,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav_B2_127.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav_B2_127.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav_B2_127.jpg"
@@ -1066,7 +1066,7 @@ window.experiments = [
   "key": "P_nav_B2_157",
   "group": "foot",
   "map": "Nav",
-  "title": "离散踏脚石    #157",
+  "title": "Stepping stones    #157",
   "tracks": [
    {
     "tag": "P_nav_B2_157_G",
@@ -1075,13 +1075,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.115 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.115 m",
     "value": 0.11529992819603496,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_B2_157_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_B2_157_G.mp4"
    },
    {
     "tag": "P_nav_B2_157_TACOS",
@@ -1090,14 +1090,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 46,
     "ok": false,
-    "outcome": "未通过 · 撤回未决",
-    "detail": "首载未达标   ·   推进 +0.005 m",
+    "outcome": "Fail · Withdrawal pending",
+    "detail": "First step failed load test   ·   Progress +0.005 m",
     "value": 0.0048095782056125636,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": false,
     "display": 246,
     "hold": 45,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_B2_157_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_B2_157_TACOS.mp4"
    },
    {
     "tag": "P_nav_B2_157_FB",
@@ -1106,20 +1106,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.122 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.122 m",
     "value": 0.1218342582206331,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_B2_157_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_B2_157_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0.8,
   "duration": 5.84,
   "common": 0.92,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav_B2_157.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav_B2_157.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav_B2_157.jpg"
@@ -1128,7 +1128,7 @@ window.experiments = [
   "key": "P_nav2_S_149",
   "group": "ramp",
   "map": "Nav2",
-  "title": "入口与上坡    #149",
+  "title": "Ramp approach    #149",
   "tracks": [
    {
     "tag": "P_nav2_S_149_G",
@@ -1137,13 +1137,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.310 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.310 m",
     "value": 0.3102917090924695,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_S_149_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_S_149_G.mp4"
    },
    {
     "tag": "P_nav2_S_149_TACOS",
@@ -1152,14 +1152,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 276,
     "ok": false,
-    "outcome": "未通过 · 定位丢失",
-    "detail": "首载合格   ·   推进 +0.525 m",
+    "outcome": "Fail · Localization loss",
+    "detail": "First step loaded   ·   Progress +0.525 m",
     "value": 0.5252415493651741,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 476,
     "hold": 275,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_S_149_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_S_149_TACOS.mp4"
    },
    {
     "tag": "P_nav2_S_149_FB",
@@ -1168,20 +1168,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.361 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.361 m",
     "value": 0.3613729932047036,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_S_149_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_S_149_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0.8,
   "duration": 9.52,
   "common": 5.52,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav2_S_149.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav2_S_149.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav2_S_149.jpg"
@@ -1190,7 +1190,7 @@ window.experiments = [
   "key": "P_nav_S_303",
   "group": "ramp",
   "map": "Nav",
-  "title": "入口与上坡    #303",
+  "title": "Ramp approach    #303",
   "tracks": [
    {
     "tag": "P_nav_S_303_G",
@@ -1199,13 +1199,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.197 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.197 m",
     "value": 0.19711373211832406,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_S_303_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_S_303_G.mp4"
    },
    {
     "tag": "P_nav_S_303_TACOS",
@@ -1214,13 +1214,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.138 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.138 m",
     "value": 0.1377700973903826,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_S_303_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_S_303_TACOS.mp4"
    },
    {
     "tag": "P_nav_S_303_FB",
@@ -1229,20 +1229,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.271 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.271 m",
     "value": 0.27052722963669584,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_S_303_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_S_303_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state.",
   "anchor": 0.8,
   "duration": 5.84,
   "common": 5.82,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav_S_303.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav_S_303.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav_S_303.jpg"
@@ -1251,7 +1251,7 @@ window.experiments = [
   "key": "P_nav3_S_281",
   "group": "ramp",
   "map": "Nav3",
-  "title": "入口与上坡    #281",
+  "title": "Ramp approach    #281",
   "tracks": [
    {
     "tag": "P_nav3_S_281_G",
@@ -1260,13 +1260,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.211 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.211 m",
     "value": 0.21060524356255605,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_S_281_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_S_281_G.mp4"
    },
    {
     "tag": "P_nav3_S_281_TACOS",
@@ -1275,13 +1275,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.279 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.279 m",
     "value": 0.2786255111725353,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_S_281_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_S_281_TACOS.mp4"
    },
    {
     "tag": "P_nav3_S_281_FB",
@@ -1290,20 +1290,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.217 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.217 m",
     "value": 0.21735366054139504,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_S_281_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_S_281_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state.",
   "anchor": 0.8,
   "duration": 5.84,
   "common": 5.82,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav3_S_281.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav3_S_281.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav3_S_281.jpg"
@@ -1312,7 +1312,7 @@ window.experiments = [
   "key": "P_nav2_S_198",
   "group": "ramp",
   "map": "Nav2",
-  "title": "入口与上坡    #198",
+  "title": "Ramp approach    #198",
   "tracks": [
    {
     "tag": "P_nav2_S_198_G",
@@ -1321,13 +1321,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.112 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.112 m",
     "value": 0.11166921589828505,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_S_198_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_S_198_G.mp4"
    },
    {
     "tag": "P_nav2_S_198_TACOS",
@@ -1336,14 +1336,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 175,
     "ok": false,
-    "outcome": "未通过 · 指令保护",
-    "detail": "首载合格   ·   推进 +0.212 m",
+    "outcome": "Fail · Command limit",
+    "detail": "First step loaded   ·   Progress +0.212 m",
     "value": 0.21241997421752057,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 375,
     "hold": 174,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_S_198_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_S_198_TACOS.mp4"
    },
    {
     "tag": "P_nav2_S_198_FB",
@@ -1352,20 +1352,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.115 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.115 m",
     "value": 0.11527168970985269,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_S_198_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_S_198_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0.8,
   "duration": 7.52,
   "common": 3.5,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav2_S_198.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav2_S_198.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav2_S_198.jpg"
@@ -1374,7 +1374,7 @@ window.experiments = [
   "key": "P_nav3_S_445",
   "group": "step",
   "map": "Nav3",
-  "title": "非均匀楼梯    #445",
+  "title": "Uneven stairs    #445",
   "tracks": [
    {
     "tag": "P_nav3_S_445_G",
@@ -1383,13 +1383,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载未达标   ·   推进 +0.387 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step failed load test   ·   Progress +0.387 m",
     "value": 0.38678035268586575,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": false,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_S_445_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_S_445_G.mp4"
    },
    {
     "tag": "P_nav3_S_445_TACOS",
@@ -1398,14 +1398,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 184,
     "ok": false,
-    "outcome": "未通过 · 倾角越限",
-    "detail": "首载合格   ·   推进 +0.783 m",
+    "outcome": "Fail · Tilt limit",
+    "detail": "First step loaded   ·   Progress +0.783 m",
     "value": 0.7829552393144896,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 385,
     "hold": 184,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_S_445_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_S_445_TACOS.mp4"
    },
    {
     "tag": "P_nav3_S_445_FB",
@@ -1414,20 +1414,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.205 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.205 m",
     "value": 0.20464924086892222,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_S_445_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_S_445_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0.8,
   "duration": 7.72,
   "common": 3.68,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav3_S_445.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav3_S_445.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav3_S_445.jpg"
@@ -1436,7 +1436,7 @@ window.experiments = [
   "key": "P_nav2_S_497",
   "group": "step",
   "map": "Nav2",
-  "title": "非均匀楼梯    #497",
+  "title": "Uneven stairs    #497",
   "tracks": [
    {
     "tag": "P_nav2_S_497_G",
@@ -1445,13 +1445,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.507 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.507 m",
     "value": 0.5073880896103423,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_S_497_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_S_497_G.mp4"
    },
    {
     "tag": "P_nav2_S_497_TACOS",
@@ -1460,13 +1460,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.390 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.390 m",
     "value": 0.3904092985953136,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_S_497_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_S_497_TACOS.mp4"
    },
    {
     "tag": "P_nav2_S_497_FB",
@@ -1475,20 +1475,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.402 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.402 m",
     "value": 0.4023074771203794,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav2_S_497_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav2_S_497_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state.",
   "anchor": 0.8,
   "duration": 5.84,
   "common": 5.82,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav2_S_497.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav2_S_497.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav2_S_497.jpg"
@@ -1497,7 +1497,7 @@ window.experiments = [
   "key": "P_nav_S_465",
   "group": "step",
   "map": "Nav",
-  "title": "下楼梯    #465",
+  "title": "Descending stairs    #465",
   "tracks": [
    {
     "tag": "P_nav_S_465_G",
@@ -1506,13 +1506,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.285 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.285 m",
     "value": 0.28539270477247936,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_S_465_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_S_465_G.mp4"
    },
    {
     "tag": "P_nav_S_465_TACOS",
@@ -1521,13 +1521,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.355 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.355 m",
     "value": 0.355041736528229,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_S_465_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_S_465_TACOS.mp4"
    },
    {
     "tag": "P_nav_S_465_FB",
@@ -1536,20 +1536,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.389 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.389 m",
     "value": 0.3889304472259829,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav_S_465_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav_S_465_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state.",
   "anchor": 0.8,
   "duration": 5.84,
   "common": 5.82,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav_S_465.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav_S_465.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav_S_465.jpg"
@@ -1558,7 +1558,7 @@ window.experiments = [
   "key": "P_nav3_S_477",
   "group": "step",
   "map": "Nav3",
-  "title": "非均匀楼梯    #477",
+  "title": "Uneven stairs    #477",
   "tracks": [
    {
     "tag": "P_nav3_S_477_G",
@@ -1567,13 +1567,13 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.157 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.157 m",
     "value": 0.15679630352083873,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_S_477_G.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_S_477_G.mp4"
    },
    {
     "tag": "P_nav3_S_477_TACOS",
@@ -1582,14 +1582,14 @@ window.experiments = [
     "offset": 0.0,
     "frames": 126,
     "ok": false,
-    "outcome": "未通过 · 定位丢失",
-    "detail": "首载合格   ·   推进 +0.570 m",
+    "outcome": "Fail · Localization loss",
+    "detail": "First step loaded   ·   Progress +0.570 m",
     "value": 0.5704304245419083,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 326,
     "hold": 125,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_S_477_TACOS.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_S_477_TACOS.mp4"
    },
    {
     "tag": "P_nav3_S_477_FB",
@@ -1598,20 +1598,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 291,
     "ok": true,
-    "outcome": "五步通过",
-    "detail": "首载合格   ·   推进 +0.157 m",
+    "outcome": "Passed five-step test",
+    "detail": "First step loaded   ·   Progress +0.157 m",
     "value": 0.15679630352083873,
-    "metric": "窗口净推进 (m)",
+    "metric": "Net progress in window (m)",
     "load": true,
     "display": 291,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/P_nav3_S_477_FB.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/P_nav3_S_477_FB.mp4"
    }
   ],
-  "note": "含 0.80 秒共同前缀。接管后要求连续五个合格动作并存活至 5 秒或提前到 G。首载另计。几何组取自同一状态的内部消融。 停机后保持末次关节目标延录 4 秒，不计分。",
+  "note": "The first 0.80 s are shared. After handover, the test requires five qualified steps and survival to 5 s or earlier arrival at G. We score first-step loading separately. The geometry reference starts from the same state. After a stop the robot holds its last joint targets for 4 unscored seconds.",
   "anchor": 0.8,
   "duration": 6.52,
   "common": 2.52,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/P_nav3_S_477.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/P_nav3_S_477.mp4",
   "fps": 50,
   "cols": 3,
   "poster": "posters/P_nav3_S_477.jpg"
@@ -1620,7 +1620,7 @@ window.experiments = [
   "key": "C_H0__moving_On",
   "group": "sink",
   "map": "Nav2",
-  "title": "H0    隐藏沉陷",
+  "title": "H0    Hidden support failure",
   "tracks": [
    {
     "tag": "C_H0__moving_On_med",
@@ -1629,12 +1629,12 @@ window.experiments = [
     "offset": 0.0,
     "frames": 551,
     "ok": true,
-    "outcome": "10 s 通过   ·   推进 +0.837 m",
-    "detail": "异足换撑 23 次   ·   最大下沉 76.861 mm",
+    "outcome": "Passed at 10 s   ·   Progress +0.837 m",
+    "detail": "Transfers to another leg 23   ·   Peak sinking depth 76.861 mm",
     "value": 0.8367016929468463,
-    "metric": "10 秒净推进 (m)",
+    "metric": "Net progress over 10 s (m)",
     "display": 551,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/C_H0__moving_On_med.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/C_H0__moving_On_med.mp4"
    },
    {
     "tag": "C_H0__moving_On_ours",
@@ -1643,20 +1643,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 551,
     "ok": true,
-    "outcome": "10 s 通过   ·   推进 +0.837 m",
-    "detail": "异足换撑 23 次   ·   最大下沉 76.861 mm",
+    "outcome": "Passed at 10 s   ·   Progress +0.837 m",
+    "detail": "Transfers to another leg 23   ·   Peak sinking depth 76.861 mm",
     "value": 0.8367016929468463,
-    "metric": "10 秒净推进 (m)",
+    "metric": "Net progress over 10 s (m)",
     "display": 551,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/C_H0__moving_On_ours.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/C_H0__moving_On_ours.mp4"
    }
   ],
-  "note": "两组来自不同运行，回放姿态逐帧相同。左栏受 Medeiros 启发，仅在报警后局部重选，未实施主动施力。两组实际都撤回承重，无法区分优劣。",
+  "note": "These separate runs have identical poses in every replay frame. Local retry (left) selects a new foothold after an alarm without active probing. Both methods withdrew the foot and restored support, so this trial cannot distinguish them.",
   "anchor": 1.0,
   "duration": 11.04,
   "common": 11.02,
   "rigid": false,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/C_H0__moving_On.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/C_H0__moving_On.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/C_H0__moving_On.jpg"
@@ -1665,7 +1665,7 @@ window.experiments = [
   "key": "C_H0__near_rigid_On",
   "group": "sink",
   "map": "Nav2",
-  "title": "H0    近刚性对照",
+  "title": "H0    Nearly rigid",
   "tracks": [
    {
     "tag": "C_H0__near_rigid_On_med",
@@ -1674,12 +1674,12 @@ window.experiments = [
     "offset": 0.0,
     "frames": 551,
     "ok": true,
-    "outcome": "10 s 通过   ·   推进 +0.620 m",
-    "detail": "异足换撑 23 次   ·   最大下沉 0.000 mm",
+    "outcome": "Passed at 10 s   ·   Progress +0.620 m",
+    "detail": "Transfers to another leg 23   ·   Peak sinking depth 0.000 mm",
     "value": 0.6203043288122831,
-    "metric": "10 秒净推进 (m)",
+    "metric": "Net progress over 10 s (m)",
     "display": 551,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/C_H0__near_rigid_On_med.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/C_H0__near_rigid_On_med.mp4"
    },
    {
     "tag": "C_H0__near_rigid_On_ours",
@@ -1688,20 +1688,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 551,
     "ok": true,
-    "outcome": "10 s 通过   ·   推进 +0.620 m",
-    "detail": "异足换撑 23 次   ·   最大下沉 0.000 mm",
+    "outcome": "Passed at 10 s   ·   Progress +0.620 m",
+    "detail": "Transfers to another leg 23   ·   Peak sinking depth 0.000 mm",
     "value": 0.6203043288122831,
-    "metric": "10 秒净推进 (m)",
+    "metric": "Net progress over 10 s (m)",
     "display": 551,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/C_H0__near_rigid_On_ours.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/C_H0__near_rigid_On_ours.mp4"
    }
   ],
-  "note": "两组来自不同运行，回放姿态逐帧相同。左栏受 Medeiros 启发，仅在报警后局部重选，未实施主动施力。近刚性条件下未报警。",
+  "note": "These separate runs have identical poses in every replay frame. Local retry (left) selects a new foothold after an alarm without active probing. The nearly rigid surface triggered no alarm.",
   "anchor": 1.0,
   "duration": 11.04,
   "common": 11.02,
   "rigid": true,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/C_H0__near_rigid_On.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/C_H0__near_rigid_On.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/C_H0__near_rigid_On.jpg"
@@ -1710,7 +1710,7 @@ window.experiments = [
   "key": "C_H1__moving_On",
   "group": "sink",
   "map": "Nav3",
-  "title": "H1    隐藏沉陷",
+  "title": "H1    Hidden support failure",
   "tracks": [
    {
     "tag": "C_H1__moving_On_med",
@@ -1719,12 +1719,12 @@ window.experiments = [
     "offset": 0.0,
     "frames": 551,
     "ok": true,
-    "outcome": "10 s 通过   ·   推进 +0.476 m",
-    "detail": "异足换撑 17 次   ·   最大下沉 15.003 mm",
+    "outcome": "Passed at 10 s   ·   Progress +0.476 m",
+    "detail": "Transfers to another leg 17   ·   Peak sinking depth 15.003 mm",
     "value": 0.4756242289582504,
-    "metric": "10 秒净推进 (m)",
+    "metric": "Net progress over 10 s (m)",
     "display": 551,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/C_H1__moving_On_med.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/C_H1__moving_On_med.mp4"
    },
    {
     "tag": "C_H1__moving_On_ours",
@@ -1733,20 +1733,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 551,
     "ok": true,
-    "outcome": "10 s 通过   ·   推进 +0.476 m",
-    "detail": "异足换撑 17 次   ·   最大下沉 15.003 mm",
+    "outcome": "Passed at 10 s   ·   Progress +0.476 m",
+    "detail": "Transfers to another leg 17   ·   Peak sinking depth 15.003 mm",
     "value": 0.4756242289582504,
-    "metric": "10 秒净推进 (m)",
+    "metric": "Net progress over 10 s (m)",
     "display": 551,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/C_H1__moving_On_ours.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/C_H1__moving_On_ours.mp4"
    }
   ],
-  "note": "两组来自不同运行，回放姿态逐帧相同。左栏受 Medeiros 启发，仅在报警后局部重选，未实施主动施力。两组实际都撤回承重，无法区分优劣。",
+  "note": "These separate runs have identical poses in every replay frame. Local retry (left) selects a new foothold after an alarm without active probing. Both methods withdrew the foot and restored support, so this trial cannot distinguish them.",
   "anchor": 1.006,
   "duration": 11.04,
   "common": 11.02,
   "rigid": false,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/C_H1__moving_On.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/C_H1__moving_On.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/C_H1__moving_On.jpg"
@@ -1755,7 +1755,7 @@ window.experiments = [
   "key": "F_H1_near_rigid_On_m",
   "group": "sink",
   "map": "Nav3",
-  "title": "H1    近刚性对照",
+  "title": "H1    Nearly rigid",
   "tracks": [
    {
     "tag": "F_H1_near_rigid_On_m_med",
@@ -1764,12 +1764,12 @@ window.experiments = [
     "offset": 0.0,
     "frames": 551,
     "ok": true,
-    "outcome": "10 s 通过   ·   推进 +0.264 m",
-    "detail": "异足换撑 9 次   ·   最大下沉 0.001 mm",
+    "outcome": "Passed at 10 s   ·   Progress +0.264 m",
+    "detail": "Transfers to another leg 9   ·   Peak sinking depth 0.001 mm",
     "value": 0.26434813258992573,
-    "metric": "10 秒净推进 (m)",
+    "metric": "Net progress over 10 s (m)",
     "display": 551,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/F_H1_near_rigid_On_m_med.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/F_H1_near_rigid_On_m_med.mp4"
    },
    {
     "tag": "F_H1_near_rigid_On_m_ours",
@@ -1778,20 +1778,20 @@ window.experiments = [
     "offset": 0.0,
     "frames": 551,
     "ok": true,
-    "outcome": "10 s 通过   ·   推进 +0.264 m",
-    "detail": "异足换撑 9 次   ·   最大下沉 0.001 mm",
+    "outcome": "Passed at 10 s   ·   Progress +0.264 m",
+    "detail": "Transfers to another leg 9   ·   Peak sinking depth 0.001 mm",
     "value": 0.26434813258992573,
-    "metric": "10 秒净推进 (m)",
+    "metric": "Net progress over 10 s (m)",
     "display": 551,
-    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/video/F_H1_near_rigid_On_m_ours.mp4"
+    "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/video/F_H1_near_rigid_On_m_ours.mp4"
    }
   ],
-  "note": "两组来自不同运行，回放姿态逐帧相同。左栏受 Medeiros 启发，仅在报警后局部重选，未实施主动施力。近刚性条件下也出现报警。",
+  "note": "These separate runs have identical poses in every replay frame. Local retry (left) selects a new foothold after an alarm without active probing. The nearly rigid surface triggered an alarm.",
   "anchor": 1.006,
   "duration": 11.04,
   "common": 11.02,
   "rigid": true,
-  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/2953ea779d3cb13d357c9b725bec9216217a3745/paired/F_H1_near_rigid_On_m.mp4",
+  "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/ca9bc847d05ff731bd6d3d4e135b26f72f333f38/paired/F_H1_near_rigid_On_m.mp4",
   "fps": 50,
   "cols": 2,
   "poster": "posters/F_H1_near_rigid_On_m.jpg"
@@ -1801,33 +1801,33 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h2-nav-b2-c2-b2.mp4",
   "group": "back",
   "map": "Nav",
-  "title": "长程回退    B2 → C2 → B2",
+  "title": "Long retreat    B2 → C2 → B2",
   "duration": 128.12,
-  "note": "内部记忆消融。到 C2 后保持原朝向退回 B2。最大稳定回退距离依次为0.641 m、1.582 m、2.956 m。",
+  "note": "At C2 the robot retreats toward B2 without turning. From left to right, the longest stable retreats were 0.641 m, 1.582 m and 2.956 m.",
   "anchor": 76.7,
   "tracks": [
    {
-    "title": "无足迹",
+    "title": "No memory",
     "method": "None",
     "ok": false,
     "value": 0.6414287337304438,
-    "metric": "最大稳定回退距离 (m)",
+    "metric": "Longest stable retreat (m)",
     "outcome": "0.641 m"
    },
    {
-    "title": "仅位置",
+    "title": "Position only",
     "method": "Position",
     "ok": false,
     "value": 1.5821503592380637,
-    "metric": "最大稳定回退距离 (m)",
+    "metric": "Longest stable retreat (m)",
     "outcome": "1.582 m"
    },
    {
-    "title": "承重记忆",
+    "title": "Load-bearing memory",
     "method": "Bearing",
     "ok": true,
     "value": 2.955887164554366,
-    "metric": "最大稳定回退距离 (m)",
+    "metric": "Longest stable retreat (m)",
     "outcome": "2.956 m"
    }
   ],
@@ -1840,33 +1840,33 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h2-nav2-b2-c2-b2.mp4",
   "group": "back",
   "map": "Nav2",
-  "title": "长程回退    B2 → C2 → B2",
+  "title": "Long retreat    B2 → C2 → B2",
   "duration": 134.72,
-  "note": "内部记忆消融。到 C2 后保持原朝向退回 B2。最大稳定回退距离依次为0.751 m、0.160 m、2.893 m。",
+  "note": "At C2 the robot retreats toward B2 without turning. From left to right, the longest stable retreats were 0.751 m, 0.160 m and 2.893 m.",
   "anchor": 70.24,
   "tracks": [
    {
-    "title": "无足迹",
+    "title": "No memory",
     "method": "None",
     "ok": false,
     "value": 0.7514493661181838,
-    "metric": "最大稳定回退距离 (m)",
+    "metric": "Longest stable retreat (m)",
     "outcome": "0.751 m"
    },
    {
-    "title": "仅位置",
+    "title": "Position only",
     "method": "Position",
     "ok": false,
     "value": 0.16014081897572474,
-    "metric": "最大稳定回退距离 (m)",
+    "metric": "Longest stable retreat (m)",
     "outcome": "0.160 m"
    },
    {
-    "title": "承重记忆",
+    "title": "Load-bearing memory",
     "method": "Bearing",
     "ok": true,
     "value": 2.89294350628018,
-    "metric": "最大稳定回退距离 (m)",
+    "metric": "Longest stable retreat (m)",
     "outcome": "2.893 m"
    }
   ],
@@ -1879,33 +1879,33 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h2-nav3-b2-c2-b2.mp4",
   "group": "back",
   "map": "Nav3",
-  "title": "长程回退    B2 → C2 → B2",
+  "title": "Long retreat    B2 → C2 → B2",
   "duration": 106.16,
-  "note": "内部记忆消融。到 C2 后保持原朝向退回 B2。最大稳定回退距离依次为0.399 m、1.550 m、2.998 m。",
+  "note": "At C2 the robot retreats toward B2 without turning. From left to right, the longest stable retreats were 0.399 m, 1.550 m and 2.998 m.",
   "anchor": 56.76,
   "tracks": [
    {
-    "title": "无足迹",
+    "title": "No memory",
     "method": "None",
     "ok": false,
     "value": 0.3993387548780323,
-    "metric": "最大稳定回退距离 (m)",
+    "metric": "Longest stable retreat (m)",
     "outcome": "0.399 m"
    },
    {
-    "title": "仅位置",
+    "title": "Position only",
     "method": "Position",
     "ok": false,
     "value": 1.5499669615384857,
-    "metric": "最大稳定回退距离 (m)",
+    "metric": "Longest stable retreat (m)",
     "outcome": "1.550 m"
    },
    {
-    "title": "承重记忆",
+    "title": "Load-bearing memory",
     "method": "Bearing",
     "ok": true,
     "value": 2.9975026732196737,
-    "metric": "最大稳定回退距离 (m)",
+    "metric": "Longest stable retreat (m)",
     "outcome": "2.998 m"
    }
   ],
@@ -1918,28 +1918,28 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h2-ms-nav-b2.mp4",
   "group": "short",
   "map": "Nav",
-  "title": "短程撤脚    H1",
+  "title": "Short withdrawal    H1",
   "duration": 10.72,
-  "note": "内部记忆消融。左到右依次为无足迹、仅位置和承重记忆。以报警后 10 秒的恢复结果比较。",
+  "note": "From left to right, the robot uses no footprint history, positions alone and load-bearing memory. We assess recovery 10 s after the alarm.",
   "anchor": 0.6,
   "tracks": [
    {
-    "title": "无足迹",
+    "title": "No memory",
     "method": "None",
     "ok": false,
-    "outcome": "未通过"
+    "outcome": "Fail"
    },
    {
-    "title": "仅位置",
+    "title": "Position only",
     "method": "Position",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    },
    {
-    "title": "承重记忆",
+    "title": "Load-bearing memory",
     "method": "Bearing",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    }
   ],
   "fps": 25,
@@ -1951,28 +1951,28 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h2-ms-nav2-b2.mp4",
   "group": "short",
   "map": "Nav2",
-  "title": "短程撤脚    H1",
+  "title": "Short withdrawal    H1",
   "duration": 10.72,
-  "note": "内部记忆消融。左到右依次为无足迹、仅位置和承重记忆。以报警后 10 秒的恢复结果比较。",
+  "note": "From left to right, the robot uses no footprint history, positions alone and load-bearing memory. We assess recovery 10 s after the alarm.",
   "anchor": 0.6,
   "tracks": [
    {
-    "title": "无足迹",
+    "title": "No memory",
     "method": "None",
     "ok": false,
-    "outcome": "未通过"
+    "outcome": "Fail"
    },
    {
-    "title": "仅位置",
+    "title": "Position only",
     "method": "Position",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    },
    {
-    "title": "承重记忆",
+    "title": "Load-bearing memory",
     "method": "Bearing",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    }
   ],
   "fps": 25,
@@ -1984,28 +1984,28 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h2-ms-nav3-b2.mp4",
   "group": "short",
   "map": "Nav3",
-  "title": "短程撤脚    H1",
+  "title": "Short withdrawal    H1",
   "duration": 10.72,
-  "note": "内部记忆消融。左到右依次为无足迹、仅位置和承重记忆。以报警后 10 秒的恢复结果比较。",
+  "note": "From left to right, the robot uses no footprint history, positions alone and load-bearing memory. We assess recovery 10 s after the alarm.",
   "anchor": 0.6,
   "tracks": [
    {
-    "title": "无足迹",
+    "title": "No memory",
     "method": "None",
     "ok": false,
-    "outcome": "未通过"
+    "outcome": "Fail"
    },
    {
-    "title": "仅位置",
+    "title": "Position only",
     "method": "Position",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    },
    {
-    "title": "承重记忆",
+    "title": "Load-bearing memory",
     "method": "Bearing",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    }
   ],
   "fps": 25,
@@ -2017,28 +2017,28 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h3-h0-moving.mp4",
   "group": "feedback",
   "map": "Nav2",
-  "title": "H0    隐藏沉陷",
+  "title": "H0    Hidden support failure",
   "duration": 12.2,
-  "note": "内部反馈消融。左到右依次为关闭高层反馈、步末反馈、在线反馈。低层保护保留，停机后的画面不计分。",
+  "note": "The views show high-level feedback disabled, feedback at step completion and online feedback. All retain the same low-level safeguards. Scoring ends at a safety stop.",
   "anchor": 0.6,
   "tracks": [
    {
-    "title": "关闭反馈",
+    "title": "No feedback",
     "method": "Off",
     "ok": false,
-    "outcome": "未通过"
+    "outcome": "Fail"
    },
    {
-    "title": "步末反馈",
+    "title": "Step-end feedback",
     "method": "End",
     "ok": false,
-    "outcome": "未通过"
+    "outcome": "Fail"
    },
    {
-    "title": "在线反馈",
+    "title": "Online feedback",
     "method": "On",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    }
   ],
   "fps": 25,
@@ -2050,28 +2050,28 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h3-h0-near-rigid.mp4",
   "group": "feedback",
   "map": "Nav2",
-  "title": "H0    近刚性对照",
+  "title": "H0    Nearly rigid",
   "duration": 12.2,
-  "note": "内部反馈消融。左到右依次为关闭高层反馈、步末反馈、在线反馈。低层保护保留，停机后的画面不计分。",
+  "note": "The views show high-level feedback disabled, feedback at step completion and online feedback. All retain the same low-level safeguards. Scoring ends at a safety stop.",
   "anchor": 0.6,
   "tracks": [
    {
-    "title": "关闭反馈",
+    "title": "No feedback",
     "method": "Off",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    },
    {
-    "title": "步末反馈",
+    "title": "Step-end feedback",
     "method": "End",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    },
    {
-    "title": "在线反馈",
+    "title": "Online feedback",
     "method": "On",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    }
   ],
   "fps": 25,
@@ -2083,28 +2083,28 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h3-h1-moving.mp4",
   "group": "feedback",
   "map": "Nav3",
-  "title": "H1    隐藏沉陷",
+  "title": "H1    Hidden support failure",
   "duration": 11.8,
-  "note": "内部反馈消融。左到右依次为关闭高层反馈、步末反馈、在线反馈。低层保护保留，停机后的画面不计分。",
+  "note": "The views show high-level feedback disabled, feedback at step completion and online feedback. All retain the same low-level safeguards. Scoring ends at a safety stop.",
   "anchor": 0.6,
   "tracks": [
    {
-    "title": "关闭反馈",
+    "title": "No feedback",
     "method": "Off",
     "ok": false,
-    "outcome": "未通过"
+    "outcome": "Fail"
    },
    {
-    "title": "步末反馈",
+    "title": "Step-end feedback",
     "method": "End",
     "ok": false,
-    "outcome": "未通过"
+    "outcome": "Fail"
    },
    {
-    "title": "在线反馈",
+    "title": "Online feedback",
     "method": "On",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    }
   ],
   "fps": 25,
@@ -2116,28 +2116,28 @@ window.experiments = [
   "file": "https://raw.githubusercontent.com/Capability-Aware/Capability-Aware.github.io/04cd05065d198f51b609284785b80c68e85f0c03/h3-h1-near-rigid.mp4",
   "group": "feedback",
   "map": "Nav3",
-  "title": "H1    近刚性对照",
+  "title": "H1    Nearly rigid",
   "duration": 11.8,
-  "note": "内部反馈消融。左到右依次为关闭高层反馈、步末反馈、在线反馈。低层保护保留，停机后的画面不计分。",
+  "note": "The views show high-level feedback disabled, feedback at step completion and online feedback. All retain the same low-level safeguards. Scoring ends at a safety stop.",
   "anchor": 0.6,
   "tracks": [
    {
-    "title": "关闭反馈",
+    "title": "No feedback",
     "method": "Off",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    },
    {
-    "title": "步末反馈",
+    "title": "Step-end feedback",
     "method": "End",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    },
    {
-    "title": "在线反馈",
+    "title": "Online feedback",
     "method": "On",
     "ok": true,
-    "outcome": "通过"
+    "outcome": "Pass"
    }
   ],
   "fps": 25,
@@ -2151,7 +2151,7 @@ window.experiments = [
   "map": "Nav",
   "title": "S → A",
   "duration": 57.36,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 6.22,
   "tracks": [],
   "fps": 25,
@@ -2165,7 +2165,7 @@ window.experiments = [
   "map": "Nav",
   "title": "A → B1",
   "duration": 54.04,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 45.62,
   "tracks": [],
   "fps": 25,
@@ -2179,7 +2179,7 @@ window.experiments = [
   "map": "Nav",
   "title": "B1 → C1",
   "duration": 51.72,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 6.6,
   "tracks": [],
   "fps": 25,
@@ -2193,7 +2193,7 @@ window.experiments = [
   "map": "Nav",
   "title": "C1 → G",
   "duration": 38.0,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 9.26,
   "tracks": [],
   "fps": 25,
@@ -2207,7 +2207,7 @@ window.experiments = [
   "map": "Nav",
   "title": "B2 → C2",
   "duration": 78.96,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 51.84,
   "tracks": [],
   "fps": 25,
@@ -2221,7 +2221,7 @@ window.experiments = [
   "map": "Nav",
   "title": "C2 → D2",
   "duration": 20.68,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 1.4,
   "tracks": [],
   "fps": 25,
@@ -2235,7 +2235,7 @@ window.experiments = [
   "map": "Nav",
   "title": "D2 → G",
   "duration": 21.96,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 1.62,
   "tracks": [],
   "fps": 25,
@@ -2249,7 +2249,7 @@ window.experiments = [
   "map": "Nav2",
   "title": "S → A",
   "duration": 53.12,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 6.22,
   "tracks": [],
   "fps": 25,
@@ -2263,7 +2263,7 @@ window.experiments = [
   "map": "Nav2",
   "title": "A → B1",
   "duration": 60.72,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 20.38,
   "tracks": [],
   "fps": 25,
@@ -2277,7 +2277,7 @@ window.experiments = [
   "map": "Nav2",
   "title": "B1 → C1",
   "duration": 52.96,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 2.64,
   "tracks": [],
   "fps": 25,
@@ -2291,7 +2291,7 @@ window.experiments = [
   "map": "Nav2",
   "title": "C1 → G",
   "duration": 36.56,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 19.68,
   "tracks": [],
   "fps": 25,
@@ -2305,7 +2305,7 @@ window.experiments = [
   "map": "Nav2",
   "title": "B2 → C2",
   "duration": 72.2,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 32.0,
   "tracks": [],
   "fps": 25,
@@ -2319,7 +2319,7 @@ window.experiments = [
   "map": "Nav2",
   "title": "C2 → D2",
   "duration": 15.56,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 1.4,
   "tracks": [],
   "fps": 25,
@@ -2333,7 +2333,7 @@ window.experiments = [
   "map": "Nav2",
   "title": "D2 → G",
   "duration": 19.52,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 1.44,
   "tracks": [],
   "fps": 25,
@@ -2347,7 +2347,7 @@ window.experiments = [
   "map": "Nav3",
   "title": "S → A",
   "duration": 52.24,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 6.22,
   "tracks": [],
   "fps": 25,
@@ -2361,7 +2361,7 @@ window.experiments = [
   "map": "Nav3",
   "title": "A → B1",
   "duration": 58.64,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 52.8,
   "tracks": [],
   "fps": 25,
@@ -2375,7 +2375,7 @@ window.experiments = [
   "map": "Nav3",
   "title": "B1 → C1",
   "duration": 45.6,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 1.36,
   "tracks": [],
   "fps": 25,
@@ -2389,7 +2389,7 @@ window.experiments = [
   "map": "Nav3",
   "title": "C1 → G",
   "duration": 45.0,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 26.02,
   "tracks": [],
   "fps": 25,
@@ -2403,7 +2403,7 @@ window.experiments = [
   "map": "Nav3",
   "title": "B2 → C2",
   "duration": 55.2,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 47.58,
   "tracks": [],
   "fps": 25,
@@ -2417,7 +2417,7 @@ window.experiments = [
   "map": "Nav3",
   "title": "C2 → D2",
   "duration": 24.92,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 2.6,
   "tracks": [],
   "fps": 25,
@@ -2431,7 +2431,7 @@ window.experiments = [
   "map": "Nav3",
   "title": "D2 → G",
   "duration": 23.28,
-  "note": "几何规划、预测器去本体输入及完整方法的内部对照。沿用旧片的连续路段与停机后延录，延录不计分。这些路段没有独立的整图几何成绩。",
+  "note": "These continuous segments come from the prediction ablation. Scoring ends at a safety stop. We did not evaluate the geometry planner on the full courses under this protocol.",
   "anchor": 1.44,
   "tracks": [],
   "fps": 25,

@@ -1,10 +1,13 @@
 'use strict';
-const $=id=>document.getElementById(id), all=window.experiments;
+const scope=document.getElementById('comparison-gallery') || document;
+const prefix=scope===document?'':'cmp-';
+const base=prefix?'comparison/':'';
+const $=id=>document.getElementById(prefix+id), all=window.experiments;
 const groups={
- posts:['离散踏脚石','路段接管'], beams:['双梁转单梁','路段接管'],stairs:['非均匀楼梯','路段接管'],
- ramp:['入口与上坡','五步窗口'],foot:['离散踏脚石','五步窗口'],step:['非均匀楼梯','五步窗口'],
- sink:['隐藏沉陷','报警后重选'],short:['隐藏沉陷','撤脚记忆 · 内部'],feedback:['隐藏沉陷','执行反馈 · 内部'],
- back:['长程回退','承重记忆 · 内部'],whole:['混合地形','整图冷启动'],geometry:['几何长段','预测消融 · 内部']
+ posts:['Stepping stones','Segment starts'], beams:['Merging beams','Segment starts'],stairs:['Uneven stairs','Segment starts'],
+ ramp:['Ramp approach','Five-step trials'],foot:['Stepping stones','Five-step trials'],step:['Uneven stairs','Five-step trials'],
+ sink:['Hidden support failure','Local retry'],short:['Hidden support failure','Withdrawal'],feedback:['Hidden support failure','Execution feedback'],
+ back:['Long retreat','Load-bearing memory'],whole:['Mixed terrain','Full course'],geometry:['Segments','Prediction ablation']
 };
 const byGroup=g=>all.filter(r=>r.group===g);
 const map=['Nav','Nav2','Nav3'];
@@ -13,7 +16,7 @@ const format=seconds=>{
  const cs=Math.round(seconds*100);
  return Math.floor(cs/6000)+':'+(cs%6000/100).toFixed(2).padStart(5,'0');
 };
-const btn=(key,text,style='',g='')=>'<button class="'+style+'" data-key="'+key+'" data-group="'+g+'">'+text+'</button>';
+const btn=(key,text,style='',g='')=>'<button class="'+style+'" data-key="'+key+'" data-category="'+g+'">'+text+'</button>';
 const table=(id,head,body)=>{
  $(id).innerHTML='<thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(([title,...row])=>
     '<tr class="'+(title==='Ours'?'ours':'')+'"><th scope="row">'+title+'</th>'+row.map(a=>'<td>'+(a||'<small>—</small>')+'</td>').join('')+'</tr>').join('')+'</tbody>';
@@ -21,7 +24,7 @@ const table=(id,head,body)=>{
 function buildTables(){
  const approaches=[
   ['FDM + MPPI','FDM'],['TACOS / adapted','TACOS'],['TGI','TGI'],
-  ['Geometric Foothold Planner','G'],['局部重选 · Medeiros 启发','LocalRetry'],['Ours','ours']
+  ['Geometric Foothold Planner','G'],['Local retry (Medeiros-inspired)','LocalRetry'],['Ours','ours']
  ];
  const columns=[['posts','foot'],['beams'],['stairs','step'],['ramp'],['sink'],['back'],['whole']];
  const cell=(id,g)=>{
@@ -30,27 +33,27 @@ function buildTables(){
    return t?[{key:c.key,ok:t.ok}]:[];
   });
   if(!entries.length)return '';
-  const label=['posts','stairs'].includes(g)?'路段 ':['foot','step'].includes(g)?'五步 ':'';
+  const label=['posts','stairs'].includes(g)?'Segment ':['foot','step'].includes(g)?'5 steps ':'';
   const preferred=['beams','stairs','step'].includes(g)?entries.find(r=>lookup(r.key).map==='Nav2'):null;
   return btn((preferred||entries[0]).key,label+entries.filter(r=>r.ok).length+'/'+entries.length,'',g);
  };
- table('matrixTable',['方法',...columns.map(col=>({beams:'双梁 / 转单梁',stairs:'规则 / 非均匀楼梯'}[col[0]]||groups[col[0]][0]))],approaches.map(([title,id])=>[title,...columns.map(col=>col.map(g=>cell(id,g)).join(''))]));
+ table('matrixTable',['Method',...columns.map(col=>({beams:'Parallel / merging beams',stairs:'Regular / uneven stairs'}[col[0]]||groups[col[0]][0]))],approaches.map(([title,id])=>[title,...columns.map(col=>col.map(g=>cell(id,g)).join(''))]));
  const whole=byGroup('whole');
  const record=(arm,id)=>{
   const rows=whole.map(c=>[c,c.tracks.find(t=>t.method===id)]);
   const success=rows.filter(([,t])=>t.ok).length;
   const mean=rows.reduce((sum,[,t])=>sum+t.value,0)/rows.length;
-  return [arm,...map.map(m=>rows.filter(([c])=>c.map===m).map(([c,t])=>btn(c.key,c.src+(t.ok?' 到达':' 触底'),t.ok?'pass':'fail')).join('')),
-    success+'/6',id==='FDM'?'未判定':'0/6',id==='FDM'?'6/6':'0/6',mean.toFixed(3)+' m'];
+  return [arm,...map.map(m=>rows.filter(([c])=>c.map===m).map(([c,t])=>btn(c.key,c.src+(t.ok?' reached G':' floor contact'),t.ok?'pass':'fail')).join('')),
+    success+'/6',id==='FDM'?'Unscored':'0/6',id==='FDM'?'6/6':'0/6',mean.toFixed(3)+' m'];
  };
- table('wholeTable',['方法',...map,'到达率','摔倒率','触底率','有效推进距离'],[
-  record('FDM + MPPI','FDM'),['Geometric Foothold Planner',...map.map(m=>btn(byGroup('foot').find(r=>r.map===m).key,'仅五步对照')),null,null,null,null],record('Ours','K300')]);
+ table('wholeTable',['Method',...map,'Arrivals','Falls','Floor contacts','Net progress'],[
+  record('FDM + MPPI','FDM'),['Geometric Foothold Planner',...map.map(m=>btn(byGroup('foot').find(r=>r.map===m).key,'Five-step trials only')),null,null,null,null],record('Ours','K300')]);
  const seg=['S_A','A_B1','B1_C1','C1_G','B2_C2','C2_D2','D2_G'];
  const internalRows=map.map(m=>{
   const get=(g,label)=>byGroup(g).filter(c=>c.map===m).map(c=>btn(c.key,typeof label==='string'?label:label(c))).join('');
-  return [m,...seg.map(k=>btn('H1_'+m.toLowerCase()+'_'+k,k.replace('_',' → '))),get('short','撤脚'),get('back','回退'),get('feedback',c=>c.title.includes('近刚性')?'近刚性':'沉陷')];
+  return [m,...seg.map(k=>btn('H1_'+m.toLowerCase()+'_'+k,k.replace('_',' → '))),get('short','Withdrawal'),get('back','Retreat'),get('feedback',c=>c.key.includes('near_rigid')?'Nearly rigid':'Yielding')];
  });
- table('internalTable',['地图','起步','上坡','梁','楼梯','踏脚石','接近段','终点','短程记忆','长程记忆','执行反馈'],internalRows);
+ table('internalTable',['Course','Start','Ramp','Beams','Stairs','Stepping stones','Approach','Finish','Short withdrawal','Long retreat','Feedback'],internalRows);
 }
 
 const {I,II,detail}=window.scores;
@@ -69,9 +72,9 @@ const isRoute=c=>['posts','beams','stairs'].includes(c.group);
 const route=c=>c.src+' → '+c.dst;
 const titleOf=c=>c.title.split(/\s{2,}/)[0];
 const numberOf=c=>'#'+c.key.split('_').at(-1);
-const geoNames=['起步平台','入口与上坡','梁段','下楼至终点','离散踏脚石','终点前踏块','踏上终点平台'];
+const geoNames=['Start platform','Ramp approach','Beams','Stairs to goal','Stepping stones','Final stepping stones','Goal platform'];
 const routeNames=['S → A','A → B1','B1 → C1','C1 → G','B2 → C2','C2 → D2','D2 → G'];
-const geometryName=c=>c.title==='B1 → C1'?(c.map==='Nav'?'双梁':'双梁转单梁'):geoNames[routeNames.indexOf(c.title)];
+const geometryName=c=>c.title==='B1 → C1'?(c.map==='Nav'?'Parallel beams':'Merging beams'):geoNames[routeNames.indexOf(c.title)];
 const courses=[...byGroup('whole'),...byGroup('beams'),...byGroup('stairs'),...byGroup('posts')];
 const windows=[...byGroup('ramp'),...byGroup('foot'),...byGroup('step')];
 const boardDefinitions=[
@@ -84,6 +87,7 @@ const boardDefinitions=[
 
 function paperTable(id,data,targets){
  const el=$(id),[head,...body]=data;
+ el.replaceChildren();
  const h=el.createTHead().insertRow();
  for(const col of head){
   const th=node('th','',col);th.scope='col';h.append(th);
@@ -98,8 +102,8 @@ function paperTable(id,data,targets){
    const c=lookup(key);
    const button=node('button','',value);
    button.dataset.key=key;
-   button.title='查看示例 · '+c.map+' · '+c.title;
-   button.setAttribute('aria-label',method+' '+head[i+1]+' '+value+'，'+button.title);
+   button.title='View example · '+c.map+' · '+c.title;
+   button.setAttribute('aria-label',method+' '+head[i+1]+' '+value+', '+button.title);
    td.append(button);
   });
  });
@@ -110,7 +114,7 @@ function compactTable(el){
  out.setAttribute('aria-labelledby',el.getAttribute('aria-labelledby'));
  const fields=Array.from(el.rows[0].cells);
  const methods=Array.from(el.tBodies[0].rows);
- const row=out.createTHead().insertRow();row.append(node('th','','指标'));
+ const row=out.createTHead().insertRow();row.append(node('th','','Metric'));
  for(const r of methods)row.append(node('th','',r.cells[0].textContent));
  const body=out.createTBody();
  for(let i=1;i<fields.length;i++){
@@ -121,7 +125,7 @@ function compactTable(el){
  el.after(out);
 }
 function renderTables(){
- // 表内链接指向对应条件的示例，表格始终显示全部样本成绩。
+ // A cell links to a representative clip. Its value includes all trials.
  paperTable('systemTable',I,[
   ['nav_S','nav2_S_B1_C1','nav_B2_B2_C2','nav3_S_C1_G','nav2_S_B1_C1','nav3_B2_B2_C2'],
   [null,'nav3_S_B1_C1','nav2_B2_B2_C2','nav_S_C1_G','nav_S_C1_G','nav_S_C1_G'],
@@ -131,12 +135,12 @@ function renderTables(){
   ['P_nav2_B2_47','P_nav_B2_157','P_nav2_S_149','P_nav3_S_445'],
   ['P_nav2_B2_47','P_nav3_B2_124','P_nav2_S_198','P_nav3_S_445']
  ]);
- for(const el of document.querySelectorAll('.paper table'))compactTable(el);
+ for(const el of scope.querySelectorAll('.paper table'))compactTable(el);
  buildTables();
 }
 
 // Each section has an independent source, playback rate, loop and selected case.
-function sidebar(sec,items,c,choose){
+function sidebar(sec,items,c,choose,id){
  const pick=sec.querySelector('.selection'),list=sec.querySelector('.list');
  const focused=sec.querySelector('aside :focus')?.dataset.slot;
  pick.replaceChildren();list.replaceChildren();
@@ -160,49 +164,49 @@ function sidebar(sec,items,c,choose){
   list.append(b);
  };
  const local=items.filter(r=>r.map===c.map);
- if(sec.id==='sink'){
-  const rigid=r=>r.title.includes('近刚性');
-  chooser('实验类型',[['sink','局部重选'],['feedback','执行反馈 · 内部']].map(([group,label])=>
+ if(id==='sink'){
+  const rigid=r=>r.key.includes('near_rigid');
+  chooser('Experiment',[['sink','Local retry'],['feedback','Execution feedback']].map(([group,label])=>
     [label,c.group===group,items.find(r=>r.group===group&&r.map===c.map&&rigid(r)===rigid(c))]));
   for(const flag of [false,true]){
-   group(flag?'近刚性对照':'承重后下沉','同一探测指令');
+   group(flag?'Nearly rigid':'Yielding','Same probe command');
    for(const n of ['Nav2','Nav3']){
     const r=items.find(r=>r.map===n&&r.group===c.group&&flag===rigid(r));
-    row(r,n,n==='Nav2'?'H0 起步踏面':'H1 离散踏块');
+    row(r,n,n==='Nav2'?'H0 · Start panel':'H1 · Stepping stone');
    }
   }
- }else if(sec.id==='memory'){
+ }else if(id==='memory'){
   for(const g of ['back','short']){
-   group(g==='back'?'长程回退':'短程撤脚',g==='back'?'保持朝向退回 B2':'沉陷后恢复承重');
-   for(const r of byGroup(g))row(r,r.map,g==='back'?'B2 → C2 → B2':'H1 离散踏块');
+   group(g==='back'?'Long retreat':'Short withdrawal',g==='back'?'Back to B2':'Regain support');
+   for(const r of byGroup(g))row(r,r.map,g==='back'?'B2 → C2 → B2':'H1 · Stepping stone');
   }
  }else{
-  chooser('地图',map.map(n=>{
+  chooser('Course',map.map(n=>{
    const next=items.find(r=>r.map===n&&r.group===c.group&&r.src===c.src&&
                     (r.group!=='geometry'||c.title===r.title));
    return [n,c.map===n,next];
   }));
-  if(sec.id==='table-I'){
-   group('整图导航','FDM + MPPI 与 Ours');
-   for(const r of local.filter(r=>r.group==='whole'))row(r,route(r),r.src==='S'?'起步平台出发':'中部平台出发');
-   group('局部路段','FDM + MPPI、TGI 与 Ours');
+  if(id==='table-I'){
+   group('Full course','FDM + MPPI, Ours');
+   for(const r of local.filter(r=>r.group==='whole'))row(r,route(r),r.src==='S'?'Start platform':'Central platform');
+   group('Segments','FDM + MPPI, TGI, Ours');
    for(const r of local.filter(isRoute))row(r,route(r),titleOf(r));
-  }else if(sec.id==='table-II'){
+  }else if(id==='table-II'){
    for(const g of ['ramp','foot','step']){
     const subset=local.filter(r=>r.group===g);
     if(!subset.length)continue;
-    group(titleOf(subset[0]),subset.length+' 组');
+    group(titleOf(subset[0]),subset.length+(subset.length===1?' trial':' trials'));
     for(const r of subset){
      const score=detail[r.key].TACOS;
-     const labels={'#149':'定位丢失','#198':'指令保护','#445':'倾角越限','#124':'仅发出三步',
-                   '#127':'定位丢失','#157':'等待撤回','#477':'定位丢失'};
-     row(r,numberOf(r),score.passed?'两组均通过':('TACOS '+labels[numberOf(r)]));
+     const labels={'#149':'Localization loss','#198':'Command limit','#445':'Tilt limit','#124':'Only 3 steps issued',
+                   '#127':'Localization loss','#157':'Withdrawal pending','#477':'Localization loss'};
+     row(r,numberOf(r),score.passed?'Both passed':('TACOS · '+labels[numberOf(r)]));
     }
    }
   }else{
    for(const [i,title] of routeNames.entries()){
-    if(i===0)group('S 出发','经 B1、C1、D1');
-    if(i===4)group('B2 出发','经 C2、D2');
+    if(i===0)group('From S','via B1, C1, D1');
+    if(i===4)group('From B2','via C2, D2');
     const r=local.find(x=>x.title===title);
     row(r,title,geometryName(r));
    }
@@ -217,36 +221,36 @@ function sidebar(sec,items,c,choose){
 function metricBox(sec,c){
  const area=sec.querySelector('.metrics'),tip=sec.querySelector('.tip'),d=detail[c.key];
  area.replaceChildren();tip.replaceChildren();
- let heading='本段结果',subtitle='',columns=[],rows=[],message='';
+ let heading='Segment results',subtitle='',columns=[],rows=[],message='';
  const label=t=>t.method==='FDM'?'FDM + MPPI':t.method==='TACOS'?'TACOS RGB':t.title;
  if(c.group==='whole'||isRoute(c)){
   const whole=c.group==='whole';
-  heading=whole?'本局结果':'本段结果';subtitle=whole?'整图到达':'局部判定';
-  columns=['方法',whole?'到达 / 触底':'通过 / 触底',whole?'净推进':'早期推进'];
-  rows=c.tracks.map(t=>[label(t),t.ok?'通过':t.hold!=null?'触底':'绕过 C2',
+  heading=whole?'Run results':'Segment results';subtitle=whole?'Full course':'Checkpoint';
+  columns=['Method','Outcome',whole?'Net progress':'Early progress'];
+  rows=c.tracks.map(t=>[label(t),t.ok?'Pass':t.hold!=null?'Floor contact':'Bypassed C2',
                          (whole?t.value:d[t.method].early).toFixed(3)+' m']);
-  message=whole?'整图从趴姿开始。脚先触底时停止计分，不能据此判定机器人随后一定摔倒。':
-      'TGI 接收路段目标，另两组保持终点 G。早期推进受提前停机影响，不能直接换算为稳定行走速度。';
-  if(d.K300.nearest_m)message='Ours 距 C2 圆心最近为 '+d.K300.nearest_m.toFixed(3)+' m，超出 0.50 m 判定半径。此段记为未通过，整图到达 G 的结果保留。';
+  message=whole?'The robot starts lying down. A foot touching the floor ends scoring. Subsequent falls were not assessed.':
+      'TGI targets the local checkpoint. FDM and our system target G. Early stops affect progress, so this measure cannot establish steady walking speed.';
+  if(d.K300.nearest_m)message='Our robot came within '+d.K300.nearest_m.toFixed(3)+' m of C2, outside the 0.50 m radius. It missed this checkpoint and reached G on the full course.';
  }else if(isWindow(c)){
-  heading='当前窗口';subtitle='Table II 配对';
-  columns=['方法','首载','五步','至 5 秒'];
+  heading='Five-step trial';subtitle='Table II';
+  columns=['Method','Load','Steps','At 5 s'];
   rows=c.tracks.slice(1).map(t=>{
     const a=d[t.method];
-    return [label(t),a.load?'通过':'未通过',a.n+'/5',a.survived?'存活':'停机'];
+    return [label(t),a.load?'Pass':'Fail',a.n+'/5',a.survived?'Active':'Stopped'];
   });
-  message='左栏为几何参照，中栏为 TACOS RGB，右栏为完整预测。此例首触误差分别为 TACOS '+d.TACOS.error.toFixed(2)+' mm、Ours '+d.FB.error.toFixed(2)+' mm。';
+  message='From left to right, the videos show geometry only, TACOS RGB and our full predictor. First-contact error was '+d.TACOS.error.toFixed(2)+' mm for TACOS and '+d.FB.error.toFixed(2)+' mm for our method.';
  }else if(c.group==='sink'){
-  columns=['方法','10 秒内恢复','净推进'];
-  rows=c.tracks.map(t=>[t.title,t.ok?'通过':'未通过',t.value.toFixed(3)+' m']);
-  message='橙色标记指定受力面。左上角近景为 0.25× 慢放，主画面使用原始时钟。';
+  columns=['Method','Recovery by 10 s','Net progress'];
+  rows=c.tracks.map(t=>[t.title,t.ok?'Pass':'Fail',t.value.toFixed(3)+' m']);
+  message='Orange marks the test surface. The inset replays the contact at 0.25× while the main view runs at normal speed.';
  }else if(c.group==='geometry'){
-  message='左栏仅用几何，中栏的预测器不接收本体输入，右栏为完整方法。这些连续路段仅用于展示，不计入两张主表。';
+  message='The left view uses geometry alone. The middle view removes proprioception from the predictor. The right view shows our full method. These illustrations do not enter either main table.';
  }else{
-  heading='配对结果';columns=d.columns;rows=d.rows;
-  message=c.group==='back'?'在 C2 切换目标并保持原朝向，比较各组最大稳定回退距离及是否返回 B2。':
-    c.group==='short'?'各时间相对于检测到支撑失效的时刻。横线表示未达到对应恢复阶段。':
-     '关闭高层反馈、步末反馈和在线反馈使用相同的低层保护。停机延录不计分。';
+  heading='Paired results';columns=d.columns;rows=d.rows;
+  message=c.group==='back'?'At C2 the goal switches to B2. The robot backs up without turning. We measure the longest stable retreat and whether it reaches B2.':
+    c.group==='short'?'Times start when the robot detects support failure. A dash means the robot did not reach that stage.':
+     'All three feedback settings retain the same low-level safeguards. Scoring ends at a safety stop.';
  }
  if(rows.length){
   const line=node('div','cup'),wrap=node('div','scroll'),tbl=node('table');
@@ -257,8 +261,8 @@ function metricBox(sec,c){
   for(const values of rows){
    const tr=body.insertRow();
    for(const value of values){
-    const bad=['未通过','触底','绕过 C2','停机'].includes(value);
-    tr.append(node('td',bad?'bad':value==='通过'?'ok':'',String(value)));
+    const bad=['Fail','Floor contact','Bypassed C2','Stopped'].includes(value);
+    tr.append(node('td',bad?'bad':value==='Pass'?'ok':'',String(value)));
    }
   }
   wrap.append(tbl);area.append(line,wrap);
@@ -273,35 +277,35 @@ function eventList(c){
   if(Number.isFinite(at)&&at>=0&&at<=c.duration+.02)events.push({at,label,type,lead});
  };
  if(c.group==='whole'||isRoute(c)){
-  if(c.anchor)add(c.anchor,'开始行走','',.2);
+  if(c.anchor)add(c.anchor,'Walking begins','',.2);
   for(const t of c.tracks){
    const result=t.outcome.split('·').at(-1).trim();
    if(!t.ok&&t.hold==null){
     const full=lookup(c.map.toLowerCase()+'_B2');
-    add(d.K300.nearest_s,'Ours 最接近 C2','sink',1.6);
-    add(full.tracks.at(-1).time-t.offset,'Ours 最终到 G','',2);
+    add(d.K300.nearest_s,'Ours · Closest to C2','sink',1.6);
+    add(full.tracks.at(-1).time-t.offset,'Ours · Reached G','',2);
    }else{
-    add(t.time,(t.method==='K300'?'Ours':t.method)+' '+result,t.ok?'':'stop',t.ok?1.6:.55);
+    add(t.time,(t.method==='K300'?'Ours':t.method)+' · '+result,t.ok?'':'stop',t.ok?1.6:.55);
    }
   }
  }else if(isWindow(c)){
-  add(c.anchor,'开始接管','',.6);
+  add(c.anchor,'Handover','',.6);
   for(const [arm,name] of [['TACOS','TACOS'],['FB','Ours']]){
-   if(d[arm].five)add(c.anchor+d[arm].fifth,name+' 第五步完成');
+   if(d[arm].five)add(c.anchor+d[arm].fifth,name+' · Step 5 complete');
   }
-  for(const t of c.tracks)if(t.hold!=null)add(t.hold/c.fps,(t.method==='G'?'几何组':'TACOS')+'停机','stop');
+  for(const t of c.tracks)if(t.hold!=null)add(t.hold/c.fps,(t.method==='G'?'Geometry':'TACOS')+' · Stop','stop');
  }else if(c.group==='sink'){
-  add(c.anchor,'踏面受力','sink',.35);
+  add(c.anchor,'Surface loaded','sink',.35);
  }else if(c.group==='geometry'){
-  add(d.split,'三组分叉');
-  for(const e of d.events)add(e.first_frame/25,e.panel+' 下沉 '+e.peak_mm.toFixed(1)+' mm','sink',.25);
+  add(d.split,'Methods diverge');
+  for(const e of d.events)add(e.first_frame/25,e.panel+' sinks '+e.peak_mm.toFixed(1)+' mm','sink',.25);
   for(const m of d.markers)add(m.s,m.label,'stop',m.lead);
-  for(const g of d.goals)add(g.s,g.label+'到 G','',1.6);
+  for(const g of d.goals)add(g.s,g.label+' · Reached G','',1.6);
  }else{
-  add(d.cut,{back:'在 C2 开始回退',short:'报警',feedback:'踏面受力'}[c.group],c.group==='feedback'?'sink':'');
+  add(d.cut,{back:'Retreat from C2',short:'Alarm',feedback:'Surface loaded'}[c.group],c.group==='feedback'?'sink':'');
   for(const at of new Set(d.stops.filter(t=>t!=null))){
    const names=d.rows.filter((r,i)=>d.stops[i]===at).map(r=>r[0]);
-   add(at,names.join('、')+'停机','stop');
+   add(at,names.join(', ')+' · Stop','stop');
   }
  }
  return events.sort((a,b)=>a.at-b.at);
@@ -309,6 +313,8 @@ function eventList(c){
 
 function player(id,items,initial){
  const sec=$(id);
+ const firstPoster=sec.querySelector('.initial video')?.poster;
+ sec.querySelector('.initial')?.remove();
  sec.append($('card').content.cloneNode(true));
  const find=s=>sec.querySelector(s);
  const video=find('video'),speed=find('select'),seek=find('.seek'),play=find('.play');
@@ -323,28 +329,38 @@ function player(id,items,initial){
   current=c;
   sec.dataset.current=c.key;
   video.pause();setLoop('');drag=false;
-  sidebar(sec,items,c,choose);
+  sidebar(sec,items,c,choose,id);
   metricBox(sec,c);
-  const title=c.map+'　'+c.title.trim().replace(/ +/g,' ');
+  const title=c.map+' · '+c.title.trim().replace(/  +/g,' · ');
   find('h3').textContent=title;
   const arms=c.tracks.map(t=>t.title);
   if(c.group==='geometry')arms.push('Geometry only','No proprioception','Ours');
-  find('.methods').textContent=arms.join('　/　');
+  find('.methods').textContent=arms.join(' / ');
   video.setAttribute('aria-label',title+' '+arms.join(' '));
   video.style.aspectRatio=c.fps===25?'16 / 9':c.cols===2?'1920 / 888':'1920 / 692';
-  video.poster=c.poster;video.src=c.file;
+  video.poster=(c.key===initial && firstPoster) || (base+c.poster+'?v=en2');
+  video.src=base+'media/'+c.file.split('/').pop();
+  video.onloadedmetadata=()=>{find('.warning').hidden=true};
+  video.onerror=()=>{
+   if(video.src===c.file){find('.warning').hidden=false;return}
+   const where=video.currentTime;
+   const resume=!video.paused || video.readyState===0;
+   video.src=c.file;
+   find('.save').href=c.file;
+   if(resume)start(where);
+  };
   video.defaultPlaybackRate=video.playbackRate=Number(speed.value);
-  find('.url').href='#v-'+c.key;
-  find('.mp4').href='watch.html?clip='+encodeURIComponent(c.key);
-  find('.save').href=c.file;
+  find('.url').href=base+'?v=en2#v-'+c.key;
+  find('.mp4').href=base+'watch.html?v=en2&clip='+encodeURIComponent(c.key);
+  find('.save').href=video.src;
   find('.note').textContent=c.note;
   find('.warning').hidden=true;
   find('.duration').textContent=format(c.duration);
   find('.time').textContent='0:00.00';
   seek.max=c.duration;seek.value=0;
-  play.textContent='播放';
+  play.textContent='Play';
   common.hidden=!(c.common&&c.common<c.duration-.04);
-  events.replaceChildren(node('span','label','跳到'));
+  events.replaceChildren(node('span','label','Jump to'));
   for(const e of eventList(c)){
    const chip=action('','jump '+e.type,()=>{
     if(loopMode==='common'&&e.at>=c.common-.05)setLoop('');
@@ -357,12 +373,12 @@ function player(id,items,initial){
   const singles=find('.singles');
   singles.replaceChildren();
   for(const t of c.tracks.filter(t=>t.tag)){
-   if(!singles.childElementCount)singles.append(node('span','','单路录像'));
+   if(!singles.childElementCount)singles.append(node('span','','Individual views'));
    const a=node('a','',t.title+' ↗');
-   a.href='watch.html?clip='+encodeURIComponent(c.key)+'&track='+encodeURIComponent(t.tag);
+   a.href=base+'watch.html?v=en2&clip='+encodeURIComponent(c.key)+'&track='+encodeURIComponent(t.tag);
    a.target='_blank';a.rel='noopener';singles.append(a);
   }
-  for(const b of document.querySelectorAll('.index button[data-key]')){
+  for(const b of scope.querySelectorAll('.index button[data-key]')){
    if(items.some(r=>r.key===b.dataset.key))b.classList.toggle('chosen',b.dataset.key===c.key);
   }
   if(autoplay)start(0);
@@ -396,11 +412,10 @@ function player(id,items,initial){
  for(const e of ['waiting','playing','canplay','pause','ended','emptied','error']){
   video.addEventListener(e,updateBuffer);
  }
- video.onplay=()=>{play.textContent='暂停';cancelAnimationFrame(raf);animate()};
- video.onpause=()=>{cancelAnimationFrame(raf);play.textContent=video.ended?'重播':'播放';update()};
+ video.onplay=()=>{play.textContent='Pause';cancelAnimationFrame(raf);animate()};
+ video.onpause=()=>{cancelAnimationFrame(raf);play.textContent=video.ended?'Replay':'Play';update()};
  video.onended=()=>{if(loopMode==='common')start(Math.max(0,current.anchor-.35))};
  video.onseeked=update;
- video.onerror=()=>{find('.warning').hidden=false};
  video.onclick=()=>{if(!video.controls)toggle()};
  video.onkeydown=e=>{
   if(video.controls)return;
@@ -441,14 +456,15 @@ function jumpTo(key,autoplay){
  card.choose(lookup(key),autoplay);
  const target=card.sec.querySelector('.body');
  if(autoplay){
-  history.replaceState(null,'','#v-'+key);
+  history.replaceState(null,'','#'+prefix+'v-'+key);
   const m=detail[key]?.K300;
   if(m?.nearest_s)card.video.currentTime=m.nearest_s-1.6;
  }
  target.scrollIntoView({block:'start'});
 }
 function followHash(){
- const hash=location.hash.slice(1);
+ if(!location.hash.startsWith('#'+prefix))return;
+ const hash=location.hash.slice(1+prefix.length);
  if(hash.startsWith('v-'))jumpTo(hash.slice(2),false);
  else if(hash==='watch')$('table-I').scrollIntoView();
  else if(hash==='index'){$('matrix').open=true;$('index').scrollIntoView()}
@@ -458,10 +474,10 @@ function followHash(){
 }
 renderTables();
 for(const def of boardDefinitions)player(...def);
-for(const b of document.querySelectorAll('[data-key]')){
+for(const b of scope.querySelectorAll('[data-key]')){
  const c=lookup(b.dataset.key);
  if(!c)throw Error('Missing case '+b.dataset.key);
- if(!b.title)b.title='查看 '+c.map+' · '+c.title;
+ if(!b.title)b.title='View '+c.map+' · '+c.title;
  b.onclick=()=>jumpTo(c.key,true);
 }
 $('print').onclick=()=>window.print();

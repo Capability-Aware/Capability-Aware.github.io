@@ -1,4 +1,4 @@
-const checkpoints={"forward": [["起步", 0], ["B1 梅花桩", 10.116], ["B2 梅花桩", 22.182], ["C 错位楼梯", 33.668], ["D 变距梁", 59.588], ["终点", 71.82]], "reverse": [["起步", 0], ["D 变距梁", 10.038], ["C 错位楼梯", 23.624], ["B2 梅花桩", 36.192], ["B1 梅花桩", 50.064], ["终点", 59.756]]};
+const checkpoints={"forward": [["Start", 0], ["B1 Stones", 10.116], ["B2 Stones", 22.182], ["C Split stairs", 33.668], ["D Variable-spacing beams", 59.588], ["Finish", 71.82]], "reverse": [["Start", 0], ["D Variable-spacing beams", 10.038], ["C Split stairs", 23.624], ["B2 Stones", 36.192], ["B1 Stones", 50.064], ["Finish", 59.756]]};
 
 // Keep a separate player for every selected route or contact close-up.
 const template = document.querySelector('#replay');
@@ -26,7 +26,7 @@ for (const link of document.querySelectorAll('a[data-title]')) {
       for (const [label, t] of marks) {
         const button = document.createElement('button');
         button.textContent = label;
-        button.title = t ? '从首次承重前 1.4 秒开始播放' : '从头播放';
+        button.title = t ? 'Play from 1.4 s before first load' : 'Play from the start';
         button.addEventListener('click', () => {
           player.currentTime = t;
           player.play().catch(() => {});

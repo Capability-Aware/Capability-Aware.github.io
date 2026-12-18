@@ -2,12 +2,12 @@ window.scores = {
  "I": [
   [
    "Method",
-   "整图到达",
-   "梁段",
-   "离散踏石",
-   "下楼至终点",
-   "局部总通过",
-   "早期推进"
+   "Full course",
+   "Beams",
+   "Stepping stones",
+   "Stairs to goal",
+   "All segments",
+   "Early progress"
   ],
   [
    "FDM + MPPI",
@@ -40,10 +40,10 @@ window.scores = {
  "II": [
   [
    "Method",
-   "首触误差 ↓",
-   "首步承重 ↑",
-   "前五步合格 ↑",
-   "五步合格且存活至5秒 ↑"
+   "First-contact error ↓",
+   "First step loaded ↑",
+   "Five qualified steps ↑",
+   "Five steps and survival to 5 s ↑"
   ],
   [
    "TACOS RGB",
@@ -634,30 +634,30 @@ window.scores = {
   "F_H1_near_rigid_On_m": {},
   "H2_nav_B2_C2_B2": {
    "columns": [
-    "方法",
-    "回到 B2",
-    "倒退 m",
-    "换撑",
-    "误差 cm"
+    "Method",
+    "Back at B2",
+    "Retreat (m)",
+    "Transfers",
+    "Error (cm)"
    ],
    "rows": [
     [
-     "无足迹",
-     "未通过",
+     "No memory",
+     "Fail",
      "0.641",
      "32/39",
      "241.3"
     ],
     [
-     "仅位置",
-     "未通过",
+     "Position only",
+     "Fail",
      "1.582",
      "54/63",
      "150.8"
     ],
     [
-     "承重记忆",
-     "通过",
+     "Load-bearing memory",
+     "Pass",
      "2.956",
      "116/129",
      "7.9"
@@ -672,30 +672,30 @@ window.scores = {
   },
   "H2_nav2_B2_C2_B2": {
    "columns": [
-    "方法",
-    "回到 B2",
-    "倒退 m",
-    "换撑",
-    "误差 cm"
+    "Method",
+    "Back at B2",
+    "Retreat (m)",
+    "Transfers",
+    "Error (cm)"
    ],
    "rows": [
     [
-     "无足迹",
-     "未通过",
+     "No memory",
+     "Fail",
      "0.751",
      "33/44",
      "219.8"
     ],
     [
-     "仅位置",
-     "未通过",
+     "Position only",
+     "Fail",
      "0.160",
      "5/11",
      "278.1"
     ],
     [
-     "承重记忆",
-     "通过",
+     "Load-bearing memory",
+     "Pass",
      "2.893",
      "140/162",
      "4.3"
@@ -710,30 +710,30 @@ window.scores = {
   },
   "H2_nav3_B2_C2_B2": {
    "columns": [
-    "方法",
-    "回到 B2",
-    "倒退 m",
-    "换撑",
-    "误差 cm"
+    "Method",
+    "Back at B2",
+    "Retreat (m)",
+    "Transfers",
+    "Error (cm)"
    ],
    "rows": [
     [
-     "无足迹",
-     "未通过",
+     "No memory",
+     "Fail",
      "0.399",
      "18/25",
      "269.2"
     ],
     [
-     "仅位置",
-     "未通过",
+     "Position only",
+     "Fail",
      "1.550",
      "57/62",
      "155.2"
     ],
     [
-     "承重记忆",
-     "通过",
+     "Load-bearing memory",
+     "Pass",
      "2.998",
      "124/132",
      "16.4"
@@ -748,26 +748,26 @@ window.scores = {
   },
   "H2_MS_nav_B2": {
    "columns": [
-    "方法",
-    "重新承重",
-    "在线放行",
-    "异足换撑"
+    "Method",
+    "Load restored",
+    "Confirmed",
+    "Other leg"
    ],
    "rows": [
     [
-     "无足迹",
+     "No memory",
      "—",
      "—",
      "—"
     ],
     [
-     "仅位置",
+     "Position only",
      "0.388 s",
      "0.440 s",
      "1.120 s"
     ],
     [
-     "承重记忆",
+     "Load-bearing memory",
      "0.388 s",
      "0.440 s",
      "1.120 s"
@@ -782,26 +782,26 @@ window.scores = {
   },
   "H2_MS_nav2_B2": {
    "columns": [
-    "方法",
-    "重新承重",
-    "在线放行",
-    "异足换撑"
+    "Method",
+    "Load restored",
+    "Confirmed",
+    "Other leg"
    ],
    "rows": [
     [
-     "无足迹",
+     "No memory",
      "—",
      "—",
      "—"
     ],
     [
-     "仅位置",
+     "Position only",
      "0.324 s",
      "0.380 s",
      "3.780 s"
     ],
     [
-     "承重记忆",
+     "Load-bearing memory",
      "0.324 s",
      "0.380 s",
      "3.780 s"
@@ -816,26 +816,26 @@ window.scores = {
   },
   "H2_MS_nav3_B2": {
    "columns": [
-    "方法",
-    "重新承重",
-    "在线放行",
-    "异足换撑"
+    "Method",
+    "Load restored",
+    "Confirmed",
+    "Other leg"
    ],
    "rows": [
     [
-     "无足迹",
+     "No memory",
      "—",
      "—",
      "—"
     ],
     [
-     "仅位置",
+     "Position only",
      "0.308 s",
      "0.360 s",
      "0.560 s"
     ],
     [
-     "承重记忆",
+     "Load-bearing memory",
      "0.308 s",
      "0.360 s",
      "0.560 s"
@@ -850,30 +850,30 @@ window.scores = {
   },
   "H3_H0_moving": {
    "columns": [
-    "方法",
-    "连续运动",
-    "受载 ms",
-    "异足换撑",
-    "推进 cm"
+    "Method",
+    "Continued",
+    "Loaded (ms)",
+    "Other leg",
+    "Gain (cm)"
    ],
    "rows": [
     [
-     "关闭反馈",
-     "未通过",
+     "No feedback",
+     "Fail",
      "12",
      0,
      "+3.6"
     ],
     [
-     "步末反馈",
-     "未通过",
+     "Step-end feedback",
+     "Fail",
      "12",
      0,
      "+3.6"
     ],
     [
-     "实时反馈",
-     "通过",
+     "Online feedback",
+     "Pass",
      "0",
      23,
      "+83.7"
@@ -888,30 +888,30 @@ window.scores = {
   },
   "H3_H0_near_rigid": {
    "columns": [
-    "方法",
-    "连续运动",
-    "受载 ms",
-    "异足换撑",
-    "推进 cm"
+    "Method",
+    "Continued",
+    "Loaded (ms)",
+    "Other leg",
+    "Gain (cm)"
    ],
    "rows": [
     [
-     "关闭反馈",
-     "通过",
+     "No feedback",
+     "Pass",
      "4,242",
      26,
      "+69.6"
     ],
     [
-     "步末反馈",
-     "通过",
+     "Step-end feedback",
+     "Pass",
      "4,792",
      23,
      "+62.0"
     ],
     [
-     "实时反馈",
-     "通过",
+     "Online feedback",
+     "Pass",
      "4,792",
      23,
      "+62.0"
@@ -926,30 +926,30 @@ window.scores = {
   },
   "H3_H1_moving": {
    "columns": [
-    "方法",
-    "连续运动",
-    "受载 ms",
-    "异足换撑",
-    "推进 cm"
+    "Method",
+    "Continued",
+    "Loaded (ms)",
+    "Other leg",
+    "Gain (cm)"
    ],
    "rows": [
     [
-     "关闭反馈",
-     "未通过",
+     "No feedback",
+     "Fail",
      "1,340",
      1,
      "+12.0"
     ],
     [
-     "步末反馈",
-     "未通过",
+     "Step-end feedback",
+     "Fail",
      "3,870",
      0,
      "+6.8"
     ],
     [
-     "实时反馈",
-     "通过",
+     "Online feedback",
+     "Pass",
      "8",
      17,
      "+47.6"
@@ -964,30 +964,30 @@ window.scores = {
   },
   "H3_H1_near_rigid": {
    "columns": [
-    "方法",
-    "连续运动",
-    "受载 ms",
-    "异足换撑",
-    "推进 cm"
+    "Method",
+    "Continued",
+    "Loaded (ms)",
+    "Other leg",
+    "Gain (cm)"
    ],
    "rows": [
     [
-     "关闭反馈",
-     "通过",
+     "No feedback",
+     "Pass",
      "9,444",
      8,
      "+21.9"
     ],
     [
-     "步末反馈",
-     "通过",
+     "Step-end feedback",
+     "Pass",
      "9,356",
      3,
      "+16.2"
     ],
     [
-     "实时反馈",
-     "通过",
+     "Online feedback",
+     "Pass",
      "8,814",
      9,
      "+26.4"
@@ -1003,12 +1003,12 @@ window.scores = {
   "H1_nav_S_A": {
    "markers": [
     {
-     "label": "去本体组停机后翻倒",
+     "label": "No proprioception · Fall after stop",
      "s": 27.44,
      "lead": 1.2
     },
     {
-     "label": "几何组停机",
+     "label": "Geometry · Stop",
      "s": 39.78,
      "lead": 1.2
     }
@@ -1032,12 +1032,12 @@ window.scores = {
   "H1_nav_C1_G": {
    "markers": [
     {
-     "label": "几何组停机后翻倒",
+     "label": "Geometry · Fall after stop",
      "s": 24.272,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 25.6,
      "lead": 1.2
     }
@@ -1046,7 +1046,7 @@ window.scores = {
    "goals": [
     {
      "arm": "K300",
-     "label": "完整系统",
+     "label": "Ours",
      "s": 37.94,
      "extra": 0.0,
      "hold_tilt": null
@@ -1057,12 +1057,12 @@ window.scores = {
   "H1_nav_B2_C2": {
    "markers": [
     {
-     "label": "几何组停机",
+     "label": "Geometry · Stop",
      "s": 54.36,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机后翻倒",
+     "label": "No proprioception · Fall after stop",
      "s": 58.78,
      "lead": 1.2
     }
@@ -1089,7 +1089,7 @@ window.scores = {
   "H1_nav_C2_D2": {
    "markers": [
     {
-     "label": "去本体组停机后翻倒",
+     "label": "No proprioception · Fall after stop",
      "s": 12.2,
      "lead": 1.2
     }
@@ -1101,12 +1101,12 @@ window.scores = {
   "H1_nav_D2_G": {
    "markers": [
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 7.02,
      "lead": 1.2
     },
     {
-     "label": "几何组停机后翻倒",
+     "label": "Geometry · Fall after stop",
      "s": 11.52,
      "lead": 1.2
     }
@@ -1115,7 +1115,7 @@ window.scores = {
    "goals": [
     {
      "arm": "K300",
-     "label": "完整系统",
+     "label": "Ours",
      "s": 21.9,
      "extra": 0.0,
      "hold_tilt": null
@@ -1126,12 +1126,12 @@ window.scores = {
   "H1_nav2_S_A": {
    "markers": [
     {
-     "label": "几何组停机",
+     "label": "Geometry · Stop",
      "s": 20.56,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 20.7,
      "lead": 1.2
     }
@@ -1151,7 +1151,7 @@ window.scores = {
   "H1_nav2_A_B1": {
    "markers": [
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 35.94,
      "lead": 1.2
     }
@@ -1163,12 +1163,12 @@ window.scores = {
   "H1_nav2_B1_C1": {
    "markers": [
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 3.76,
      "lead": 1.2
     },
     {
-     "label": "几何组停机",
+     "label": "Geometry · Stop",
      "s": 7.0,
      "lead": 1.2
     }
@@ -1180,12 +1180,12 @@ window.scores = {
   "H1_nav2_C1_G": {
    "markers": [
     {
-     "label": "几何组停机后翻倒",
+     "label": "Geometry · Fall after stop",
      "s": 25.066,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机后翻倒",
+     "label": "No proprioception · Fall after stop",
      "s": 26.7,
      "lead": 1.2
     }
@@ -1194,7 +1194,7 @@ window.scores = {
    "goals": [
     {
      "arm": "K300",
-     "label": "完整系统",
+     "label": "Ours",
      "s": 36.5,
      "extra": 0.0,
      "hold_tilt": null
@@ -1205,22 +1205,22 @@ window.scores = {
   "H1_nav2_B2_C2": {
    "markers": [
     {
-     "label": "几何组停机",
+     "label": "Geometry · Stop",
      "s": 52.26,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 52.26,
      "lead": 1.2
     },
     {
-     "label": "几何组倾角超 60°",
+     "label": "Geometry · Tilt over 60°",
      "s": 54.398,
      "lead": 0.9
     },
     {
-     "label": "去本体组倾角超 60°",
+     "label": "No proprioception · Tilt over 60°",
      "s": 54.398,
      "lead": 0.9
     }
@@ -1247,12 +1247,12 @@ window.scores = {
   "H1_nav2_C2_D2": {
    "markers": [
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 10.38,
      "lead": 1.2
     },
     {
-     "label": "几何组停机",
+     "label": "Geometry · Stop",
      "s": 10.5,
      "lead": 1.2
     }
@@ -1264,12 +1264,12 @@ window.scores = {
   "H1_nav2_D2_G": {
    "markers": [
     {
-     "label": "几何组停机倾斜",
+     "label": "Geometry · Tilt at stop",
      "s": 7.76,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机后翻倒",
+     "label": "No proprioception · Fall after stop",
      "s": 14.48,
      "lead": 1.2
     }
@@ -1278,7 +1278,7 @@ window.scores = {
    "goals": [
     {
      "arm": "K300",
-     "label": "完整系统",
+     "label": "Ours",
      "s": 18.06,
      "extra": 1.42,
      "hold_tilt": null
@@ -1289,12 +1289,12 @@ window.scores = {
   "H1_nav3_S_A": {
    "markers": [
     {
-     "label": "几何组停机",
+     "label": "Geometry · Stop",
      "s": 20.56,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 20.7,
      "lead": 1.2
     }
@@ -1320,12 +1320,12 @@ window.scores = {
   "H1_nav3_B1_C1": {
    "markers": [
     {
-     "label": "几何组停机后翻倒",
+     "label": "Geometry · Fall after stop",
      "s": 5.7,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 13.48,
      "lead": 1.2
     }
@@ -1337,12 +1337,12 @@ window.scores = {
   "H1_nav3_C1_G": {
    "markers": [
     {
-     "label": "去本体组停机后翻倒",
+     "label": "No proprioception · Fall after stop",
      "s": 28.102,
      "lead": 1.2
     },
     {
-     "label": "几何组停机后翻倒",
+     "label": "Geometry · Fall after stop",
      "s": 32.48,
      "lead": 1.2
     }
@@ -1351,7 +1351,7 @@ window.scores = {
    "goals": [
     {
      "arm": "K300",
-     "label": "完整系统",
+     "label": "Ours",
      "s": 44.96,
      "extra": 0.0,
      "hold_tilt": null
@@ -1383,12 +1383,12 @@ window.scores = {
   "H1_nav3_C2_D2": {
    "markers": [
     {
-     "label": "几何组停机后翻倒",
+     "label": "Geometry · Fall after stop",
      "s": 10.34,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机后翻倒",
+     "label": "No proprioception · Fall after stop",
      "s": 13.04,
      "lead": 1.2
     }
@@ -1400,17 +1400,17 @@ window.scores = {
   "H1_nav3_D2_G": {
    "markers": [
     {
-     "label": "几何组停机后翻倒",
+     "label": "Geometry · Fall after stop",
      "s": 14.76,
      "lead": 1.2
     },
     {
-     "label": "去本体组停机",
+     "label": "No proprioception · Stop",
      "s": 18.234,
      "lead": 1.2
     },
     {
-     "label": "去本体组倾角超 60°",
+     "label": "No proprioception · Tilt over 60°",
      "s": 20.004,
      "lead": 0.9
     }
@@ -1419,7 +1419,7 @@ window.scores = {
    "goals": [
     {
      "arm": "K300",
-     "label": "完整系统",
+     "label": "Ours",
      "s": 18.56,
      "extra": 4.68,
      "hold_tilt": 20.714

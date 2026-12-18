@@ -1,59 +1,59 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>多地形导航 · 展示索引</title>
+    <title>Mixed-terrain navigation · Route gallery</title>
     <meta name="robots" content="noindex,nofollow">
-    <link rel="stylesheet" href="demo.css?v=multi1">
+    <link rel="stylesheet" href="demo.css?v=en2">
   </head>
   <body>
     <main>
       <a class="back" href="../">← When the Ground Gives Way</a>
       <header>
         <div>
-          <h1>多地形导航</h1>
-          <p>4 套地形 · 8 条完整路线　｜　MuJoCo 仿真 · 在线规划与逐脚记忆 · 冻结 11235 控制器</p>
+          <h1>Mixed-terrain navigation</h1>
+          <p>Four courses · Eight complete routes · MuJoCo simulation · Online planning with per-foot memory and a fixed locomotion policy</p>
         </div>
         <div class="links">
-          <a href="../../assets/papers/paper4/combined.png" target="_blank" rel="noopener">nav 与 nav2 四线总览</a>
-          <a href="../../assets/papers/paper4/combined.pdf" target="_blank" rel="noopener">矢量 PDF</a>
+          <a href="../../assets/papers/paper4/combined.png" target="_blank" rel="noopener">Four routes on Nav and Nav2</a>
+          <a href="../../assets/papers/paper4/combined.pdf" target="_blank" rel="noopener">Vector PDF</a>
         </div>
       </header>
-      <nav class="quick" aria-label="地形索引">
-        <a href="#nav">原始地形</a>
-        <a href="#nav2">随机地形</a>
-        <a href="#nav3">旋转踏石</a>
-        <a href="#board">7 m 场地</a>
-        <a href="compare.html">双向对照 ↗</a>
-        <a href="../#results">三栏对照 ↗</a>
+      <nav class="quick" aria-label="Course index">
+        <a href="#nav">Original course</a>
+        <a href="#nav2">Randomized course</a>
+        <a href="#nav3">Rotated stones</a>
+        <a href="#board">7 m course</a>
+        <a href="compare.html">Compare directions ↗</a>
+        <a href="../#results">Simulation results ↗</a>
       </nav>
       <div class="grid">
         <section id="nav">
           <div class="bar">
             <div class="cap">
               <h2>nav</h2>
-              <span class="tag">原始地形</span>
+              <span class="tag">Original course</span>
             </div>
             <div class="links">
-              <a href="../../assets/papers/paper4/nav.png" target="_blank" rel="noopener">高清 PNG</a>
-              <a href="../../assets/papers/paper4/nav.pdf" target="_blank" rel="noopener">矢量 PDF</a>
+              <a href="../../assets/papers/paper4/nav.png" target="_blank" rel="noopener">Full-size PNG</a>
+              <a href="../../assets/papers/paper4/nav.pdf" target="_blank" rel="noopener">Vector PDF</a>
             </div>
           </div>
           <a class="map" href="../../assets/papers/paper4/nav.png" target="_blank" rel="noopener">
-            <img src="../../assets/papers/paper4/nav.png" alt="nav 两条机身实测轨迹，点击放大">
+            <img src="../../assets/papers/paper4/nav.png" alt="nav measured body paths on both routes. Select to enlarge.">
           </a>
           <div class="routes">
-            <a href="../../assets/videos/paper4/nav-s.mp4?v=web1" class="item s" data-title="nav　S → A → B1 → C1 → D1 → G">
+            <a href="../../assets/videos/paper4/nav-s.mp4?v=web1" class="item s" data-title="nav S → A → B1 → C1 → D1 → G">
               <i></i>S → A → B1 → C1 → D1 → G<small>188.052 s</small>
             </a>
-            <a href="../../assets/videos/paper4/nav-b2.mp4?v=web1" class="item b" data-title="nav　B2 → C2 → D2 → G">
+            <a href="../../assets/videos/paper4/nav-b2.mp4?v=web1" class="item b" data-title="nav B2 → C2 → D2 → G">
               <i></i>B2 → C2 → D2 → G<small>116.650 s</small>
             </a>
             <div class="clips">
-              <span>沉陷特写</span>
-              <a title="nav　B2 出发 · H1　首次承重 8.056 s" data-title="nav　B2 出发 · H1　首次承重 8.056 s" href="../../assets/videos/paper4/nav-b2-h1.mp4?v=web1">H1 · B2 出发</a>
-              <a title="nav　B2 出发 · H2　首次承重 28.354 s" data-title="nav　B2 出发 · H2　首次承重 28.354 s" href="../../assets/videos/paper4/nav-b2-h2.mp4?v=web1">H2 · B2 出发</a>
+              <span>Support failure close-ups</span>
+              <a title="nav B2 start · H1 First load at 8.056 s" data-title="nav B2 start · H1 First load at 8.056 s" href="../../assets/videos/paper4/nav-b2-h1.mp4?v=web1">H1 · B2 start</a>
+              <a title="nav B2 start · H2 First load at 28.354 s" data-title="nav B2 start · H2 First load at 28.354 s" href="../../assets/videos/paper4/nav-b2-h2.mp4?v=web1">H2 · B2 start</a>
             </div>
           </div>
         </section>
@@ -61,28 +61,28 @@
           <div class="bar">
             <div class="cap">
               <h2>nav2</h2>
-              <span class="tag">随机地形 · Seed 42</span>
+              <span class="tag">Randomized course · Seed 42</span>
             </div>
             <div class="links">
-              <a href="../../assets/papers/paper4/nav2.png" target="_blank" rel="noopener">高清 PNG</a>
-              <a href="../../assets/papers/paper4/nav2.pdf" target="_blank" rel="noopener">矢量 PDF</a>
+              <a href="../../assets/papers/paper4/nav2.png" target="_blank" rel="noopener">Full-size PNG</a>
+              <a href="../../assets/papers/paper4/nav2.pdf" target="_blank" rel="noopener">Vector PDF</a>
             </div>
           </div>
           <a class="map" href="../../assets/papers/paper4/nav2.png" target="_blank" rel="noopener">
-            <img src="../../assets/papers/paper4/nav2.png" alt="nav2 两条机身实测轨迹，点击放大">
+            <img src="../../assets/papers/paper4/nav2.png" alt="nav2 measured body paths on both routes. Select to enlarge.">
           </a>
           <div class="routes">
-            <a href="../../assets/videos/paper4/nav2-s.mp4?v=web1" class="item s" data-title="nav2　S → A → B1 → C1 → D1 → G">
+            <a href="../../assets/videos/paper4/nav2-s.mp4?v=web1" class="item s" data-title="nav2 S → A → B1 → C1 → D1 → G">
               <i></i>S → A → B1 → C1 → D1 → G<small>194.726 s</small>
             </a>
-            <a href="../../assets/videos/paper4/nav2-b2.mp4?v=web1" class="item b" data-title="nav2　B2 → C2 → D2 → G">
+            <a href="../../assets/videos/paper4/nav2-b2.mp4?v=web1" class="item b" data-title="nav2 B2 → C2 → D2 → G">
               <i></i>B2 → C2 → D2 → G<small>99.846 s</small>
             </a>
             <div class="clips">
-              <span>沉陷特写</span>
-              <a title="nav2　S 出发 · H0　首次承重 21.420 s" data-title="nav2　S 出发 · H0　首次承重 21.420 s" href="../../assets/videos/paper4/nav2-s-h0.mp4?v=web1">H0 · S 出发</a>
-              <a title="nav2　B2 出发 · H1　首次承重 8.716 s" data-title="nav2　B2 出发 · H1　首次承重 8.716 s" href="../../assets/videos/paper4/nav2-b2-h1.mp4?v=web1">H1 · B2 出发</a>
-              <a title="nav2　B2 出发 · H2　首次承重 35.776 s" data-title="nav2　B2 出发 · H2　首次承重 35.776 s" href="../../assets/videos/paper4/nav2-b2-h2.mp4?v=web1">H2 · B2 出发</a>
+              <span>Support failure close-ups</span>
+              <a title="nav2 S start · H0 First load at 21.420 s" data-title="nav2 S start · H0 First load at 21.420 s" href="../../assets/videos/paper4/nav2-s-h0.mp4?v=web1">H0 · S start</a>
+              <a title="nav2 B2 start · H1 First load at 8.716 s" data-title="nav2 B2 start · H1 First load at 8.716 s" href="../../assets/videos/paper4/nav2-b2-h1.mp4?v=web1">H1 · B2 start</a>
+              <a title="nav2 B2 start · H2 First load at 35.776 s" data-title="nav2 B2 start · H2 First load at 35.776 s" href="../../assets/videos/paper4/nav2-b2-h2.mp4?v=web1">H2 · B2 start</a>
             </div>
           </div>
         </section>
@@ -90,85 +90,85 @@
           <div class="bar">
             <div class="cap">
               <h2>nav3</h2>
-              <span class="tag">旋转踏石 · Seed 42</span>
+              <span class="tag">Rotated stones · Seed 42</span>
             </div>
             <div class="links">
-              <a href="../../assets/papers/paper4/nav3.png?v=paths1" target="_blank" rel="noopener">高清 PNG</a>
-              <a href="../../assets/papers/paper4/nav3.pdf" target="_blank" rel="noopener">矢量 PDF</a>
+              <a href="../../assets/papers/paper4/nav3.png?v=paths1" target="_blank" rel="noopener">Full-size PNG</a>
+              <a href="../../assets/papers/paper4/nav3.pdf" target="_blank" rel="noopener">Vector PDF</a>
             </div>
           </div>
           <a class="map" href="../../assets/papers/paper4/nav3.png?v=paths1" target="_blank" rel="noopener">
-            <img src="../../assets/papers/paper4/nav3.png?v=paths1" alt="nav3 两条机身实测轨迹，点击放大">
+            <img src="../../assets/papers/paper4/nav3.png?v=paths1" alt="nav3 measured body paths on both routes. Select to enlarge.">
           </a>
           <div class="routes">
-            <a href="../../assets/videos/paper4/nav3-s.mp4?v=web1" class="item s" data-title="nav3　S → A → B1 → C1 → D1 → G">
+            <a href="../../assets/videos/paper4/nav3-s.mp4?v=web1" class="item s" data-title="nav3 S → A → B1 → C1 → D1 → G">
               <i></i>S → A → B1 → C1 → D1 → G<small>192.238 s</small>
             </a>
-            <a href="../../assets/videos/paper4/nav3-b2.mp4?v=web1" class="item b" data-title="nav3　B2 → C2 → D2 → G">
+            <a href="../../assets/videos/paper4/nav3-b2.mp4?v=web1" class="item b" data-title="nav3 B2 → C2 → D2 → G">
               <i></i>B2 → C2 → D2 → G<small>93.782 s</small>
             </a>
             <div class="clips">
-              <span>沉陷特写</span>
-              <a title="nav3　S 出发 · H0　首次承重 21.420 s" data-title="nav3　S 出发 · H0　首次承重 21.420 s" href="../../assets/videos/paper4/nav3-s-h0.mp4?v=web1">H0 · S 出发</a>
-              <a title="nav3　B2 出发 · H1　首次承重 8.826 s" data-title="nav3　B2 出发 · H1　首次承重 8.826 s" href="../../assets/videos/paper4/nav3-b2-h1.mp4?v=web1">H1 · B2 出发</a>
-              <a title="nav3　B2 出发 · H2　首次承重 20.634 s" data-title="nav3　B2 出发 · H2　首次承重 20.634 s" href="../../assets/videos/paper4/nav3-b2-h2.mp4?v=web1">H2 · B2 出发</a>
+              <span>Support failure close-ups</span>
+              <a title="nav3 S start · H0 First load at 21.420 s" data-title="nav3 S start · H0 First load at 21.420 s" href="../../assets/videos/paper4/nav3-s-h0.mp4?v=web1">H0 · S start</a>
+              <a title="nav3 B2 start · H1 First load at 8.826 s" data-title="nav3 B2 start · H1 First load at 8.826 s" href="../../assets/videos/paper4/nav3-b2-h1.mp4?v=web1">H1 · B2 start</a>
+              <a title="nav3 B2 start · H2 First load at 20.634 s" data-title="nav3 B2 start · H2 First load at 20.634 s" href="../../assets/videos/paper4/nav3-b2-h2.mp4?v=web1">H2 · B2 start</a>
             </div>
           </div>
         </section>
         <section class="board" id="board">
           <div class="bar">
             <div class="cap">
-              <h2>7 m 场地</h2>
-              <span class="tag">双向通行 · 仿真</span>
+              <h2>7 m course</h2>
+              <span class="tag">Both directions · Simulation</span>
             </div>
             <div class="links">
-              <a href="../../assets/papers/paper4/board.png" target="_blank" rel="noopener">高清 PNG</a>
-              <a href="../../assets/papers/paper4/board.pdf" target="_blank" rel="noopener">矢量 PDF</a>
+              <a href="../../assets/papers/paper4/board.png" target="_blank" rel="noopener">Full-size PNG</a>
+              <a href="../../assets/papers/paper4/board.pdf" target="_blank" rel="noopener">Vector PDF</a>
             </div>
           </div>
           <a class="map" href="../../assets/papers/paper4/board.png" target="_blank" rel="noopener">
-            <img src="../../assets/papers/paper4/board.png" alt="7 m 场地双向机身轨迹和四脚首次触地点，点击放大">
+            <img src="../../assets/papers/paper4/board.png" alt="Body paths and first contacts for all four feet in both directions on the 7 m course. Select to enlarge.">
           </a>
           <div class="routes">
-            <a href="../../assets/videos/paper4/forward.mp4?v=web1" class="item s" data-title="7 m 场地 · 仿真　正向　梅花桩 → 错位楼梯 → 变距梁" data-key="forward">
+            <a href="../../assets/videos/paper4/forward.mp4?v=web1" class="item s" data-title="7 m course · Simulation Forward Stones → Split stairs → Variable-spacing beams" data-key="forward">
               <i></i>
               <span>
-                <b>正向</b>　梅花桩 → 错位楼梯 → 变距梁</span>
+                <b>Forward</b> Stones → Split stairs → Variable-spacing beams</span>
               <small>87.488 s</small>
             </a>
-            <a href="../../assets/videos/paper4/reverse.mp4?v=web1" class="item b" data-title="7 m 场地 · 仿真　反向　变距梁 → 错位楼梯 → 梅花桩" data-key="reverse">
+            <a href="../../assets/videos/paper4/reverse.mp4?v=web1" class="item b" data-title="7 m course · Simulation Reverse Variable-spacing beams → Split stairs → Stones" data-key="reverse">
               <i></i>
               <span>
-                <b>反向</b>　变距梁 → 错位楼梯 → 梅花桩</span>
+                <b>Reverse</b> Variable-spacing beams → Split stairs → Stones</span>
               <small>74.798 s</small>
             </a>
             <div class="clips">
-              <span>两端独立起步，均未碰底板</span>
-              <a href="compare.html">双向对照 ↗</a>
-        <a href="../#results">三栏对照 ↗</a>
+              <span>Independent starts at opposite ends. Neither run touched the baseboard.</span>
+              <a href="compare.html">Compare directions ↗</a>
+        <a href="../#results">Simulation results ↗</a>
             </div>
           </div>
         </section>
       </div>
       <footer>
         <div>
-          <strong>完整路线</strong>　点击路线可同时播放多段视频。所列秒数为 500 Hz 物理记录中首次达到终点标准的时刻。<br>
-          <strong>沉陷特写</strong>　每段 8 秒，主画面 1 倍速，左上角小窗 0.1 倍速。</div>
+          <strong>Full routes</strong> Select multiple routes to play them together. Times mark the first sample that meets the goal criteria in the 500 Hz logs.<br>
+          <strong>Support failure close-ups</strong> Each clip lasts 8 s. The main view runs at 1× and the upper-left inset at 0.1×.</div>
         <div>
-          <strong>7 m 场地</strong>　两段均为仿真回放，播放时可按地形跳转。<br>nav 和 nav3 的 B2 路线在 D2 附近都借用了 D1 末级。nav3 的右后脚也踩过 D3 坡缘。</div>
+          <strong>7 m course</strong> Both videos are simulation replays. Select a terrain segment to jump to it.<br>The B2 runs on Nav and Nav3 both used the final D1 stair near D2. On Nav3, the right hind foot also touched the edge of the D3 ramp.</div>
       </footer>
     </main>
     <template id="replay">
       <article class="replay">
         <div class="dlg">
           <strong class="name"></strong>
-          <a target="_blank" rel="noopener">单独打开</a>
-          <button type="button" aria-label="关闭播放器">关闭　×</button>
+          <a target="_blank" rel="noopener">Open video</a>
+          <button type="button" aria-label="Close player">Close ×</button>
         </div>
         <video controls muted playsinline preload="none"></video>
-        <nav class="jump" aria-label="按地形跳转" hidden></nav>
+        <nav class="jump" aria-label="Jump to segment" hidden></nav>
       </article>
     </template>
-    <script src="demo.js?v=multi1"></script>
+    <script src="demo.js?v=en2"></script>
   </body>
 </html>

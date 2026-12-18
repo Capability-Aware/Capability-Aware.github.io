@@ -1,4 +1,4 @@
-﻿Method,整图到达,梁段,离散踏石,下楼至终点,局部总通过,早期推进
+﻿Method,Full course,Beams,Stepping stones,Stairs to goal,All segments,Early progress
 FDM + MPPI,0/6,0/3,0/3,0/3,0/9,0.851 m
 TGI,—,0/3,0/3,1/3,1/9,1.100 m
 Ours,6/6,3/3,1/3,3/3,7/9,0.439 m

@@ -1,3 +1,3 @@
-﻿Method,首触误差 ↓,首步承重 ↑,前五步合格 ↑,五步合格且存活至5秒 ↑
+﻿Method,First-contact error ↓,First step loaded ↑,Five qualified steps ↑,Five steps and survival to 5 s ↑
 TACOS RGB,15.03 mm,11/12,8/12,5/12
 Ours,13.68 mm,12/12,12/12,12/12

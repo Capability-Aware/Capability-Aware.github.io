@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>对比实验 · 视频</title>
-  <link rel="stylesheet" href="compare.css">
-  <script src="data/catalog.js"></script>
+  <title>Comparison videos</title>
+  <link rel="stylesheet" href="compare.css?v=en2">
+  <script src="data/catalog.js?v=en2"></script>
 </head>
 <body>
   <main class="wrap">
-    <div class="group"><a href="./" id="back">← 对比实验</a><a id="save" download hidden>下载 MP4 ↓</a></div>
-    <h1 id="title">未找到对应录像</h1>
+    <div class="group"><a href="./" id="back">← Comparison</a><a id="save" download hidden>Download MP4 ↓</a></div>
+    <h1 id="title">Recording not found</h1>
     <video id="movie" crossorigin="anonymous" playsinline controls muted autoplay hidden></video>
     <p id="hint"></p>
   </main>
@@ -25,20 +25,26 @@
     const movie = document.getElementById('movie');
     const save = document.getElementById('save');
     const hint = document.getElementById('hint');
-    document.getElementById('back').href = './#v-' + clip.key;
+    document.getElementById('back').href = './?v=en2#v-' + clip.key;
     document.title = document.getElementById('title').textContent =
-      [clip.map, clip.title, track?.title].filter(Boolean).join('　');
+      [clip.map, clip.title, track?.title].filter(Boolean).join(' · ');
     movie.hidden = save.hidden = false;
-    save.href = track ? track.file : clip.file;
+    save.href = track ? track.file : 'media/' + clip.file.split('/').pop();
     hint.textContent = clip.note;
-    movie.onerror = () => {hint.textContent = '视频加载失败，请刷新重试或下载 MP4。'};
+    movie.onerror = () => {
+      if (!track && movie.src !== clip.file) {
+        save.href = movie.src = clip.file;
+        return;
+      }
+      hint.textContent = 'The video could not load. Refresh the page or download the MP4.';
+    };
     let fragment = '';
     if (track) {
       const start = track.offset;
       const end = start + track.frames / clip.fps;
       fragment = '#t=' + start.toFixed(3) + ',' + end.toFixed(3);
-      hint.textContent = '单路录像的本段范围为 ' + start.toFixed(2) + ' 至 ' +
-        end.toFixed(2) + ' 秒。下载包含这条单路的全部记录。';
+      hint.textContent = 'This segment runs from ' + start.toFixed(2) + ' to ' +
+        end.toFixed(2) + ' s. The download includes the full recording for this method.';
     }
     movie.src = save.href + fragment;
   }

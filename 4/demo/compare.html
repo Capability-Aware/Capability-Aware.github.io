@@ -1,84 +1,84 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>7 m 场地 · 双向仿真对照</title>
+    <title>7 m course · Simulation in both directions</title>
     <meta name="robots" content="noindex,nofollow">
-    <link rel="stylesheet" href="compare.css?v=multi1">
+    <link rel="stylesheet" href="compare.css?v=en2">
   </head>
   <body>
     <main>
       <a class="back" href="../">← When the Ground Gives Way</a>
       <header>
         <div>
-          <h1>7 m 场地 · 双向通行</h1>
-          <p>MuJoCo 仿真　同一版在线规划器与逐脚记忆　冻结 11235 控制器</p>
+          <h1>7 m course · Both directions</h1>
+          <p>Both MuJoCo runs use the same online planner, per-foot memory and fixed locomotion policy.</p>
         </div>
-        <div>1×　 /　 50 fps</div>
+        <div>1×  /  50 fps</div>
       </header>
       <div class="pair-controls">
-        <button type="button" data-group="pair" data-play="同时播放" data-pause="同时暂停" hidden>同时播放</button>
+        <button type="button" data-group="pair" data-play="Play both" data-pause="Pause both" hidden>Play both</button>
       </div>
       <div id="pair" class="grid">
         <section>
-          <h2>正向　梅花桩 → 变距梁<a href="../../assets/videos/paper4/forward.mp4?v=web1">打开 MP4 ↗</a>
+          <h2>Forward · Stones to beams<a href="../../assets/videos/paper4/forward.mp4?v=web1">Open MP4 ↗</a>
           </h2>
-          <video controls muted playsinline preload="none" src="../../assets/videos/paper4/forward.mp4?v=web1" aria-label="正向　梅花桩 → 变距梁" poster="../../assets/videos/paper4/forward.jpg"></video>
+          <video controls muted playsinline preload="none" src="../../assets/videos/paper4/forward.mp4?v=web1" aria-label="Forward · Stones to beams" poster="../../assets/videos/paper4/forward.jpg"></video>
           <div class="metrics">
             <span>
               <b>87.50</b> s</span>
-            <span>距目标 <b>7.67</b> cm</span>
-            <span>四足承重 <b>0.512</b> s</span>
-            <span>碰底 <b>0</b> 帧</span>
+            <span>Goal error <b>7.67</b> cm</span>
+            <span>All feet loaded <b>0.512</b> s</span>
+            <span>Floor contact in <b>0</b> frames</span>
           </div>
           <nav>
-            <b>跳至</b>
-            <button data-t="0">起步</button>
-            <button data-t="10.116" title="首次承重 11.516 s">B1 梅花桩</button>
-            <button data-t="22.182" title="首次承重 23.582 s">B2 梅花桩</button>
-            <button data-t="33.668" title="首次承重 35.068 s">C 错位楼梯</button>
-            <button data-t="59.588" title="首次承重 60.988 s">D 变距梁</button>
-            <button data-t="71.820" title="首次承重 73.220 s">终点</button>
+            <b>Jump to</b>
+            <button data-t="0">Start</button>
+            <button data-t="10.116" title="First load at 11.516 s">B1 Stones</button>
+            <button data-t="22.182" title="First load at 23.582 s">B2 Stones</button>
+            <button data-t="33.668" title="First load at 35.068 s">C Split stairs</button>
+            <button data-t="59.588" title="First load at 60.988 s">D Variable-spacing beams</button>
+            <button data-t="71.820" title="First load at 73.220 s">Finish</button>
           </nav>
         </section>
         <section>
-          <h2>反向　变距梁 → 梅花桩<a href="../../assets/videos/paper4/reverse.mp4?v=web1">打开 MP4 ↗</a>
+          <h2>Reverse · Beams to stones<a href="../../assets/videos/paper4/reverse.mp4?v=web1">Open MP4 ↗</a>
           </h2>
-          <video controls muted playsinline preload="none" src="../../assets/videos/paper4/reverse.mp4?v=web1" aria-label="反向　变距梁 → 梅花桩" poster="../../assets/videos/paper4/reverse.jpg"></video>
+          <video controls muted playsinline preload="none" src="../../assets/videos/paper4/reverse.mp4?v=web1" aria-label="Reverse · Beams to stones" poster="../../assets/videos/paper4/reverse.jpg"></video>
           <div class="metrics">
             <span>
               <b>74.80</b> s</span>
-            <span>距目标 <b>15.92</b> cm</span>
-            <span>四足承重 <b>0.502</b> s</span>
-            <span>碰底 <b>0</b> 帧</span>
+            <span>Goal error <b>15.92</b> cm</span>
+            <span>All feet loaded <b>0.502</b> s</span>
+            <span>Floor contact in <b>0</b> frames</span>
           </div>
           <nav>
-            <b>跳至</b>
-            <button data-t="0">起步</button>
-            <button data-t="10.038" title="首次承重 11.438 s">D 变距梁</button>
-            <button data-t="23.624" title="首次承重 25.024 s">C 错位楼梯</button>
-            <button data-t="36.192" title="首次承重 37.592 s">B2 梅花桩</button>
-            <button data-t="50.064" title="首次承重 51.464 s">B1 梅花桩</button>
-            <button data-t="59.756" title="首次承重 61.156 s">终点</button>
+            <b>Jump to</b>
+            <button data-t="0">Start</button>
+            <button data-t="10.038" title="First load at 11.438 s">D Variable-spacing beams</button>
+            <button data-t="23.624" title="First load at 25.024 s">C Split stairs</button>
+            <button data-t="36.192" title="First load at 37.592 s">B2 Stones</button>
+            <button data-t="50.064" title="First load at 51.464 s">B1 Stones</button>
+            <button data-t="59.756" title="First load at 61.156 s">Finish</button>
           </nav>
         </section>
       </div>
       <article>
         <div class="top">
-          <h2>机身轨迹与逐脚首触点</h2>
+          <h2>Body paths and first contacts by foot</h2>
           <div>
-            <a href="../../assets/papers/paper4/board.png">高清 PNG ↗</a>
-            <a href="../../assets/papers/paper4/board.pdf">矢量 PDF ↗</a>
+            <a href="../../assets/papers/paper4/board.png">Full-size PNG ↗</a>
+            <a href="../../assets/papers/paper4/board.pdf">Vector PDF ↗</a>
           </div>
         </div>
         <a href="../../assets/papers/paper4/board.png">
-          <img alt="正反两局共用地形坐标，蓝线正向，橙色虚线反向，下方为各足首次触地点" src="../../assets/papers/paper4/board.png">
+          <img alt="The blue line shows the forward run and the dashed orange line the reverse run. The panels below mark first contacts by foot." src="../../assets/papers/paper4/board.png">
         </a>
       </article>
       <footer>
-        <span>两端独立趴姿起步。按 500 Hz 记录验收，距目标 ≤ 22 cm 且终点四脚各承重 &gt; 1 N，连续 ≥ 0.50 s。</span>
-        <a href="./">多地形 nav 与 nav2 展示</a>
+        <span>Each run starts lying down at a different end. Success requires a goal error of at most 22 cm and more than 1 N per foot on the end pad for at least 0.50 s, measured at 500 Hz.</span>
+        <a href="./">All courses</a>
       </footer>
     </main>
     <script src="../players.js?v=1"></script>

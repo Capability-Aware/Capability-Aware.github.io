@@ -86,4 +86,3 @@ figcaption { margin: 16px auto 0; max-width: 740px; color: var(--muted); font-si
   border-bottom: 1px solid #dae3e8;
 }
 #comparison-title { margin-bottom: 18px; }
-#comparison-frame { display: block; width: 100%; height: 900px; border: 0; }

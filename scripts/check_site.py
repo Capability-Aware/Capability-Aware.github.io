@@ -1,4 +1,5 @@
 """Check generated local pages, anchors, media references, and demo labels."""
+import base64
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -22,6 +23,12 @@ class Page(HTMLParser):
             self.videos += 1
             assert 'controls' in attrs and 'playsinline' in attrs
         for key in ['href', 'src', 'poster', 'data-video', 'data-poster']:
+            if key == 'poster' and attrs.get(key, '').startswith('data:image/jpeg;base64,'):
+                # The paper includes its initial comparison preview in the page.
+                assert self.path == ROOT / '4/index.html'
+                cover = ROOT / '4/comparison/posters/nav2_S_B1_C1.jpg'
+                assert base64.b64decode(attrs[key].split(',', 1)[1], validate=True) == cover.read_bytes()
+                continue
             if attrs.get(key):
                 self.links.append(attrs[key])
 
